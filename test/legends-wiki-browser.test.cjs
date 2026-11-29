@@ -228,7 +228,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
    assert.equal(await page.locator('.chapter-step').count(),chapter===29?1:2);
    if(chapter===26)assert.equal(await page.locator('[data-walkthrough-section="section-the-descent"] .walkthrough-route').count(),4);
    if(chapter===27)assert.equal(await page.locator('.walkthrough-route').count(),0,'dream encounter must not become a random table');
-   if(chapter===29)await page.getByRole('link',{name:'LegendsDex'}).last().waitFor();
+   if(chapter>=28)assert.equal(await page.locator('.walkthrough-map image').first().getAttribute('href'),'map-johto.png');
    if(chapter===19)await page.locator('[data-route="MAP_LEGENDS_KANTO_SEAFOAM_ISLANDS_B4F"]').waitFor();
    if(chapter===22){
     const expedition=page.locator('[data-walkthrough-section="section-climb-the-summit-path"]');

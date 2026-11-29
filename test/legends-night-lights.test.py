@@ -5,6 +5,7 @@ import json,struct,sys,subprocess,tempfile,ctypes
 R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'tools/legends'))
 import build_night_lights as art
 out=R/'data/tilesets/legends_lights';assets=list(out.iterdir())+list((R/'src/data/tilesets').glob('*.h'))+[R/'src/graphics.c']
+assets.extend((R/'data/tilesets/secondary').glob('legends_johto_edge_*/*'))
 def snapshot(p):
  # Codec compression and Git's .pal CRLF checkout policy are not artwork.
  # Require identical indexed pixels/palette and canonical palette text.
