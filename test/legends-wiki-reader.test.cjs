@@ -112,12 +112,12 @@ function routeHtml(reader,route){
  w.click('category','all');assert.equal((w.get('content').innerHTML.match(/data-page=/g)||[]).length,articles.articles.length);
  const chapters=articles.articles.filter(p=>Number.isInteger(p.chapter)).sort((a,b)=>a.chapter-b.chapter);
  assert(chapters.every(p=>!p.content.includes('## Your goal')&&!p.content.includes('First time playing?')));
- assert.deepEqual(chapters.map(p=>p.chapter),Array.from({length:27},(_,i)=>i+1));
+ assert.deepEqual(chapters.map(p=>p.chapter),Array.from({length:29},(_,i)=>i+1));
  w.click('page',chapters[0].id);assert.match(w.get('content').innerHTML,/Next chapter/);assert(!w.get('content').innerHTML.includes('Previous chapter'));
  w.click('page',chapters[17].id);assert.match(w.get('content').innerHTML,/Next chapter/);
- w.click('page',chapters[26].id);assert.match(w.get('content').innerHTML,/Previous chapter/);assert(!w.get('content').innerHTML.includes('Next chapter'));
+ w.click('page',chapters.at(-1).id);assert.match(w.get('content').innerHTML,/Previous chapter/);assert(!w.get('content').innerHTML.includes('Next chapter'));
  w.click('page','walkthrough');
- for(const id of ['wyrmtide-isle','when-morning-never-comes'])assert(w.get('content').innerHTML.includes('data-page="'+id+'"'));
+ for(const id of ['wyrmtide-isle','when-morning-never-comes','walkthrough-johto-opening','walkthrough-johto-league'])assert(w.get('content').innerHTML.includes('data-page="'+id+'"'));
  w.click('page',chapters[24].id);assert.match(w.get('content').innerHTML,/Next chapter/);
  w.click('page','wyrmtide-isle');assert.match(w.get('content').innerHTML,/Previous chapter/);assert.match(w.get('content').innerHTML,/Next chapter/);
  const deep=boot('wiki.js',articles,'https://example.test/wiki/?category=Kanto%20postgame');await settle();assert.match(deep.get('content').innerHTML,/<h1>Kanto postgame/);

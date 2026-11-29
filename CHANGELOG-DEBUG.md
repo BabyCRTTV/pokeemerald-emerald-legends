@@ -2,6 +2,12 @@
 
 This is the developer-facing history for the **Debug** build. Shared Legends changes are repeated here so this file stands on its own; Debug-only behavior is called out separately.
 
+## [0.0.95] - 2026-11-28
+
+- Opened the road west from Viridian through Tohjo Falls into Johto, with 117 maps, new encounters and a Johto League journey.
+- Added Elm’s field survey, eight Johto badges, town Fly stops and optional activities such as the National Park and Pokéathlon.
+- Added nineteen plate-giving monks across Hoenn and a final Littleroot visit that awarded the Azure Flute.
+
 ## [0.0.94] - 2026-11-21
 
 - Snow-prone routes in Hoenn and Kanto can now roll autumn snow (10%) or light flurries under overcast skies (30%), spring hail (20%) and heavy winter blizzards (15%).

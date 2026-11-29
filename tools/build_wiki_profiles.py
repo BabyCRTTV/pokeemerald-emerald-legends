@@ -15,9 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WIKI = ROOT / 'docs/wiki'
 data = json.loads((WIKI / 'dex-data.json').read_text())
 commit = data['sourceCommit']
+johto_commit = data.get('encounterSourceCommit')
 
-def read(path):
-    return subprocess.check_output(['git', 'show', f'{commit}:{path}'], cwd=ROOT)
+def read(path, source=commit):
+    return subprocess.check_output(['git', 'show', f'{source}:{path}'], cwd=ROOT)
 
 paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', commit], cwd=ROOT).decode().splitlines()
 sections = {}
@@ -27,10 +28,21 @@ for path in paths:
         sections[m['id']] = m.get('region_map_section')
 
 regions = {}
-for name, stem, layout in [('Hoenn', 'map', 'region_map_layout.h'), ('Kanto', 'map_kanto', 'region_map_layout_kanto.h')]:
+region_layouts = [
+    ('Hoenn', 'map', 'region_map_layout.h', commit),
+    ('Kanto', 'map_kanto', 'region_map_layout_kanto.h', commit),
+]
+if johto_commit:
+    region_layouts.append(('Johto', 'map_johto', 'region_map_layout_johto.h', johto_commit))
+    groups = json.loads(read('data/maps/map_groups.json', johto_commit))
+    for name in groups['gMapGroup_LegendsJohto']:
+        m = json.loads(read(f'data/maps/{name}/map.json', johto_commit))
+        sections[m['id']] = m['region_map_section']
+
+for name, stem, layout, source in region_layouts:
     base = f'graphics/pokenav/region_map/{stem}'
-    tiles = Image.open(io.BytesIO(read(base + '.png'))).convert('RGB')
-    tilemap = read(base + '.bin')
+    tiles = Image.open(io.BytesIO(read(base + '.png', source))).convert('RGB')
+    tilemap = read(base + '.bin', source)
     # The game uses a 64x64 affine background: one 8-bit tile index per cell.
     assert len(tilemap) == 4096
     image = Image.new('RGB', (512, 512))
@@ -40,7 +52,7 @@ for name, stem, layout in [('Hoenn', 'map', 'region_map_layout.h'), ('Kanto', 'm
         image.paste(tiles.crop((x, y, x + 8, y + 8)), (i % 64 * 8, i // 64 * 8))
     # Same origin and 28x15 bounds as the game's region-map cursor.
     image.crop((8, 16, 232, 136)).save(WIKI / f'map-{name.lower()}.png', optimize=True)
-    rows = re.findall(r'\{([^{}]+)\}', read('src/data/region_map/' + layout).decode())
+    rows = re.findall(r'\{([^{}]+)\}', read('src/data/region_map/' + layout, source).decode())
     cells = {}
     for y, row in enumerate(rows):
         for x, section in enumerate(re.findall(r'MAPSEC_\w+', row)):
@@ -81,6 +93,9 @@ for p in data['species']:
         entries[p['id']] = entry
 
 section_data = {s['id']: s for s in json.loads(read('src/data/region_map/region_map_sections.json'))['map_sections']}
+if johto_commit:
+    rows = json.loads(read('src/data/region_map/region_map_sections.json', johto_commit))
+    section_data.update({s['id']: s for s in rows['legends_map_sections']})
 assert len(entries) == len(data['species']), 'Missing Pokédex entries'
 locations = {}
 for m in data['maps']:

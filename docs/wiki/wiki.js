@@ -54,6 +54,13 @@
   {"label": "Pallet — Oak", "page": "walkthrough-kanto-shadow", "section": "compare-the-survey-with-oak", "hint": "Analysis and Old Sea Map"},
   {"label": "Faraway Island — Mew", "page": "walkthrough-kanto-horizon", "section": "record-the-final-observation", "hint": "Native deep-grass search"},
   {"label": "Pallet — final report", "page": "walkthrough-kanto-horizon", "section": "file-the-final-report-with-oak", "hint": "One-time Master Ball"},
+  {label:"Viridian — road to Johto",page:"walkthrough-johto-opening",section:"leave-viridian-by-the-west-road",hint:"Route 22 and Tohjo Falls"},
+  {label:"New Bark — Elm’s lab",page:"walkthrough-johto-opening",section:"meet-elm-and-cross-to-violet",hint:"Field survey and Zephyr Badge"},
+  {label:"Goldenrod — Radio Square",page:"walkthrough-johto-opening",section:"visit-goldenrod-radio-square",hint:"Plain Badge and Route 35"},
+  {label:"Ecruteak",page:"walkthrough-johto-league",section:"follow-route-35-to-ecruteak",hint:"National Park and Morty"},
+  {label:"Olivine / Cianwood",page:"walkthrough-johto-league",section:"cross-from-olivine-to-cianwood",hint:"Lighthouse and coastal passage"},
+  {label:"Mahogany / Blackthorn",page:"walkthrough-johto-league",section:"continue-east-to-mahogany-and-blackthorn",hint:"Lake of Rage, Ice Path and Dragon’s Den"},
+  {label:"Indigo League",page:"walkthrough-johto-league",section:"travel-to-the-indigo-league",hint:"League and Mt. Silver"},
   {label:"Dewford — Wyrmtide Isle",page:"wyrmtide-isle",section:"starting-the-expedition",hint:"Briney’s voyage and Regidrago"},
   {label:"Lilycove — Mira’s nightmare",page:"when-morning-never-comes",section:"the-call-and-investigation",hint:"Lunar Wing and Darkrai"}
  ];
