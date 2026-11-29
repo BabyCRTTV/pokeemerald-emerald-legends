@@ -1,0 +1,37 @@
+{
+  "id": "MAP_LEGENDS_JOHTO_VICTORY_ROAD",
+  "name": "LegendsJohto_VictoryRoad",
+  "layout": "LAYOUT_LEGENDS_JOHTO_VICTORY_ROAD",
+  "music": "MUS_RG_VICTORY_ROAD",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_INDIGO_PLATEAU",
+  "requires_flash": false,
+  "weather": "0",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 23,
+      "y": 33,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_ROUTE26",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 24,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_ROUTE23",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

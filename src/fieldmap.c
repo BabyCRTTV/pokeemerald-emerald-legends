@@ -215,6 +215,17 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
     for (i = 0; i < count; i++, connection++)
     {
         cMap = GetMapHeaderFromConnection(connection);
+        const u16 *projectedTiles = LegendsJohtoGetConnectionTiles(mapHeader->mapLayout, cMap->mapLayout);
+        struct MapHeader projectedHeader;
+        struct MapLayout projectedLayout;
+        if (projectedTiles != NULL)
+        {
+            projectedLayout = *cMap->mapLayout;
+            projectedLayout.map = projectedTiles;
+            projectedHeader = *cMap;
+            projectedHeader.mapLayout = &projectedLayout;
+            cMap = &projectedHeader;
+        }
         offset = connection->offset;
         switch (connection->direction)
         {
@@ -776,6 +787,7 @@ bool8 CameraMove(s32 x, s32 y)
             return gCamera.active;
         }
 
+        const struct MapLayout *oldLayout = gMapHeader.mapLayout;
         SetPositionFromConnection(connection, direction, x, y);
         LoadMapFromCameraTransition(connection->mapGroup, connection->mapNum);
         gCamera.active = TRUE;
@@ -783,7 +795,10 @@ bool8 CameraMove(s32 x, s32 y)
         gCamera.y = old_y - gSaveBlock1Ptr->pos.y;
         gSaveBlock1Ptr->pos.x += x;
         gSaveBlock1Ptr->pos.y += y;
-        MoveMapViewToBackup(direction);
+        if (LegendsJohtoGetConnectionTiles(oldLayout, gMapHeader.mapLayout) != NULL)
+            ClearSavedMapView();
+        else
+            MoveMapViewToBackup(direction);
     }
 
     return gCamera.active;

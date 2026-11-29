@@ -1,0 +1,62 @@
+{
+  "id": "MAP_LEGENDS_JOHTO_CIANWOOD_CITY",
+  "name": "LegendsJohto_CianwoodCity",
+  "layout": "LAYOUT_LEGENDS_JOHTO_CIANWOOD_CITY",
+  "music": "MUS_DEWFORD",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LEGENDS_CIANWOOD_CITY",
+  "requires_flash": false,
+  "weather": "2",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_LEGENDS_JOHTO_ROUTE41",
+      "offset": 2,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_LEGENDS_JOHTO_CLIFF_EDGE_GATE",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_CIANWOOD_POKEMON_CENTER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_CIANWOOD_POKE_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_CIANWOOD_GYM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_CIANWOOD_PHARMACY",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

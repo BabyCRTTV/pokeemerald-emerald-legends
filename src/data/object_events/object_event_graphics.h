@@ -502,6 +502,9 @@ const u16 gObjectEventPic_Blaine[] = INCGFX_U16("graphics/object_events/pics/peo
 
 #if !IS_FRLG
 const u16 gObjectEventPal_NpcWhite[] = INCGFX_U16("graphics/object_events/palettes/npc_white.pal", ".gbapal");
+const u16 gObjectEventPic_Scientist[] = INCGFX_U16("graphics/object_events/pics/people/scientist.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Bruno[] = INCGFX_U16("graphics/object_events/pics/people/bruno.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Lance[] = INCGFX_U16("graphics/object_events/pics/people/lance.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_ProfOak[] = INCGFX_U16("graphics/object_events/pics/people/prof_oak.png", ".4bpp", "-mwidth 2 -mheight 4");
 
 const u16 gObjectEventPic_Blue[] = INCGFX_U16("graphics/object_events/pics/people/blue.png", ".4bpp", "-mwidth 2 -mheight 4");

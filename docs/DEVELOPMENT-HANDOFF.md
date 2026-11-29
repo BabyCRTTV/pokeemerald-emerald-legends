@@ -1,5 +1,9 @@
 # Development handoff
 
+## Native Johto integration · November 28, 2026
+
+Model: GPT-6 | Reasoning: recover the reviewed build as editable map, event and engine source. Imported all 117 layouts, preserving the opening 47 map IDs and adding the later 70 maps, 23 trainer parties and 36 encounter tables. Native code handles the 76 projected terrain joins and migrates saves from the earlier layouts. The project checks cover map reachability, reciprocal warps, bounds, migration destinations, trainer gates and encounter slots. The original visual-review build reproduced from its two archived patches, with final SHA-256 `ae263a3164ea9102ceecae0dd35408050856b6c8aae75124924efda9c94037ad`. Debug and Release compiled. An mGBA fixture rendered every map and walked the Goldenrod Radio Square–Route 35 and Ecruteak–Route 37 joins with controller input. Debug Quickstart ran on an unmodified build. The original trainer victory bits were recovered before the candidate checkpoint. Full progression, battery-save round trips and public release verification are pending.
+
 ## Inland Johto shorelines · November 25, 2026
 
 Model GPT-6 · Repaired bank joins on eight Johto maps, rejoined the water beneath Sprout Tower’s bridge and restored a tree canopy on Route 34. The three prior battery saves continued and walked on the reapplied Release. Surf, dismounting and the bridge approaches passed on controller input. Draft PR #128 carries the changes for owner review. [Matched in-game views and build hashes](qa/johto-opening/README.md#inland-johto-shorelines).

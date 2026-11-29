@@ -43,6 +43,13 @@
       "elevation": 0,
       "dest_map": "MAP_LEGENDS_JOHTO_INDIGO_GATE",
       "dest_warp_id": "3"
+    },
+    {
+      "x": 7,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_VICTORY_ROAD",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

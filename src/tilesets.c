@@ -16,3 +16,4 @@
 #include "data/tilesets/legends_nightmare.h"
 
 #include "data/tilesets/legends_johto.h"
+#include "data/tilesets/legends_johto_seams.h"

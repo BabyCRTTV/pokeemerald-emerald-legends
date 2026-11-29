@@ -1,7 +1,7 @@
 {
   "id": "MAP_LEGENDS_JOHTO_AZALEA_CENTER",
   "name": "LegendsJohto_AzaleaCenter",
-  "layout": "LAYOUT_LEGENDS_JOHTO_CENTER",
+  "layout": "LAYOUT_LEGENDS_JOHTO_AZALEA_CENTER",
   "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LEGENDS_AZALEA_TOWN",
@@ -14,7 +14,7 @@
   "show_map_name": false,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [],
+  "connections": null,
   "object_events": [
     {
       "local_id": "LOCALID_JOHTO_AZALEA_CENTER_NURSE",

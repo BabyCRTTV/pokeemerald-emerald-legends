@@ -662,6 +662,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ZAPDOS]                   = &gObjectEventGraphicsInfo_Zapdos,
 
 #if !IS_FRLG
+    [OBJ_EVENT_GFX_SCIENTIST] = &gObjectEventGraphicsInfo_Scientist,
+    [OBJ_EVENT_GFX_BRUNO] = &gObjectEventGraphicsInfo_Bruno,
+    [OBJ_EVENT_GFX_LANCE] = &gObjectEventGraphicsInfo_Lance,
     [OBJ_EVENT_GFX_PROF_OAK] = &gObjectEventGraphicsInfo_ProfOak,
     [OBJ_EVENT_GFX_BLUE] = &gObjectEventGraphicsInfo_Blue,
     [OBJ_EVENT_GFX_BROCK] = &gObjectEventGraphicsInfo_Brock,

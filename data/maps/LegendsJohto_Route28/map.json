@@ -1,0 +1,48 @@
+{
+  "id": "MAP_LEGENDS_JOHTO_ROUTE28",
+  "name": "LegendsJohto_Route28",
+  "layout": "LAYOUT_LEGENDS_JOHTO_ROUTE28",
+  "music": "MUS_ROUTE110",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LEGENDS_ROUTE28",
+  "requires_flash": false,
+  "weather": "2",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_LEGENDS_JOHTO_ROUTE22",
+      "offset": 5,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_LEGENDS_JOHTO_MT_SILVER",
+      "offset": -1,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_JOHTO_ROUTE28_1",
+      "graphics_id": "16",
+      "x": 25,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LegendsJohto_Route28_Object1",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

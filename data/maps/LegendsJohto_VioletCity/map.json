@@ -24,6 +24,11 @@
       "map": "MAP_LEGENDS_JOHTO_ROUTE32",
       "offset": 6,
       "direction": "down"
+    },
+    {
+      "map": "MAP_LEGENDS_JOHTO_ROUTE36",
+      "offset": 0,
+      "direction": "left"
     }
   ],
   "object_events": [

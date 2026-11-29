@@ -707,3 +707,4 @@ gSpecials::
 	def_special MissiveSettle
 	def_special MissiveRumor
 	def_special CountMonkPlates
+	def_special LegendsJohtoMakeWildMonShiny

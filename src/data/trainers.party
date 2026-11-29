@@ -18227,3 +18227,471 @@ Level: 57
 - Rollout
 - Defense Curl
 - Milk Drink
+
+=== TRAINER_LEGENDS_JOHTO_MORTY ===
+Name: MORTY
+Class: Leader
+Pic: Hex Maniac
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Gastly
+Level: 59
+
+Haunter
+Level: 60
+
+Misdreavus
+Level: 61
+
+Gengar @ Sitrus Berry
+Level: 62
+- Shadow Ball
+- Sludge Bomb
+- Hypnosis
+- Dream Eater
+
+=== TRAINER_LEGENDS_JOHTO_CHUCK ===
+Name: CHUCK
+Class: Leader
+Pic: Black Belt
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Primeape
+Level: 62
+
+Hitmontop
+Level: 63
+
+Heracross
+Level: 64
+
+Poliwrath @ Sitrus Berry
+Level: 65
+- Waterfall
+- Brick Break
+- Ice Punch
+- Bulk Up
+
+=== TRAINER_LEGENDS_JOHTO_JASMINE ===
+Name: JASMINE
+Class: Leader
+Pic: Beauty
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Magneton
+Level: 65
+
+Skarmory
+Level: 66
+
+Forretress
+Level: 67
+
+Steelix @ Sitrus Berry
+Level: 68
+- Iron Tail
+- Earthquake
+- Crunch
+- Rock Slide
+
+=== TRAINER_LEGENDS_JOHTO_PRYCE ===
+Name: PRYCE
+Class: Leader
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Seel
+Level: 68
+
+Dewgong
+Level: 69
+
+Sneasel
+Level: 70
+
+Piloswine @ Sitrus Berry
+Level: 71
+- Earthquake
+- Ice Shard
+- Blizzard
+- Rock Slide
+
+=== TRAINER_LEGENDS_JOHTO_CLAIR ===
+Name: CLAIR
+Class: Leader
+Pic: Dragon Tamer
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Dragonair
+Level: 71
+
+Gyarados
+Level: 72
+
+Dragonite @ Sitrus Berry
+Level: 73
+- Dragon Claw
+- Thunder Punch
+- Extreme Speed
+- Earthquake
+
+Kingdra @ Sitrus Berry
+Level: 74
+- Dragon Pulse
+- Surf
+- Ice Beam
+- Rain Dance
+
+=== TRAINER_LEGENDS_JOHTO_RED ===
+Name: RED
+Class: Leader
+Pic: Red
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pikachu
+Level: 82
+
+Snorlax
+Level: 83
+
+Lapras
+Level: 84
+
+Venusaur
+Level: 85
+
+Charizard
+Level: 86
+
+Blastoise @ Sitrus Berry
+Level: 87
+- Surf
+- Ice Beam
+- Flash Cannon
+- Protect
+
+=== TRAINER_LEGENDS_JOHTO_WILL ===
+Name: WILL
+Class: Elite Four
+Pic: Psychic M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Xatu
+Level: 76
+
+Jynx
+Level: 77
+
+Exeggutor
+Level: 78
+
+Slowbro
+Level: 79
+
+Espeon
+Level: 80
+
+=== TRAINER_LEGENDS_JOHTO_KOGA ===
+Name: KOGA
+Class: Elite Four
+Pic: Ninja Boy
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Ariados
+Level: 77
+
+Venomoth
+Level: 78
+
+Forretress
+Level: 79
+
+Muk
+Level: 80
+
+Crobat
+Level: 81
+
+=== TRAINER_LEGENDS_JOHTO_BRUNO ===
+Name: BRUNO
+Class: Elite Four
+Pic: Black Belt
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Hitmontop
+Level: 78
+
+Hitmonlee
+Level: 79
+
+Hitmonchan
+Level: 80
+
+Onix
+Level: 81
+
+Machamp
+Level: 82
+
+=== TRAINER_LEGENDS_JOHTO_KAREN ===
+Name: KAREN
+Class: Elite Four
+Pic: Beauty
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Umbreon
+Level: 79
+
+Vileplume
+Level: 80
+
+Gengar @ Sitrus Berry
+Level: 81
+- Shadow Ball
+- Sludge Bomb
+- Hypnosis
+- Dream Eater
+
+Murkrow
+Level: 82
+
+Houndoom
+Level: 83
+
+=== TRAINER_LEGENDS_JOHTO_LANCE ===
+Name: LANCE
+Class: Champion
+Pic: Dragon Tamer
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Gyarados
+Level: 80
+
+Aerodactyl
+Level: 81
+
+Charizard
+Level: 82
+
+Dragonair
+Level: 83
+
+Dragonite @ Sitrus Berry
+Level: 84
+- Dragon Claw
+- Thunder Punch
+- Extreme Speed
+- Earthquake
+
+=== TRAINER_LEGENDS_JOHTO_FAYE ===
+Name: FAYE
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Yanma
+Level: 51
+
+Nidorina
+Level: 52
+
+=== TRAINER_LEGENDS_JOHTO_OREN ===
+Name: OREN
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Graveler
+Level: 52
+
+Sudowoodo
+Level: 53
+
+=== TRAINER_LEGENDS_JOHTO_EMIL ===
+Name: EMIL
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Ledian
+Level: 53
+
+Ariados
+Level: 54
+
+=== TRAINER_LEGENDS_JOHTO_NED ===
+Name: NED
+Class: Guitarist
+Pic: Guitarist
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Magnemite
+Level: 54
+
+Electabuzz
+Level: 55
+
+=== TRAINER_LEGENDS_JOHTO_MIRA ===
+Name: MIRA
+Class: Pkmn Breeder
+Pic: Pokemon Breeder F
+Gender: Female
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Tauros
+Level: 55
+
+Miltank
+Level: 56
+
+=== TRAINER_LEGENDS_JOHTO_COLE ===
+Name: COLE
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Machoke
+Level: 56
+
+Graveler
+Level: 57
+
+=== TRAINER_LEGENDS_JOHTO_JUNE ===
+Name: JUNE
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Girafarig
+Level: 57
+
+Venomoth
+Level: 58
+
+=== TRAINER_LEGENDS_JOHTO_FINN ===
+Name: FINN
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Seaking
+Level: 58
+
+Octillery
+Level: 59
+
+=== TRAINER_LEGENDS_JOHTO_MACK ===
+Name: MACK
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Hitmonlee
+Level: 59
+
+Heracross
+Level: 60
+
+=== TRAINER_LEGENDS_JOHTO_PAZ ===
+Name: PAZ
+Class: Camper
+Pic: Camper
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Phanpy
+Level: 60
+
+Aipom
+Level: 61
+
+=== TRAINER_LEGENDS_JOHTO_TESS ===
+Name: TESS
+Class: Aroma Lady
+Pic: Aroma Lady
+Gender: Female
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Bellossom
+Level: 61
+
+Jumpluff
+Level: 62
+
+=== TRAINER_LEGENDS_JOHTO_IVO ===
+Name: IVO
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Scyther
+Level: 62
+
+Pinsir
+Level: 63

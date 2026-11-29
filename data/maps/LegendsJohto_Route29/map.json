@@ -24,6 +24,11 @@
       "map": "MAP_LEGENDS_JOHTO_CHERRYGROVE_CITY",
       "offset": 0,
       "direction": "left"
+    },
+    {
+      "map": "MAP_LEGENDS_JOHTO_ROUTE46",
+      "offset": -10,
+      "direction": "up"
     }
   ],
   "object_events": [

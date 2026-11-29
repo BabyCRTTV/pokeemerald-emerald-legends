@@ -1,0 +1,104 @@
+{
+  "id": "MAP_LEGENDS_JOHTO_ROUTE39",
+  "name": "LegendsJohto_Route39",
+  "layout": "LAYOUT_LEGENDS_JOHTO_ROUTE39",
+  "music": "MUS_ROUTE119",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LEGENDS_ROUTE39",
+  "requires_flash": false,
+  "weather": "2",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_LEGENDS_JOHTO_ROUTE38",
+      "offset": 1,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_LEGENDS_JOHTO_OLIVINE_CITY",
+      "offset": -2,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_JOHTO_ROUTE39_1",
+      "graphics_id": "55",
+      "x": 23,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LegendsJohto_Route39_Object1",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_JOHTO_ROUTE39_2",
+      "graphics_id": "16625",
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LegendsJohto_Route39_Object2",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_JOHTO_ROUTE39_3",
+      "graphics_id": "16625",
+      "x": 16,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LegendsJohto_Route39_Object3",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_JOHTO_ROUTE39_4",
+      "graphics_id": "16625",
+      "x": 28,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LegendsJohto_Route39_Object4",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_JOHTO_ROUTE39_5",
+      "graphics_id": "16",
+      "x": 17,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LegendsJohto_Route39_Object5",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

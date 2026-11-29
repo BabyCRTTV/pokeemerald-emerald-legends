@@ -1,7 +1,7 @@
 {
   "id": "MAP_LEGENDS_JOHTO_ACADEMY",
   "name": "LegendsJohto_Academy",
-  "layout": "LAYOUT_DEWFORD_TOWN_HALL",
+  "layout": "LAYOUT_LEGENDS_JOHTO_ACADEMY",
   "music": "MUS_FALLARBOR",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LEGENDS_VIOLET_CITY",
@@ -14,7 +14,7 @@
   "show_map_name": false,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [],
+  "connections": null,
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",

@@ -1776,6 +1776,198 @@
       "y": 8,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE35",
+      "name": "ROUTE 35",
+      "x": 2,
+      "y": 7,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_NATIONAL_PARK",
+      "name": "NATIONAL PARK",
+      "x": 2,
+      "y": 6,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE36",
+      "name": "ROUTE 36",
+      "x": 6,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE37",
+      "name": "ROUTE 37",
+      "x": 5,
+      "y": 3,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ECRUTEAK_CITY",
+      "name": "ECRUTEAK CITY",
+      "x": 5,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE38",
+      "name": "ROUTE 38",
+      "x": 4,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE39",
+      "name": "ROUTE 39",
+      "x": 3,
+      "y": 3,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_OLIVINE_CITY",
+      "name": "OLIVINE CITY",
+      "x": 3,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE40",
+      "name": "ROUTE 40",
+      "x": 2,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE41",
+      "name": "ROUTE 41",
+      "x": 1,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_CIANWOOD_CITY",
+      "name": "CIANWOOD CITY",
+      "x": 0,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE47",
+      "name": "ROUTE 47",
+      "x": 0,
+      "y": 3,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE48",
+      "name": "ROUTE 48",
+      "x": 0,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE42",
+      "name": "ROUTE 42",
+      "x": 7,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_MAHOGANY_TOWN",
+      "name": "MAHOGANY TOWN",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE43",
+      "name": "ROUTE 43",
+      "x": 9,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_LAKE_OF_RAGE",
+      "name": "LAKE OF RAGE",
+      "x": 9,
+      "y": 0,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE44",
+      "name": "ROUTE 44",
+      "x": 10,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_BLACKTHORN_CITY",
+      "name": "BLACKTHORN CITY",
+      "x": 12,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE45",
+      "name": "ROUTE 45",
+      "x": 13,
+      "y": 3,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE46",
+      "name": "ROUTE 46",
+      "x": 13,
+      "y": 6,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_ROUTE28",
+      "name": "ROUTE 28",
+      "x": 21,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_MT_SILVER",
+      "name": "MT. SILVER",
+      "x": 20,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEGENDS_SAFARI_ZONE",
+      "name": "SAFARI ZONE",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1
     }
   ]
 }

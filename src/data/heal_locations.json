@@ -397,6 +397,46 @@
       "y": 13,
       "respawn_map": "MAP_LEGENDS_JOHTO_GOLDENROD_CENTER",
       "respawn_npc": "LOCALID_JOHTO_GOLDENROD_CENTER_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_LEGENDS_ECRUTEAK_CITY",
+      "map": "MAP_LEGENDS_JOHTO_ECRUTEAK_CITY",
+      "x": 5,
+      "y": 11,
+      "respawn_map": "MAP_LEGENDS_JOHTO_ECRUTEAK_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_JOHTO_ECRUTEAK_POKEMON_CENTER_1"
+    },
+    {
+      "id": "HEAL_LOCATION_LEGENDS_OLIVINE_CITY",
+      "map": "MAP_LEGENDS_JOHTO_OLIVINE_CITY",
+      "x": 5,
+      "y": 11,
+      "respawn_map": "MAP_LEGENDS_JOHTO_OLIVINE_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_JOHTO_OLIVINE_POKEMON_CENTER_1"
+    },
+    {
+      "id": "HEAL_LOCATION_LEGENDS_CIANWOOD_CITY",
+      "map": "MAP_LEGENDS_JOHTO_CIANWOOD_CITY",
+      "x": 5,
+      "y": 11,
+      "respawn_map": "MAP_LEGENDS_JOHTO_CIANWOOD_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_JOHTO_CIANWOOD_POKEMON_CENTER_1"
+    },
+    {
+      "id": "HEAL_LOCATION_LEGENDS_MAHOGANY_TOWN",
+      "map": "MAP_LEGENDS_JOHTO_MAHOGANY_TOWN",
+      "x": 5,
+      "y": 11,
+      "respawn_map": "MAP_LEGENDS_JOHTO_MAHOGANY_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_JOHTO_MAHOGANY_POKEMON_CENTER_1"
+    },
+    {
+      "id": "HEAL_LOCATION_LEGENDS_BLACKTHORN_CITY",
+      "map": "MAP_LEGENDS_JOHTO_BLACKTHORN_CITY",
+      "x": 5,
+      "y": 11,
+      "respawn_map": "MAP_LEGENDS_JOHTO_BLACKTHORN_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_JOHTO_BLACKTHORN_POKEMON_CENTER_1"
     }
   ]
 }
