@@ -1,6 +1,7 @@
 #include "global.h"
 #include "legends_bedroom.h"
 #include "legends_grass.h"
+#include "legends_johto.h"
 #include "legends_seasons.h"
 #include "battle_pyramid.h"
 #include "bg.h"
@@ -48,6 +49,7 @@ static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHead
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader);
 static void LoadSavedMapView(void);
+static void ClearSavedMapView(void);
 static bool8 SkipCopyingMetatileFromSavedMap(u16 *mapBlock, u16 mapWidth, u8 yMode);
 static const struct MapConnection *GetIncomingConnection(enum Connection direction, s32 x, s32 y);
 static bool8 IsPosInIncomingConnectingMap(enum Connection direction, s32 x, s32 y, const struct MapConnection *connection);
@@ -57,7 +59,7 @@ static inline u16 GetBorderBlockAt(int x, int y)
 {
     const struct MapLayout *mapLayout = gMapHeader.mapLayout;
 
-    if (mapLayout->isFrlg)
+    if (mapLayout->borderWidth && mapLayout->borderHeight)
     {
         s32 xprime;
         s32 yprime;
@@ -147,7 +149,10 @@ void InitMapFromSavedGame(void)
     InitMapLayoutData(&gMapHeader);
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
-    LoadSavedMapView();
+    if (LegendsJohtoRestoreLegacyScenery())
+        ClearSavedMapView();
+    else
+        LoadSavedMapView();
     RunOnLoadMapScript();
     UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
 }
@@ -210,6 +215,17 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
     for (i = 0; i < count; i++, connection++)
     {
         cMap = GetMapHeaderFromConnection(connection);
+        const u16 *projectedTiles = LegendsJohtoGetConnectionTiles(mapHeader->mapLayout, cMap->mapLayout);
+        struct MapHeader projectedHeader;
+        struct MapLayout projectedLayout;
+        if (projectedTiles != NULL)
+        {
+            projectedLayout = *cMap->mapLayout;
+            projectedLayout.map = projectedTiles;
+            projectedHeader = *cMap;
+            projectedHeader.mapLayout = &projectedLayout;
+            cMap = &projectedHeader;
+        }
         offset = connection->offset;
         switch (connection->direction)
         {
@@ -544,6 +560,7 @@ void SaveMapView(void)
         for (j = x; j < x + MAP_OFFSET_W; j++)
             *mapView++ = sBackupMapData[width * i + j];
     }
+    LegendsJohtoMarkSavedScenery();
 }
 
 static bool32 SavedMapViewIsEmpty(void)
@@ -770,6 +787,7 @@ bool8 CameraMove(s32 x, s32 y)
             return gCamera.active;
         }
 
+        const struct MapLayout *oldLayout = gMapHeader.mapLayout;
         SetPositionFromConnection(connection, direction, x, y);
         LoadMapFromCameraTransition(connection->mapGroup, connection->mapNum);
         gCamera.active = TRUE;
@@ -777,7 +795,10 @@ bool8 CameraMove(s32 x, s32 y)
         gCamera.y = old_y - gSaveBlock1Ptr->pos.y;
         gSaveBlock1Ptr->pos.x += x;
         gSaveBlock1Ptr->pos.y += y;
-        MoveMapViewToBackup(direction);
+        if (LegendsJohtoGetConnectionTiles(oldLayout, gMapHeader.mapLayout) != NULL)
+            ClearSavedMapView();
+        else
+            MoveMapViewToBackup(direction);
     }
 
     return gCamera.active;

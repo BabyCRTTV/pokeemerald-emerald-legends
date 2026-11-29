@@ -1,0 +1,52 @@
+{
+  "id": "MAP_LEGENDS_JOHTO_INDIGO_LEAGUE_BRUNO",
+  "name": "LegendsJohto_IndigoLeagueBruno",
+  "layout": "LAYOUT_LEGENDS_JOHTO_INDIGO_LEAGUE_BRUNO",
+  "music": "MUS_VICTORY_ROAD",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_INDIGO_PLATEAU",
+  "requires_flash": false,
+  "weather": "0",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GLACIA",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_JOHTO_INDIGO_LEAGUE_BRUNO_1",
+      "graphics_id": "OBJ_EVENT_GFX_BRUNO",
+      "x": 6,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LegendsJohto_IndigoLeagueBruno_Object1",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_INDIGO_LEAGUE_KOGA",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_INDIGO_LEAGUE_KAREN",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

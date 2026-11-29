@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Refresh encounter tables only during an owner-requested wiki snapshot review.
 
-Retain the curated Hoenn map list; include every imported Legends Kanto/Sevii
-table. Species metadata is reviewed separately, never fabricated from slots.
+Retain the curated Hoenn map list; include imported Legends Kanto, Sevii and Johto
+tables. Species metadata is reviewed separately, never fabricated from slots.
 Reads the commit explicitly pinned in dex-data.json, never a moving branch.
 """
 import json
@@ -21,7 +21,7 @@ def read(commit, path):
 
 def main():
     data = json.loads(TARGET.read_text())
-    commit = data['sourceCommit']
+    commit = data.get('encounterSourceCommit', data['sourceCommit'])
     group = next(g for g in json.loads(read(commit, 'src/data/wild_encounters.json'))['wild_encounter_groups']
                  if g['label'] == 'gWildMonHeaders')
     fields = {f['type']: f for f in group['fields']}
@@ -31,16 +31,21 @@ def main():
     for encounter in group['encounters']:
         encounters.setdefault(encounter['map'], encounter)
     old = {m['id']: m for m in data['maps']}
-    selected = [ident for ident, m in old.items() if m.get('region') != 'Grotto']
+    # An encounter-only pin refreshes the newly indexed Johto tables. Existing
+    # reviewed tables retain their seasonal and other documented overrides.
+    johto_only = commit != data['sourceCommit']
+    selected = [ident for ident, m in old.items()
+                if m.get('region') != 'Grotto' and (not johto_only or m.get('region') == 'Johto')]
     selected.extend(e['map'] for e in group['encounters']
-                    if e['map'].startswith('MAP_LEGENDS_KANTO_') and e['map'] not in old)
+                    if e['map'].startswith(('MAP_LEGENDS_KANTO_', 'MAP_LEGENDS_JOHTO_')) and e['map'] not in old
+                    and (not johto_only or e['map'].startswith('MAP_LEGENDS_JOHTO_')))
     names = {}
     for path in read(commit, 'data/maps/map_groups.json').decode().splitlines():
-        match = re.match(r'\s*"(LegendsKanto_\w+)"', path)
+        match = re.match(r'\s*"(Legends(?:Kanto|Johto)_\w+)"', path)
         if match:
             name = match[1]
             source = json.loads(read(commit, f'data/maps/{name}/map.json'))
-            human = name.removeprefix('LegendsKanto_')
+            human = name.split('_', 1)[1]
             human = re.sub(r'([a-z])([A-Z])', r'\1 \2', human).replace('_', ' ')
             human = re.sub(r'Route(\d+)', r'Route \1', human).replace('Mt Ember', 'Mt. Ember').replace('Mt Moon', 'Mt. Moon')
             names[source['id']] = human
@@ -48,7 +53,12 @@ def main():
     result = []
     for ident in selected:
         source = encounters[ident]
-        region = 'Sevii' if ident.startswith('MAP_LEGENDS_KANTO_MT_EMBER_') else old.get(ident, {}).get('region', 'Kanto')
+        if ident.startswith('MAP_LEGENDS_JOHTO_'):
+            region = 'Johto'
+        elif ident.startswith('MAP_LEGENDS_KANTO_MT_EMBER_'):
+            region = 'Sevii'
+        else:
+            region = old.get(ident, {}).get('region', 'Kanto')
         out = dict(id=ident, name=old.get(ident, {}).get('name', names.get(ident, ident)), region=region, methods=[])
         for key, method, label in [('land_mons', 'land', 'Land'), ('water_mons', 'surf', 'Surf'),
                                    ('rock_smash_mons', 'rock', 'Rock Smash'), ('fishing_mons', None, None)]:
@@ -80,6 +90,8 @@ def main():
                 if prior and method['encounterRate'] == prior['encounterRate'] and sorted(method['entries'], key=lambda e: e['id']) == sorted(prior['entries'], key=lambda e: e['id']):
                     out['methods'][index] = prior
         result.append(out)
+    if johto_only:
+        result = [m for m in old.values() if m.get('region') not in ('Johto', 'Grotto')] + result
     data['maps'] = result + [m for m in old.values() if m.get('region') == 'Grotto']
     TARGET.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
     print(f'Review snapshot {commit}: {len(result)} ordinary locations, {len(data["maps"]) - len(result)} preserved grotto supplements')

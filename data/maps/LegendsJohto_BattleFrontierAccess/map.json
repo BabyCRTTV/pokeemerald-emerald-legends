@@ -1,0 +1,36 @@
+{
+  "id": "MAP_LEGENDS_JOHTO_BATTLE_FRONTIER_ACCESS",
+  "name": "LegendsJohto_BattleFrontierAccess",
+  "layout": "LAYOUT_LEGENDS_JOHTO_BATTLE_FRONTIER_ACCESS",
+  "music": "MUS_B_FRONTIER",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LEGENDS_ROUTE40",
+  "requires_flash": false,
+  "weather": "2",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_LEGENDS_JOHTO_ROUTE40",
+      "offset": 3,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 14,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_FRONTIER_FERRY_OFFICE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

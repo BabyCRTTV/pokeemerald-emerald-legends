@@ -1,4 +1,5 @@
 #include "global.h"
+#include "legends_johto.h"
 #include "constants/metatile_labels.h"
 #include "legends_grass.h"
 #include "legends_grotto_review.h"
@@ -420,9 +421,13 @@ void CameraUpdateNoObjectRefresh(void)
 
     if (deltaX != 0 || deltaY != 0)
     {
-        CameraMove(deltaX, deltaY);
+        const struct MapLayout *oldLayout = gMapHeader.mapLayout;
+        bool8 crossedMap = CameraMove(deltaX, deltaY);
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        if (crossedMap && LegendsJohtoGetConnectionTiles(oldLayout, gMapHeader.mapLayout) != NULL)
+            DrawWholeMapView();
+        else
+            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
     }
 
     AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);

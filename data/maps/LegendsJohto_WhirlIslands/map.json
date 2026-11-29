@@ -1,0 +1,59 @@
+{
+  "id": "MAP_LEGENDS_JOHTO_WHIRL_ISLANDS",
+  "name": "LegendsJohto_WhirlIslands",
+  "layout": "LAYOUT_LEGENDS_JOHTO_WHIRL_ISLANDS",
+  "music": "MUS_CAVE_OF_ORIGIN",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LEGENDS_ROUTE41",
+  "requires_flash": false,
+  "weather": "0",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_JOHTO_WHIRL_ISLANDS_1",
+      "graphics_id": "21",
+      "x": 9,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LegendsJohto_WhirlIslands_Object1",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_JOHTO_WHIRL_ISLANDS_2",
+      "graphics_id": "16633",
+      "x": 7,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LegendsJohto_WhirlIslands_Object2",
+      "flag": "1255"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_ROUTE41",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -1,0 +1,74 @@
+{
+  "id": "MAP_LEGENDS_JOHTO_MAHOGANY_TOWN",
+  "name": "LegendsJohto_MahoganyTown",
+  "layout": "LAYOUT_LEGENDS_JOHTO_MAHOGANY_TOWN",
+  "music": "MUS_FALLARBOR",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LEGENDS_MAHOGANY_TOWN",
+  "requires_flash": false,
+  "weather": "2",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_LEGENDS_JOHTO_ROUTE42",
+      "offset": 1,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_LEGENDS_JOHTO_ROUTE43",
+      "offset": 1,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_LEGENDS_JOHTO_ROUTE44",
+      "offset": 2,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_MAHOGANY_POKEMON_CENTER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_MAHOGANY_POKE_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_MAHOGANY_GYM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_ROCKET_HIDEOUT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_LEGENDS_JOHTO_MAHOGANY_FISHERS_HOUSE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

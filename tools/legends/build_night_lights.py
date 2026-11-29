@@ -70,6 +70,9 @@ def main():
  pairs=set();sibling_primary={'general':set(),'general_frlg':set()}
  for path in (ROOT/'data/maps').glob('*/map.json'):
   m=json.loads(path.read_text());l=layouts[m['layout']]
+  # The imported maps already use the reviewed light palette and projected
+  # tile indices. A second allocation would change the cross-tileset edges.
+  if m['name'].startswith('LegendsJohto_'):continue
   if m['map_type'] not in ('MAP_TYPE_CITY','MAP_TYPE_TOWN','MAP_TYPE_ROUTE','MAP_TYPE_OCEAN_ROUTE') or 'General' not in l['primary_tileset']:continue
   family='general_frlg' if 'Frlg' in l['primary_tileset'] or 'Legends' in l['primary_tileset'] else 'general'
   symbol=l['secondary_tileset']
@@ -87,6 +90,12 @@ def main():
   meta=re.search(r'\.metatiles = (\w+)',body)[1];mt=re.search(r'const u16 '+meta+r'\[\] = INCBIN_U16\("([^\"]+)',headers)[1]
   gfx=re.search(r'\.tiles = (\w+)',body)[1];image=re.search(r'const u32 '+gfx+r'\[\] = INCGFX_U32\("([^\"]+)',headers)[1]
   pairs.add((family,symbol,meta,mt,image))
+ # Keep the original Johto palette in the asset set for older Porymap
+ # layouts. Its lighting was already allocated before the native import.
+ for item in previous.get('secondary', ()):
+  if item['symbol']=='gTileset_LegendsJohto':
+   meta=re.search(r'const struct Tileset gTileset_LegendsJohto\s*=\s*\{.*?\.metatiles = (\w+)',headers,re.S)[1]
+   pairs.add((item['family'],item['symbol'],meta,item['metatiles'],item['tiles']))
  manifest={'families':{},'secondary':[],'native_metatiles':{meta:mt for f,s,meta,mt,gfx in sorted(pairs)},'glass_palettes':[],'swap_bodies':{}}
  redirects={};swaps={}
  for family,selected in SELECTION.items():

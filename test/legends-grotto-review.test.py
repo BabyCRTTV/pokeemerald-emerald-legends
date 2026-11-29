@@ -18,7 +18,9 @@ def cells(layout):
 class Grottos(unittest.TestCase):
     def test_append_only_ids_and_unchanged_routes(self):
         after = read('data/maps/map_groups.json')
-        self.assertEqual(list(BASE['groups']),list(after))
+        published = list(BASE['groups'])
+        self.assertEqual(published, list(after)[:len(published)])
+        self.assertEqual(list(after), ['group_order', *after['group_order']])
         for group, before in BASE['groups'].items():
             self.assertEqual(before['sha256'], digest(after[group][:before['count']]))
         layouts = read('data/layouts/layouts.json')['layouts']
@@ -29,6 +31,9 @@ class Grottos(unittest.TestCase):
             self.assertEqual(len(new),2 if route=='PetalburgWoods' else 1)
             current['bg_events']=[b for b in current['bg_events'] if b not in new]
             if route == 'PetalburgWoods':
+                monk = current['object_events'].pop()
+                self.assertEqual(monk['script'], 'PlateMonk_Insect')
+                self.assertEqual((monk['x'], monk['y']), (8, 34))
                 # Day Off appends one object. Keep checking every older event and index.
                 self.assertEqual(current['object_events'].pop(), {
                     'graphics_id': 'OBJ_EVENT_GFX_LEGENDS_WOODS_PLAY_SIGN',

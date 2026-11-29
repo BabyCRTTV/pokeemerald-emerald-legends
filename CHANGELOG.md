@@ -4,6 +4,12 @@ All notable Pokémon Emerald: Legends project changes are documented here.
 
 For build-specific player views, see [CHANGELOG-RELEASE.md](CHANGELOG-RELEASE.md) and [CHANGELOG-DEBUG.md](CHANGELOG-DEBUG.md). The canonical history below records the project as a whole.
 
+## [0.0.95] - 2026-11-28
+
+- Opened the road west from Viridian through Tohjo Falls into Johto, with 117 maps, new encounters and a Johto League journey.
+- Added Elm’s field survey, eight Johto badges, town Fly stops and optional activities such as the National Park and Pokéathlon.
+- Added nineteen plate-giving monks across Hoenn and a final Littleroot visit that awarded the Azure Flute.
+
 ## [0.0.94] - 2026-11-21
 
 - Snow-prone routes in Hoenn and Kanto can now roll autumn snow (10%) or light flurries under overcast skies (30%), spring hail (20%) and heavy winter blizzards (15%).

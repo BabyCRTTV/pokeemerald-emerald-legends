@@ -1,10 +1,10 @@
 {
-  "wikiDexRevision": "1.6.7",
-  "gameVersion": "0.0.94",
+  "wikiDexRevision": "1.6.8",
+  "gameVersion": "0.0.95",
   "sourceCommit": "a023c35039bfe2de23ed3b4388bc22a9343d4690",
   "source": "src/data/wild_encounters.json, src/data/legends_seasonal_encounters.h and src/data/pokemon/species_info/gen_*_families.h",
   "methodNote": "Percentages are conditional encounter shares for the selected method and season, not chances per step. Native lure/ability modifiers, scripted encounters and gifts are separate.",
-  "coverageNote": "Active Emerald tables, shipped Legends Kanto/Mt. Ember expedition tables and the four Wyrmtide descent rosters. Unused upstream FRLG tables and nondefault Altering Cave rotations are excluded. Scripted legendary battles are documented separately.",
+  "coverageNote": "Active Emerald tables, shipped Legends Kanto/Mt. Ember expedition tables, Johto’s ordinary encounter tables and the four Wyrmtide descent rosters. Unused upstream FRLG tables and nondefault Altering Cave rotations are excluded. Scripted legendary battles are documented separately.",
   "species": [
     {
       "id": "BULBASAUR",
@@ -49981,6 +49981,6395 @@
       ]
     },
     {
+      "id": "MAP_LEGENDS_WYRMTIDE_DESCENT1",
+      "name": "Wyrmtide Isle — Descent 1",
+      "region": "Hoenn",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Cave",
+          "encounterRate": 8,
+          "entries": [
+            {
+              "id": "GOLBAT",
+              "min": 48,
+              "max": 54,
+              "rate": 30
+            },
+            {
+              "id": "GRAVELER",
+              "min": 48,
+              "max": 54,
+              "rate": 30
+            },
+            {
+              "id": "SABLEYE",
+              "min": 48,
+              "max": 54,
+              "rate": 14
+            },
+            {
+              "id": "MAWILE",
+              "min": 48,
+              "max": 54,
+              "rate": 10
+            },
+            {
+              "id": "NOSEPASS",
+              "min": 48,
+              "max": 54,
+              "rate": 5
+            },
+            {
+              "id": "CARBINK",
+              "min": 48,
+              "max": 54,
+              "rate": 5
+            },
+            {
+              "id": "BAGON",
+              "min": 48,
+              "max": 54,
+              "rate": 4
+            },
+            {
+              "id": "GIBLE",
+              "min": 48,
+              "max": 54,
+              "rate": 1
+            },
+            {
+              "id": "ONIX",
+              "min": 48,
+              "max": 54,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_WYRMTIDE_DESCENT2",
+      "name": "Wyrmtide Isle — Descent 2",
+      "region": "Hoenn",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Cave",
+          "encounterRate": 8,
+          "entries": [
+            {
+              "id": "GOLBAT",
+              "min": 50,
+              "max": 56,
+              "rate": 30
+            },
+            {
+              "id": "GRAVELER",
+              "min": 50,
+              "max": 56,
+              "rate": 30
+            },
+            {
+              "id": "SABLEYE",
+              "min": 50,
+              "max": 56,
+              "rate": 14
+            },
+            {
+              "id": "MAWILE",
+              "min": 50,
+              "max": 56,
+              "rate": 10
+            },
+            {
+              "id": "NOSEPASS",
+              "min": 50,
+              "max": 56,
+              "rate": 5
+            },
+            {
+              "id": "CARBINK",
+              "min": 50,
+              "max": 56,
+              "rate": 5
+            },
+            {
+              "id": "NOIBAT",
+              "min": 50,
+              "max": 56,
+              "rate": 4
+            },
+            {
+              "id": "AXEW",
+              "min": 50,
+              "max": 56,
+              "rate": 1
+            },
+            {
+              "id": "ONIX",
+              "min": 50,
+              "max": 56,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_WYRMTIDE_DESCENT3",
+      "name": "Wyrmtide Isle — Descent 3",
+      "region": "Hoenn",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Cave",
+          "encounterRate": 8,
+          "entries": [
+            {
+              "id": "GOLBAT",
+              "min": 53,
+              "max": 59,
+              "rate": 30
+            },
+            {
+              "id": "GRAVELER",
+              "min": 53,
+              "max": 59,
+              "rate": 30
+            },
+            {
+              "id": "SABLEYE",
+              "min": 53,
+              "max": 59,
+              "rate": 14
+            },
+            {
+              "id": "MAWILE",
+              "min": 53,
+              "max": 59,
+              "rate": 10
+            },
+            {
+              "id": "NOSEPASS",
+              "min": 53,
+              "max": 59,
+              "rate": 5
+            },
+            {
+              "id": "CARBINK",
+              "min": 53,
+              "max": 59,
+              "rate": 5
+            },
+            {
+              "id": "DRUDDIGON",
+              "min": 53,
+              "max": 59,
+              "rate": 4
+            },
+            {
+              "id": "DEINO",
+              "min": 53,
+              "max": 59,
+              "rate": 1
+            },
+            {
+              "id": "ONIX",
+              "min": 53,
+              "max": 59,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_WYRMTIDE_DESCENT4",
+      "name": "Wyrmtide Isle — Descent 4",
+      "region": "Hoenn",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Cave",
+          "encounterRate": 8,
+          "entries": [
+            {
+              "id": "GOLBAT",
+              "min": 55,
+              "max": 61,
+              "rate": 30
+            },
+            {
+              "id": "GRAVELER",
+              "min": 55,
+              "max": 61,
+              "rate": 30
+            },
+            {
+              "id": "SABLEYE",
+              "min": 55,
+              "max": 61,
+              "rate": 14
+            },
+            {
+              "id": "MAWILE",
+              "min": 55,
+              "max": 61,
+              "rate": 10
+            },
+            {
+              "id": "NOSEPASS",
+              "min": 55,
+              "max": 61,
+              "rate": 5
+            },
+            {
+              "id": "CARBINK",
+              "min": 55,
+              "max": 61,
+              "rate": 5
+            },
+            {
+              "id": "GABITE",
+              "min": 55,
+              "max": 61,
+              "rate": 4
+            },
+            {
+              "id": "FRAXURE",
+              "min": 55,
+              "max": 61,
+              "rate": 1
+            },
+            {
+              "id": "ONIX",
+              "min": 55,
+              "max": 61,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE22",
+      "name": "Route 22",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "NIDORAN_M",
+              "min": 32,
+              "max": 34,
+              "rate": 25
+            },
+            {
+              "id": "NIDORAN_F",
+              "min": 33,
+              "max": 35,
+              "rate": 25
+            },
+            {
+              "id": "SPEAROW",
+              "min": 34,
+              "max": 36,
+              "rate": 14
+            },
+            {
+              "id": "MANKEY",
+              "min": 32,
+              "max": 34,
+              "rate": 14
+            },
+            {
+              "id": "RATTATA",
+              "min": 33,
+              "max": 35,
+              "rate": 11
+            },
+            {
+              "id": "FEAROW",
+              "min": 34,
+              "max": 36,
+              "rate": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE26",
+      "name": "Route 26",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "PONYTA",
+              "min": 36,
+              "max": 38,
+              "rate": 25
+            },
+            {
+              "id": "DODUO",
+              "min": 37,
+              "max": 39,
+              "rate": 25
+            },
+            {
+              "id": "RATICATE",
+              "min": 38,
+              "max": 40,
+              "rate": 14
+            },
+            {
+              "id": "SANDSLASH",
+              "min": 36,
+              "max": 38,
+              "rate": 14
+            },
+            {
+              "id": "DODRIO",
+              "min": 37,
+              "max": 39,
+              "rate": 11
+            },
+            {
+              "id": "ARBOK",
+              "min": 38,
+              "max": 40,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 64
+            },
+            {
+              "id": "WOOPER",
+              "min": 37,
+              "max": 39,
+              "rate": 31
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 38,
+              "max": 40,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 31,
+              "max": 34,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 33,
+              "max": 35,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 31,
+              "max": 34,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 33,
+              "max": 35,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 31,
+              "max": 33,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 32,
+              "max": 34,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 33,
+              "max": 35,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 31,
+              "max": 33,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE27_EAST",
+      "name": "Route 27East",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "DODUO",
+              "min": 35,
+              "max": 37,
+              "rate": 25
+            },
+            {
+              "id": "RATICATE",
+              "min": 36,
+              "max": 38,
+              "rate": 25
+            },
+            {
+              "id": "PONYTA",
+              "min": 37,
+              "max": 39,
+              "rate": 14
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 35,
+              "max": 37,
+              "rate": 14
+            },
+            {
+              "id": "SANDSLASH",
+              "min": 36,
+              "max": 38,
+              "rate": 11
+            },
+            {
+              "id": "DODRIO",
+              "min": 37,
+              "max": 39,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 35,
+              "max": 37,
+              "rate": 64
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 36,
+              "max": 38,
+              "rate": 31
+            },
+            {
+              "id": "MANTINE",
+              "min": 37,
+              "max": 39,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 30,
+              "max": 33,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 32,
+              "max": 34,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 30,
+              "max": 33,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 32,
+              "max": 34,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 30,
+              "max": 32,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 31,
+              "max": 33,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 32,
+              "max": 34,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 30,
+              "max": 32,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE27_WEST",
+      "name": "Route 27West",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "SENTRET",
+              "min": 34,
+              "max": 36,
+              "rate": 25
+            },
+            {
+              "id": "RATICATE",
+              "min": 35,
+              "max": 37,
+              "rate": 25
+            },
+            {
+              "id": "DODUO",
+              "min": 36,
+              "max": 38,
+              "rate": 14
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 34,
+              "max": 36,
+              "rate": 14
+            },
+            {
+              "id": "NOCTOWL",
+              "min": 35,
+              "max": 37,
+              "rate": 11
+            },
+            {
+              "id": "PONYTA",
+              "min": 36,
+              "max": 38,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 34,
+              "max": 36,
+              "rate": 64
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 35,
+              "max": 37,
+              "rate": 31
+            },
+            {
+              "id": "MANTINE",
+              "min": 36,
+              "max": 38,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 29,
+              "max": 32,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 31,
+              "max": 33,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 29,
+              "max": 32,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 31,
+              "max": 33,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 29,
+              "max": 31,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 30,
+              "max": 32,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 31,
+              "max": 33,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 29,
+              "max": 31,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_TOHJO_FALLS",
+      "name": "Tohjo Falls",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 8,
+          "entries": [
+            {
+              "id": "ZUBAT",
+              "min": 34,
+              "max": 38,
+              "rate": 31
+            },
+            {
+              "id": "SLOWPOKE",
+              "min": 34,
+              "max": 38,
+              "rate": 26
+            },
+            {
+              "id": "GOLBAT",
+              "min": 35,
+              "max": 38,
+              "rate": 15
+            },
+            {
+              "id": "RATTATA",
+              "min": 34,
+              "max": 38,
+              "rate": 14
+            },
+            {
+              "id": "SLOWBRO",
+              "min": 34,
+              "max": 37,
+              "rate": 14
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 34,
+              "max": 36,
+              "rate": 64
+            },
+            {
+              "id": "WOOPER",
+              "min": 35,
+              "max": 37,
+              "rate": 31
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 36,
+              "max": 38,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 29,
+              "max": 32,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 31,
+              "max": 33,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 29,
+              "max": 32,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 31,
+              "max": 33,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 29,
+              "max": 31,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 30,
+              "max": 32,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 31,
+              "max": 33,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 29,
+              "max": 31,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE29",
+      "name": "Route 29",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "SENTRET",
+              "min": 34,
+              "max": 36,
+              "rate": 25
+            },
+            {
+              "id": "HOOTHOOT",
+              "min": 35,
+              "max": 37,
+              "rate": 25
+            },
+            {
+              "id": "PIDGEY",
+              "min": 36,
+              "max": 38,
+              "rate": 14
+            },
+            {
+              "id": "LEDYBA",
+              "min": 34,
+              "max": 36,
+              "rate": 14
+            },
+            {
+              "id": "RATTATA",
+              "min": 35,
+              "max": 37,
+              "rate": 11
+            },
+            {
+              "id": "FURRET",
+              "min": 36,
+              "max": 38,
+              "rate": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE30",
+      "name": "Route 30",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "LEDYBA",
+              "min": 36,
+              "max": 38,
+              "rate": 25
+            },
+            {
+              "id": "WEEDLE",
+              "min": 37,
+              "max": 39,
+              "rate": 25
+            },
+            {
+              "id": "CATERPIE",
+              "min": 38,
+              "max": 40,
+              "rate": 14
+            },
+            {
+              "id": "SPINARAK",
+              "min": 36,
+              "max": 38,
+              "rate": 14
+            },
+            {
+              "id": "HOOTHOOT",
+              "min": 37,
+              "max": 39,
+              "rate": 11
+            },
+            {
+              "id": "BELLSPROUT",
+              "min": 38,
+              "max": 40,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 64
+            },
+            {
+              "id": "WOOPER",
+              "min": 37,
+              "max": 39,
+              "rate": 31
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 38,
+              "max": 40,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 31,
+              "max": 34,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 33,
+              "max": 35,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 31,
+              "max": 34,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 33,
+              "max": 35,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 31,
+              "max": 33,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 32,
+              "max": 34,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 33,
+              "max": 35,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 31,
+              "max": 33,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE31",
+      "name": "Route 31",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "BELLSPROUT",
+              "min": 37,
+              "max": 39,
+              "rate": 25
+            },
+            {
+              "id": "HOOTHOOT",
+              "min": 38,
+              "max": 40,
+              "rate": 25
+            },
+            {
+              "id": "GASTLY",
+              "min": 39,
+              "max": 41,
+              "rate": 14
+            },
+            {
+              "id": "ZUBAT",
+              "min": 37,
+              "max": 39,
+              "rate": 14
+            },
+            {
+              "id": "LEDYBA",
+              "min": 38,
+              "max": 40,
+              "rate": 11
+            },
+            {
+              "id": "PIDGEOTTO",
+              "min": 39,
+              "max": 41,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 37,
+              "max": 39,
+              "rate": 64
+            },
+            {
+              "id": "WOOPER",
+              "min": 38,
+              "max": 40,
+              "rate": 31
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 32,
+              "max": 35,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 34,
+              "max": 36,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 32,
+              "max": 35,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 32,
+              "max": 34,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 33,
+              "max": 35,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 36,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 32,
+              "max": 34,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE32",
+      "name": "Route 32",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "MAREEP",
+              "min": 39,
+              "max": 41,
+              "rate": 25
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 25
+            },
+            {
+              "id": "HOPPIP",
+              "min": 41,
+              "max": 43,
+              "rate": 14
+            },
+            {
+              "id": "EKANS",
+              "min": 39,
+              "max": 41,
+              "rate": 14
+            },
+            {
+              "id": "BELLSPROUT",
+              "min": 40,
+              "max": 42,
+              "rate": 11
+            },
+            {
+              "id": "FLAAFFY",
+              "min": 41,
+              "max": 43,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 64
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 31
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 37,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 37,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_UNION_CAVE",
+      "name": "Union Cave",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 8,
+          "entries": [
+            {
+              "id": "GEODUDE",
+              "min": 40,
+              "max": 42,
+              "rate": 25
+            },
+            {
+              "id": "ONIX",
+              "min": 41,
+              "max": 43,
+              "rate": 25
+            },
+            {
+              "id": "ZUBAT",
+              "min": 42,
+              "max": 44,
+              "rate": 14
+            },
+            {
+              "id": "SANDSHREW",
+              "min": 40,
+              "max": 42,
+              "rate": 14
+            },
+            {
+              "id": "WOOPER",
+              "min": 41,
+              "max": 43,
+              "rate": 11
+            },
+            {
+              "id": "GRAVELER",
+              "min": 42,
+              "max": 44,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 40,
+              "max": 42,
+              "rate": 64
+            },
+            {
+              "id": "WOOPER",
+              "min": 41,
+              "max": 43,
+              "rate": 31
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 42,
+              "max": 44,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 38,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 37,
+              "max": 39,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 38,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 37,
+              "max": 39,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 35,
+              "max": 37,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 36,
+              "max": 38,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 37,
+              "max": 39,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE33",
+      "name": "Route 33",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "HOPPIP",
+              "min": 42,
+              "max": 44,
+              "rate": 25
+            },
+            {
+              "id": "RATTATA",
+              "min": 43,
+              "max": 45,
+              "rate": 25
+            },
+            {
+              "id": "SPEAROW",
+              "min": 44,
+              "max": 46,
+              "rate": 14
+            },
+            {
+              "id": "ZUBAT",
+              "min": 42,
+              "max": 44,
+              "rate": 14
+            },
+            {
+              "id": "AIPOM",
+              "min": 43,
+              "max": 45,
+              "rate": 11
+            },
+            {
+              "id": "SKIPLOOM",
+              "min": 44,
+              "max": 46,
+              "rate": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_SLOWPOKE_WELL",
+      "name": "Slowpoke Well",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 8,
+          "entries": [
+            {
+              "id": "SLOWPOKE",
+              "min": 41,
+              "max": 45,
+              "rate": 34
+            },
+            {
+              "id": "ZUBAT",
+              "min": 41,
+              "max": 45,
+              "rate": 34
+            },
+            {
+              "id": "GOLBAT",
+              "min": 41,
+              "max": 45,
+              "rate": 16
+            },
+            {
+              "id": "SLOWBRO",
+              "min": 41,
+              "max": 45,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "SLOWPOKE",
+              "min": 41,
+              "max": 43,
+              "rate": 64
+            },
+            {
+              "id": "WOOPER",
+              "min": 42,
+              "max": 44,
+              "rate": 31
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 43,
+              "max": 45,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 36,
+              "max": 39,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 38,
+              "max": 40,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 36,
+              "max": 39,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 38,
+              "max": 40,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 37,
+              "max": 39,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 38,
+              "max": 40,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 36,
+              "max": 38,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_NEW_BARK_TOWN",
+      "name": "New Bark Town",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 34,
+              "max": 36,
+              "rate": 64
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 35,
+              "max": 37,
+              "rate": 31
+            },
+            {
+              "id": "MANTINE",
+              "min": 36,
+              "max": 38,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 29,
+              "max": 32,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 31,
+              "max": 33,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 29,
+              "max": 32,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 31,
+              "max": 33,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 29,
+              "max": 31,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 30,
+              "max": 32,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 31,
+              "max": 33,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 29,
+              "max": 31,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_CHERRYGROVE_CITY",
+      "name": "Cherrygrove City",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 34,
+              "max": 36,
+              "rate": 64
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 35,
+              "max": 37,
+              "rate": 31
+            },
+            {
+              "id": "MANTINE",
+              "min": 36,
+              "max": 38,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 29,
+              "max": 32,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 31,
+              "max": 33,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 29,
+              "max": 32,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 31,
+              "max": 33,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 29,
+              "max": 31,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 30,
+              "max": 32,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 31,
+              "max": 33,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 29,
+              "max": 31,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_VIOLET_CITY",
+      "name": "Violet City",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 37,
+              "max": 39,
+              "rate": 64
+            },
+            {
+              "id": "WOOPER",
+              "min": 38,
+              "max": 40,
+              "rate": 31
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 32,
+              "max": 35,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 34,
+              "max": 36,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 32,
+              "max": 35,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 32,
+              "max": 34,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 33,
+              "max": 35,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 36,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 32,
+              "max": 34,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ILEX_FOREST",
+      "name": "Ilex Forest",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "ODDISH",
+              "min": 43,
+              "max": 45,
+              "rate": 25
+            },
+            {
+              "id": "PARAS",
+              "min": 44,
+              "max": 46,
+              "rate": 20
+            },
+            {
+              "id": "HOOTHOOT",
+              "min": 45,
+              "max": 47,
+              "rate": 10
+            },
+            {
+              "id": "CATERPIE",
+              "min": 43,
+              "max": 45,
+              "rate": 10
+            },
+            {
+              "id": "WEEDLE",
+              "min": 44,
+              "max": 46,
+              "rate": 10
+            },
+            {
+              "id": "VENONAT",
+              "min": 45,
+              "max": 47,
+              "rate": 10
+            },
+            {
+              "id": "PARASECT",
+              "min": 44,
+              "max": 46,
+              "rate": 5
+            },
+            {
+              "id": "NOCTOWL",
+              "min": 45,
+              "max": 47,
+              "rate": 4
+            },
+            {
+              "id": "PINECO",
+              "min": 43,
+              "max": 45,
+              "rate": 4
+            },
+            {
+              "id": "BEEDRILL",
+              "min": 44,
+              "max": 46,
+              "rate": 1
+            },
+            {
+              "id": "BUTTERFREE",
+              "min": 45,
+              "max": 47,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 64
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 31
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 37,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 37,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE34",
+      "name": "Route 34",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "DROWZEE",
+              "min": 45,
+              "max": 49,
+              "rate": 30
+            },
+            {
+              "id": "SNUBBULL",
+              "min": 46,
+              "max": 48,
+              "rate": 20
+            },
+            {
+              "id": "ABRA",
+              "min": 45,
+              "max": 47,
+              "rate": 14
+            },
+            {
+              "id": "DITTO",
+              "min": 46,
+              "max": 49,
+              "rate": 11
+            },
+            {
+              "id": "RATTATA",
+              "min": 47,
+              "max": 49,
+              "rate": 10
+            },
+            {
+              "id": "PIDGEOTTO",
+              "min": 45,
+              "max": 47,
+              "rate": 5
+            },
+            {
+              "id": "GRANBULL",
+              "min": 46,
+              "max": 48,
+              "rate": 5
+            },
+            {
+              "id": "RATICATE",
+              "min": 47,
+              "max": 49,
+              "rate": 4
+            },
+            {
+              "id": "HYPNO",
+              "min": 46,
+              "max": 48,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 64
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 31
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 37,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 37,
+              "rate": 40
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEAKING",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "GYARADOS",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE35",
+      "name": "Route 35",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "YANMA",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "NIDORAN_F",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "ABRA",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "PSYDUCK",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_NATIONAL_PARK",
+      "name": "National Park",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "SCYTHER",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "PINSIR",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "CATERPIE",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "SUNKERN",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE36",
+      "name": "Route 36",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "STANTLER",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "GROWLITHE",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "VULPIX",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "HOOTHOOT",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_RUINS_OF_ALPH",
+      "name": "Ruins Of Alph",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "UNOWN",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "NATU",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "WOOPER",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "SMEARGLE",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE37",
+      "name": "Route 37",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "STANTLER",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "PIDGEOTTO",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "LEDIAN",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "ARIADOS",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE38",
+      "name": "Route 38",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "MAGNEMITE",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "TAUROS",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "FARFETCHD",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "RATICATE",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE39",
+      "name": "Route 39",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "MILTANK",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "TAUROS",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "MEOWTH",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "MAGNEMITE",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE40",
+      "name": "Route 40",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "KRABBY",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "SHELLDER",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "STARYU",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "MANTINE",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "SEEL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "KRABBY",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KRABBY",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "HORSEA",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KINGLER",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "STARYU",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "CORSOLA",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEADRA",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "LANTURN",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE41",
+      "name": "Route 41",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "MANTINE",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "SEEL",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "MANTINE",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "SEEL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "KRABBY",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KRABBY",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "HORSEA",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KINGLER",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "STARYU",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "CORSOLA",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEADRA",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "LANTURN",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE42",
+      "name": "Route 42",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "MAREEP",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "FLAAFFY",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "MANKEY",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "SPEAROW",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE43",
+      "name": "Route 43",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "GIRAFARIG",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "VENONAT",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "NOCTOWL",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "FLAAFFY",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_LAKE_OF_RAGE",
+      "name": "Lake Of Rage",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "GYARADOS",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "SLOWPOKE",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 39,
+              "max": 42,
+              "rate": 61
+            },
+            {
+              "id": "GYARADOS",
+              "min": 40,
+              "max": 43,
+              "rate": 35
+            },
+            {
+              "id": "SEAKING",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE44",
+      "name": "Route 44",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "TANGELA",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "LICKITUNG",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "WEEPINBELL",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ICE_PATH",
+      "name": "Ice Path",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "SWINUB",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "JYNX",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "DELIBIRD",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "GOLBAT",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE45",
+      "name": "Route 45",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "GLIGAR",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "SKARMORY",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "GRAVELER",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "DONPHAN",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE46",
+      "name": "Route 46",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "PHANPY",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "GEODUDE",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "SPEAROW",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "AIPOM",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE47",
+      "name": "Route 47",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "DITTO",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "FEAROW",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "MILTANK",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "FARFETCHD",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "MANTINE",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "SEEL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "KRABBY",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KRABBY",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "HORSEA",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KINGLER",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "STARYU",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "CORSOLA",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEADRA",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "LANTURN",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE48",
+      "name": "Route 48",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "GLOOM",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "TAUROS",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "GIRAFARIG",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "HOPPIP",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_SAFARI_ZONE_GATE",
+      "name": "Safari Zone Gate",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "CHANSEY",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "SKIPLOOM",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "RATICATE",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "PINSIR",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_SAFARI_ZONE",
+      "name": "Safari Zone",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "KANGASKHAN",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "CHANSEY",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "LARVITAR",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "SCYTHER",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_ROUTE28",
+      "name": "Route 28",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "RAPIDASH",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "TANGELA",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "URSARING",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "SNEASEL",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_MT_SILVER",
+      "name": "Mt Silver",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "LARVITAR",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "URSARING",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "SNEASEL",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "DONPHAN",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_CLIFF_EDGE_GATE",
+      "name": "Cliff Edge Gate",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "KRABBY",
+              "min": 48,
+              "max": 53,
+              "rate": 34
+            },
+            {
+              "id": "SHUCKLE",
+              "min": 49,
+              "max": 54,
+              "rate": 34
+            },
+            {
+              "id": "GEODUDE",
+              "min": 50,
+              "max": 55,
+              "rate": 16
+            },
+            {
+              "id": "MACHOP",
+              "min": 51,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "MANTINE",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "SEEL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "KRABBY",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KRABBY",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "HORSEA",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KINGLER",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "STARYU",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "CORSOLA",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEADRA",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "LANTURN",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_OLIVINE_CITY",
+      "name": "Olivine City",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "MANTINE",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "SEEL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "KRABBY",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KRABBY",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "HORSEA",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KINGLER",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "STARYU",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "CORSOLA",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEADRA",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "LANTURN",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_CIANWOOD_CITY",
+      "name": "Cianwood City",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "MANTINE",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "SEEL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "KRABBY",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KRABBY",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "HORSEA",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KINGLER",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "STARYU",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "CORSOLA",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEADRA",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "LANTURN",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_BLACKTHORN_CITY",
+      "name": "Blackthorn City",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_BURNED_TOWER",
+      "name": "Burned Tower",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "KOFFING",
+              "min": 50,
+              "max": 54,
+              "rate": 25
+            },
+            {
+              "id": "RATTATA",
+              "min": 51,
+              "max": 55,
+              "rate": 25
+            },
+            {
+              "id": "MAGMAR",
+              "min": 52,
+              "max": 56,
+              "rate": 14
+            },
+            {
+              "id": "ZUBAT",
+              "min": 50,
+              "max": 54,
+              "rate": 14
+            },
+            {
+              "id": "RATICATE",
+              "min": 51,
+              "max": 55,
+              "rate": 11
+            },
+            {
+              "id": "WEEZING",
+              "min": 52,
+              "max": 56,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_DRAGONS_DEN",
+      "name": "Dragons Den",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "DRATINI",
+              "min": 50,
+              "max": 56,
+              "rate": 34
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 50,
+              "max": 56,
+              "rate": 34
+            },
+            {
+              "id": "DRAGONAIR",
+              "min": 50,
+              "max": 56,
+              "rate": 16
+            },
+            {
+              "id": "GOLBAT",
+              "min": 50,
+              "max": 56,
+              "rate": 16
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "DRATINI",
+              "min": 39,
+              "max": 43,
+              "rate": 65
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 40,
+              "max": 42,
+              "rate": 31
+            },
+            {
+              "id": "DRAGONAIR",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "SEAKING",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "DRATINI",
+              "min": 35,
+              "max": 38,
+              "rate": 19
+            },
+            {
+              "id": "DRAGONAIR",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_WHIRL_ISLANDS",
+      "name": "Whirl Islands",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "SEEL",
+              "min": 50,
+              "max": 54,
+              "rate": 25
+            },
+            {
+              "id": "KRABBY",
+              "min": 51,
+              "max": 55,
+              "rate": 25
+            },
+            {
+              "id": "ZUBAT",
+              "min": 52,
+              "max": 56,
+              "rate": 14
+            },
+            {
+              "id": "GOLBAT",
+              "min": 50,
+              "max": 54,
+              "rate": 14
+            },
+            {
+              "id": "HORSEA",
+              "min": 51,
+              "max": 55,
+              "rate": 11
+            },
+            {
+              "id": "KINGLER",
+              "min": 52,
+              "max": 56,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "SEEL",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "HORSEA",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "SEADRA",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "KRABBY",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KRABBY",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "HORSEA",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KINGLER",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "STARYU",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "CORSOLA",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEADRA",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "LANTURN",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_MT_MORTAR",
+      "name": "Mt Mortar",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "MACHOP",
+              "min": 50,
+              "max": 54,
+              "rate": 25
+            },
+            {
+              "id": "GEODUDE",
+              "min": 51,
+              "max": 55,
+              "rate": 25
+            },
+            {
+              "id": "MACHOKE",
+              "min": 52,
+              "max": 56,
+              "rate": 14
+            },
+            {
+              "id": "GRAVELER",
+              "min": 50,
+              "max": 54,
+              "rate": 14
+            },
+            {
+              "id": "MARILL",
+              "min": 51,
+              "max": 55,
+              "rate": 11
+            },
+            {
+              "id": "GOLBAT",
+              "min": 52,
+              "max": 56,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_DARK_CAVE",
+      "name": "Dark Cave",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "ZUBAT",
+              "min": 50,
+              "max": 54,
+              "rate": 25
+            },
+            {
+              "id": "GEODUDE",
+              "min": 51,
+              "max": 55,
+              "rate": 25
+            },
+            {
+              "id": "DUNSPARCE",
+              "min": 52,
+              "max": 56,
+              "rate": 14
+            },
+            {
+              "id": "GOLBAT",
+              "min": 50,
+              "max": 54,
+              "rate": 14
+            },
+            {
+              "id": "WOBBUFFET",
+              "min": 51,
+              "max": 55,
+              "rate": 11
+            },
+            {
+              "id": "URSARING",
+              "min": 52,
+              "max": 56,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_CLIFF_CAVE",
+      "name": "Cliff Cave",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "MACHOKE",
+              "min": 50,
+              "max": 54,
+              "rate": 25
+            },
+            {
+              "id": "ONIX",
+              "min": 51,
+              "max": 55,
+              "rate": 25
+            },
+            {
+              "id": "GOLBAT",
+              "min": 52,
+              "max": 56,
+              "rate": 14
+            },
+            {
+              "id": "GRAVELER",
+              "min": 50,
+              "max": 54,
+              "rate": 14
+            },
+            {
+              "id": "KINGLER",
+              "min": 51,
+              "max": 55,
+              "rate": 11
+            },
+            {
+              "id": "MISDREAVUS",
+              "min": 52,
+              "max": 56,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "MANTINE",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "SEEL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "KRABBY",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KRABBY",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "HORSEA",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KINGLER",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "STARYU",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "CORSOLA",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEADRA",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "LANTURN",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_SILVER_CAVE",
+      "name": "Silver Cave",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "LARVITAR",
+              "min": 65,
+              "max": 69,
+              "rate": 25
+            },
+            {
+              "id": "PUPITAR",
+              "min": 66,
+              "max": 70,
+              "rate": 25
+            },
+            {
+              "id": "SNEASEL",
+              "min": 67,
+              "max": 71,
+              "rate": 14
+            },
+            {
+              "id": "URSARING",
+              "min": 65,
+              "max": 69,
+              "rate": 14
+            },
+            {
+              "id": "MISDREAVUS",
+              "min": 66,
+              "max": 70,
+              "rate": 11
+            },
+            {
+              "id": "GOLBAT",
+              "min": 67,
+              "max": 71,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_VICTORY_ROAD",
+      "name": "Victory Road",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "GRAVELER",
+              "min": 65,
+              "max": 69,
+              "rate": 25
+            },
+            {
+              "id": "RHYHORN",
+              "min": 66,
+              "max": 70,
+              "rate": 25
+            },
+            {
+              "id": "ONIX",
+              "min": 67,
+              "max": 71,
+              "rate": 14
+            },
+            {
+              "id": "GOLBAT",
+              "min": 65,
+              "max": 69,
+              "rate": 14
+            },
+            {
+              "id": "DONPHAN",
+              "min": 66,
+              "max": 70,
+              "rate": 11
+            },
+            {
+              "id": "RHYDON",
+              "min": 67,
+              "max": 71,
+              "rate": 11
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_RUINS_OF_ALPH_CHAMBER",
+      "name": "Ruins Of Alph Chamber",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "land",
+          "label": "Land",
+          "encounterRate": 14,
+          "entries": [
+            {
+              "id": "UNOWN",
+              "min": 50,
+              "max": 56,
+              "rate": 100
+            }
+          ]
+        },
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "WOOPER",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "MARILL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "QUAGSIRE",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "POLIWHIRL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWAG",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "GOLDEEN",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "MAGIKARP",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "POLIWHIRL",
+              "min": 34,
+              "max": 38,
+              "rate": 44
+            },
+            {
+              "id": "SEAKING",
+              "min": 34,
+              "max": 38,
+              "rate": 41
+            },
+            {
+              "id": "GYARADOS",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP_LEGENDS_JOHTO_BATTLE_FRONTIER_ACCESS",
+      "name": "Battle Frontier Access",
+      "region": "Johto",
+      "methods": [
+        {
+          "id": "surf",
+          "label": "Surf",
+          "encounterRate": 4,
+          "entries": [
+            {
+              "id": "TENTACOOL",
+              "min": 39,
+              "max": 41,
+              "rate": 60
+            },
+            {
+              "id": "MANTINE",
+              "min": 40,
+              "max": 42,
+              "rate": 30
+            },
+            {
+              "id": "TENTACRUEL",
+              "min": 41,
+              "max": 43,
+              "rate": 5
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 39,
+              "max": 41,
+              "rate": 4
+            },
+            {
+              "id": "SEEL",
+              "min": 40,
+              "max": 42,
+              "rate": 1
+            }
+          ]
+        },
+        {
+          "id": "old_rod",
+          "label": "Old Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "MAGIKARP",
+              "min": 34,
+              "max": 36,
+              "rate": 70
+            },
+            {
+              "id": "KRABBY",
+              "min": 35,
+              "max": 37,
+              "rate": 30
+            }
+          ]
+        },
+        {
+          "id": "good_rod",
+          "label": "Good Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KRABBY",
+              "min": 36,
+              "max": 38,
+              "rate": 60
+            },
+            {
+              "id": "HORSEA",
+              "min": 34,
+              "max": 36,
+              "rate": 20
+            },
+            {
+              "id": "CHINCHOU",
+              "min": 35,
+              "max": 37,
+              "rate": 20
+            }
+          ]
+        },
+        {
+          "id": "super_rod",
+          "label": "Super Rod",
+          "encounterRate": 20,
+          "entries": [
+            {
+              "id": "KINGLER",
+              "min": 36,
+              "max": 38,
+              "rate": 40
+            },
+            {
+              "id": "STARYU",
+              "min": 34,
+              "max": 36,
+              "rate": 40
+            },
+            {
+              "id": "CORSOLA",
+              "min": 35,
+              "max": 37,
+              "rate": 15
+            },
+            {
+              "id": "SEADRA",
+              "min": 36,
+              "max": 38,
+              "rate": 4
+            },
+            {
+              "id": "LANTURN",
+              "min": 34,
+              "max": 36,
+              "rate": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "MAP_LEGENDS_GROTTO_LEAFSHADE",
       "name": "Leafshade Hollow",
       "region": "Grotto",
@@ -51293,278 +57682,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "MAP_LEGENDS_WYRMTIDE_DESCENT1",
-      "name": "Wyrmtide Isle — Descent 1",
-      "region": "Hoenn",
-      "methods": [
-        {
-          "id": "land",
-          "label": "Cave",
-          "encounterRate": 8,
-          "entries": [
-            {
-              "id": "GOLBAT",
-              "min": 48,
-              "max": 54,
-              "rate": 30
-            },
-            {
-              "id": "GRAVELER",
-              "min": 48,
-              "max": 54,
-              "rate": 30
-            },
-            {
-              "id": "SABLEYE",
-              "min": 48,
-              "max": 54,
-              "rate": 14
-            },
-            {
-              "id": "MAWILE",
-              "min": 48,
-              "max": 54,
-              "rate": 10
-            },
-            {
-              "id": "NOSEPASS",
-              "min": 48,
-              "max": 54,
-              "rate": 5
-            },
-            {
-              "id": "CARBINK",
-              "min": 48,
-              "max": 54,
-              "rate": 5
-            },
-            {
-              "id": "BAGON",
-              "min": 48,
-              "max": 54,
-              "rate": 4
-            },
-            {
-              "id": "GIBLE",
-              "min": 48,
-              "max": 54,
-              "rate": 1
-            },
-            {
-              "id": "ONIX",
-              "min": 48,
-              "max": 54,
-              "rate": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "MAP_LEGENDS_WYRMTIDE_DESCENT2",
-      "name": "Wyrmtide Isle — Descent 2",
-      "region": "Hoenn",
-      "methods": [
-        {
-          "id": "land",
-          "label": "Cave",
-          "encounterRate": 8,
-          "entries": [
-            {
-              "id": "GOLBAT",
-              "min": 50,
-              "max": 56,
-              "rate": 30
-            },
-            {
-              "id": "GRAVELER",
-              "min": 50,
-              "max": 56,
-              "rate": 30
-            },
-            {
-              "id": "SABLEYE",
-              "min": 50,
-              "max": 56,
-              "rate": 14
-            },
-            {
-              "id": "MAWILE",
-              "min": 50,
-              "max": 56,
-              "rate": 10
-            },
-            {
-              "id": "NOSEPASS",
-              "min": 50,
-              "max": 56,
-              "rate": 5
-            },
-            {
-              "id": "CARBINK",
-              "min": 50,
-              "max": 56,
-              "rate": 5
-            },
-            {
-              "id": "NOIBAT",
-              "min": 50,
-              "max": 56,
-              "rate": 4
-            },
-            {
-              "id": "AXEW",
-              "min": 50,
-              "max": 56,
-              "rate": 1
-            },
-            {
-              "id": "ONIX",
-              "min": 50,
-              "max": 56,
-              "rate": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "MAP_LEGENDS_WYRMTIDE_DESCENT3",
-      "name": "Wyrmtide Isle — Descent 3",
-      "region": "Hoenn",
-      "methods": [
-        {
-          "id": "land",
-          "label": "Cave",
-          "encounterRate": 8,
-          "entries": [
-            {
-              "id": "GOLBAT",
-              "min": 53,
-              "max": 59,
-              "rate": 30
-            },
-            {
-              "id": "GRAVELER",
-              "min": 53,
-              "max": 59,
-              "rate": 30
-            },
-            {
-              "id": "SABLEYE",
-              "min": 53,
-              "max": 59,
-              "rate": 14
-            },
-            {
-              "id": "MAWILE",
-              "min": 53,
-              "max": 59,
-              "rate": 10
-            },
-            {
-              "id": "NOSEPASS",
-              "min": 53,
-              "max": 59,
-              "rate": 5
-            },
-            {
-              "id": "CARBINK",
-              "min": 53,
-              "max": 59,
-              "rate": 5
-            },
-            {
-              "id": "DRUDDIGON",
-              "min": 53,
-              "max": 59,
-              "rate": 4
-            },
-            {
-              "id": "DEINO",
-              "min": 53,
-              "max": 59,
-              "rate": 1
-            },
-            {
-              "id": "ONIX",
-              "min": 53,
-              "max": 59,
-              "rate": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "MAP_LEGENDS_WYRMTIDE_DESCENT4",
-      "name": "Wyrmtide Isle — Descent 4",
-      "region": "Hoenn",
-      "methods": [
-        {
-          "id": "land",
-          "label": "Cave",
-          "encounterRate": 8,
-          "entries": [
-            {
-              "id": "GOLBAT",
-              "min": 55,
-              "max": 61,
-              "rate": 30
-            },
-            {
-              "id": "GRAVELER",
-              "min": 55,
-              "max": 61,
-              "rate": 30
-            },
-            {
-              "id": "SABLEYE",
-              "min": 55,
-              "max": 61,
-              "rate": 14
-            },
-            {
-              "id": "MAWILE",
-              "min": 55,
-              "max": 61,
-              "rate": 10
-            },
-            {
-              "id": "NOSEPASS",
-              "min": 55,
-              "max": 61,
-              "rate": 5
-            },
-            {
-              "id": "CARBINK",
-              "min": 55,
-              "max": 61,
-              "rate": 5
-            },
-            {
-              "id": "GABITE",
-              "min": 55,
-              "max": 61,
-              "rate": 4
-            },
-            {
-              "id": "FRAXURE",
-              "min": 55,
-              "max": 61,
-              "rate": 1
-            },
-            {
-              "id": "ONIX",
-              "min": 55,
-              "max": 61,
-              "rate": 1
-            }
-          ]
-        }
-      ]
     }
   ],
   "typeResolutionNote": "Source family-type macros resolved with P_UPDATED_TYPES=GEN_LATEST (Magnemite Steel, Togepi/Ralts/Cottonee Fairy).",
@@ -51582,5 +57699,6 @@
     "refreshSteps": 4500,
     "status": "published",
     "gameVersion": "0.0.70"
-  }
+  },
+  "encounterSourceCommit": "df85054959dd9ff480b53fc3b61d5e225303666a"
 }

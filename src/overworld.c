@@ -6,6 +6,7 @@
 #include "legends_story.h"
 #include "legends_adventure.h"
 #include "legends_journal.h"
+#include "legends_johto.h"
 #include "legends_field_requests.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
@@ -404,7 +405,10 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
-    RunScriptImmediately(EventScript_WhiteOut);
+    if (IS_FRLG)
+        RunScriptImmediately(EventScript_ResetEliteFourEnd);
+    else
+        RunScriptImmediately(EventScript_WhiteOut);
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();
@@ -691,7 +695,8 @@ static void LoadCurrentMapData(void)
 static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
-    gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
+    if (!LegendsJohtoUsesNativeLayout())
+        gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
 }
 
 static void SetPlayerCoordsFromWarp(void)
@@ -887,6 +892,7 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
+    const struct MapLayout *oldLayout = gMapHeader.mapLayout;
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
 
     // Dont transition map music between BF Outside West/East
@@ -915,14 +921,25 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     Overworld_ClearSavedMusic();
     RunOnTransitionMapScript();
     InitMap();
-    CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
-    LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE); // skip copying to Faded, gamma shift will take care of it
+    bool32 reloadPrimary = LegendsJohtoGetConnectionTiles(oldLayout, gMapHeader.mapLayout) != NULL
+        && (oldLayout->primaryTileset != gMapHeader.mapLayout->primaryTileset
+         || oldLayout->isFrlg != gMapHeader.mapLayout->isFrlg);
+    if (reloadPrimary)
+    {
+        CopyMapTilesetsToVram(gMapHeader.mapLayout);
+        LoadMapTilesetPalettes(gMapHeader.mapLayout);
+        InitTilesetAnimations();
+    }
+    else
+    {
+        CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
+        LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE);
+        InitSecondaryTilesetAnimation();
+    }
 
     // Rebuild primary foliage too when crossing between seasonal and volcanic maps.
     UpdateAltBgPalettes(PALETTES_MAP);
     ApplyWeatherColorMapToPals(0, NUM_PALS_TOTAL);
-
-    InitSecondaryTilesetAnimation();
     UpdateLocationHistoryForRoamer();
     MoveAllRoamers();
     DoCurrentWeather();
