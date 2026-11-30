@@ -2,6 +2,12 @@
 
 This is the player-facing history for the recommended **Release** build. Shared Legends changes are repeated here so this file stands on its own; Release-only behavior is called out separately.
 
+## [0.0.96] - 2026-11-29
+
+- Polished eight Johto maps with rounded canopies, shaded roof materials, and stonework at the Violet and Ecruteak towers.
+- Joined New Bark’s dirt road to Route 27 and refitted Cherrygrove’s dock with continuous timber planks.
+- Gave Goldenrod’s city buildings gold façades and slate shingles.
+
 ## [0.0.95] - 2026-11-28
 
 - Opened the road west from Viridian through Tohjo Falls into Johto, with 117 maps, new encounters and a Johto League journey.

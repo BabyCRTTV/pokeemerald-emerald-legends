@@ -4,6 +4,12 @@ All notable Pokémon Emerald: Legends project changes are documented here.
 
 For build-specific player views, see [CHANGELOG-RELEASE.md](CHANGELOG-RELEASE.md) and [CHANGELOG-DEBUG.md](CHANGELOG-DEBUG.md). The canonical history below records the project as a whole.
 
+## [0.0.96] - 2026-11-29
+
+- Polished eight Johto maps with rounded canopies, shaded roof materials, and stonework at the Violet and Ecruteak towers.
+- Joined New Bark’s dirt road to Route 27 and refitted Cherrygrove’s dock with continuous timber planks.
+- Gave Goldenrod’s city buildings gold façades and slate shingles.
+
 ## [0.0.95] - 2026-11-28
 
 - Opened the road west from Viridian through Tohjo Falls into Johto, with 117 maps, new encounters and a Johto League journey.
