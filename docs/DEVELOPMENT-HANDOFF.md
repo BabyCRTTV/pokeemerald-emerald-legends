@@ -2,7 +2,7 @@
 
 ## Porymap uploads to the main project · November 30, 2026
 
-**GPT-6 · Shared project updates and release verification.** Version 1.2 saves the owner's Porymap edits and makes a versioned commit to `master` using their GitHub access. The next game feature starts from that source. Uploads apply map deltas to the current GitHub tip in an isolated index, preserve existing map IDs and advance the game's version labels and changelogs. The usual production workflow builds and verifies both patches before promotion. An isolated Git remote verified the update, a rejected-push retry and reopening the exact updated source. [Editor source and build](../windows/porymap/Readme.md).
+**GPT-6 · Shared project updates and release verification.** Version 1.2 saves the owner's Porymap edits and makes a versioned commit to `master` using their GitHub access. The next game feature starts from that source. Uploads apply map deltas to the current GitHub tip in an isolated index, preserve existing map IDs and advance the game's version labels and changelogs. The usual production workflow builds and verifies both patches before promotion. An isolated Git remote verified the update, a rejected-push retry and reopening the exact updated source. Version 1.2.1 fixed a lifetime error in Porymap's ordered JSON serializer that could exhaust memory when Upload saved a changed map. [Editor source and build](../windows/porymap/Readme.md).
 
 ## Porymap for Emerald Legends · November 29, 2026
 

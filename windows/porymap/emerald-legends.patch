@@ -206,6 +206,24 @@ index dcf55ec182200985125ee308a1ac7c8df54ab066..28d05d3c195a9c76a8c4c7983012132d
  
      QList<QImage> m_tiles;
      QImage m_tilesImage;
+diff --git a/include/lib/orderedjson.h b/include/lib/orderedjson.h
+index cb5139d37d955f2469ebd2eaaf089668b82884fe..260c3da3138f6c1f2e986f3d0efcae4925593a5d 100644
+--- a/include/lib/orderedjson.h
++++ b/include/lib/orderedjson.h
+@@ -187,11 +187,8 @@ public:
+     void dump(QString &out, int *) const;
+     QString dump(int *indent = nullptr) const {
+         QString out;
+-        if (!indent) {
+-            int temp = 0;
+-            indent = &temp;
+-        }
+-        dump(out, indent);
++        int defaultIndent = 0;
++        dump(out, indent ? indent : &defaultIndent);
+         return out;
+     }
+ 
 diff --git a/include/mainwindow.h b/include/mainwindow.h
 index a4d3a731b030d28d26f2e824a32bee1f7ec4c7b5..ae944e165d110914eec02d09ab6278a1bdf4e9c2 100644
 --- a/include/mainwindow.h
@@ -337,14 +355,14 @@ index 8fced9bb36a2de55b084e0522d0aa713eb599e68..9da3bfed0da0bcaeef746ce2d88ad8f2
      QObjectList shortcutableObjects() const;
  
 diff --git a/porymap.pro b/porymap.pro
-index 53d8055ecfe5d88afb6f183b82d4a3472727ad4f..b42c76ab1a46f46d5e50dd5f0b927298a980e9bb 100644
+index 53d8055ecfe5d88afb6f183b82d4a3472727ad4f..e0607f8d406590959aa7f6ba3650ae1aa9b22d05 100644
 --- a/porymap.pro
 +++ b/porymap.pro
 @@ -42,8 +42,12 @@ DEFINES += PORYMAP_LATEST_COMMIT=\\\"$$LATEST_COMMIT\\\"
  
  VERSION = 6.3.1
  DEFINES += PORYMAP_VERSION=\\\"$$VERSION\\\"
-+isEmpty(PORYMAP_LEGENDS_VERSION): PORYMAP_LEGENDS_VERSION = 1.2.0
++isEmpty(PORYMAP_LEGENDS_VERSION): PORYMAP_LEGENDS_VERSION = 1.2.1
 +DEFINES += PORYMAP_LEGENDS_VERSION=\\\"$$PORYMAP_LEGENDS_VERSION\\\"
  
  SOURCES += src/core/advancemapparser.cpp \
