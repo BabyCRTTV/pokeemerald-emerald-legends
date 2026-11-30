@@ -1,13 +1,12 @@
 diff --git a/forms/mainwindow.ui b/forms/mainwindow.ui
-index d650bde..de8ff51 100644
+index d650bdef77803465408fd69075bda3b25ff3b26d..193e96eb8c1dbcb3269d80f5423889fe82e42ed2 100644
 --- a/forms/mainwindow.ui
 +++ b/forms/mainwindow.ui
-@@ -2847,11 +2847,15 @@
+@@ -2847,11 +2847,14 @@
      </widget>
      <addaction name="action_Open_Project"/>
      <addaction name="menuOpen_Recent_Project"/>
 +    <addaction name="actionOpen_Latest_Legends"/>
-+    <addaction name="actionOpen_Latest_Published_Legends"/>
 +    <addaction name="actionCreate_Latest_Legends_ROM"/>
      <addaction name="action_Reload_Project"/>
      <addaction name="action_Close_Project"/>
@@ -18,18 +17,13 @@ index d650bde..de8ff51 100644
      <addaction name="separator"/>
      <addaction name="action_NewMap"/>
      <addaction name="action_NewLayout"/>
-@@ -2942,6 +2946,26 @@
+@@ -2942,6 +2945,24 @@
      <string>Ctrl+Shift+S</string>
     </property>
    </action>
 +  <action name="actionOpen_Latest_Legends">
 +   <property name="text">
 +    <string>Open Latest Emerald Legends</string>
-+   </property>
-+  </action>
-+  <action name="actionOpen_Latest_Published_Legends">
-+   <property name="text">
-+    <string>Open Latest Official Source</string>
 +   </property>
 +  </action>
 +  <action name="actionCreate_Latest_Legends_ROM">
@@ -41,12 +35,15 @@ index d650bde..de8ff51 100644
 +   <property name="text">
 +    <string>Upload Changes to GitHub...</string>
 +   </property>
++   <property name="statusTip">
++    <string>Save your map edits and publish an Emerald Legends project update</string>
++   </property>
 +  </action>
    <action name="action_Exit">
     <property name="text">
      <string>Exit</string>
 diff --git a/include/core/advancemapparser.h b/include/core/advancemapparser.h
-index c3cb76c..83930d4 100644
+index c3cb76cb7c0e6e58d01743f6c06774fa0a635411..83930d4e4b28ce6457a9443e0fbf829e9314c23d 100644
 --- a/include/core/advancemapparser.h
 +++ b/include/core/advancemapparser.h
 @@ -8,10 +8,11 @@
@@ -64,7 +61,7 @@ index c3cb76c..83930d4 100644
  
 diff --git a/include/core/legendsdownloads.h b/include/core/legendsdownloads.h
 new file mode 100644
-index 0000000..10cb3ac
+index 0000000000000000000000000000000000000000..10cb3ace0d708a5760d7104f3134cff22f6512d5
 --- /dev/null
 +++ b/include/core/legendsdownloads.h
 @@ -0,0 +1,11 @@
@@ -81,7 +78,7 @@ index 0000000..10cb3ac
 +}
 diff --git a/include/core/legendsproject.h b/include/core/legendsproject.h
 new file mode 100644
-index 0000000..a97b071
+index 0000000000000000000000000000000000000000..04d09b3a012606028c7c531361dc6d127fdc7570
 --- /dev/null
 +++ b/include/core/legendsproject.h
 @@ -0,0 +1,33 @@
@@ -102,12 +99,12 @@ index 0000000..a97b071
 +    QString root;
 +    QString remote;
 +    QString head;
-+    QString pendingRef;
++    QString baseline;
 +    QStringList files;
 +};
 +
 +struct UploadResult {
-+    QString branch;
++    QString version;
 +    QString commit;
 +    QString error;
 +    QString localWarning = {};
@@ -116,10 +113,10 @@ index 0000000..a97b071
 +bool localChanges(const Project &project, QWidget *parent);
 +Upload prepareUpload(const Project &project, QWidget *parent, QString *error);
 +UploadResult uploadChanges(const Upload &upload, QWidget *parent);
-+QString openLatestCheckout(QWidget *parent, QString *error, bool usePublishedSource = false);
++QString openLatestCheckout(QWidget *parent, QString *error);
 +}
 diff --git a/include/core/maplayout.h b/include/core/maplayout.h
-index 3095574..0556096 100644
+index 3095574b79604307ee31cc3fa0d111bd2cef242a..0556096a531cbf97647c6fdbdf0def21cc2acaa3 100644
 --- a/include/core/maplayout.h
 +++ b/include/core/maplayout.h
 @@ -32,6 +32,7 @@ public:
@@ -131,7 +128,7 @@ index 3095574..0556096 100644
      int pixelHeight() const { return this->height * Metatile::pixelHeight(); }
      QSize pixelSize() const { return QSize(pixelWidth(), pixelHeight()); }
 diff --git a/include/core/metatile.h b/include/core/metatile.h
-index eba4afe..8d97066 100644
+index eba4afedbdd0ae682dca472d941a966df31285d3..8d97066834a35ab5011e22d770e421cd3ab0c1eb 100644
 --- a/include/core/metatile.h
 +++ b/include/core/metatile.h
 @@ -43,6 +43,7 @@ public:
@@ -159,7 +156,7 @@ index eba4afe..8d97066 100644
  };
  
 diff --git a/include/core/tile.h b/include/core/tile.h
-index 11fd6a9..b3e2fe5 100644
+index 11fd6a99cfff18dc0d06185b3342a7b107acebb9..b3e2fe5e3fab7ed6cf72253c4e096c783c8b1008 100644
 --- a/include/core/tile.h
 +++ b/include/core/tile.h
 @@ -22,7 +22,6 @@ public:
@@ -171,7 +168,7 @@ index 11fd6a9..b3e2fe5 100644
      static const uint16_t maxValue;
  
 diff --git a/include/core/tileset.h b/include/core/tileset.h
-index dcf55ec..28d05d3 100644
+index dcf55ec182200985125ee308a1ac7c8df54ab066..28d05d3c195a9c76a8c4c7983012132d59982433 100644
 --- a/include/core/tileset.h
 +++ b/include/core/tileset.h
 @@ -23,6 +23,7 @@ public:
@@ -210,7 +207,7 @@ index dcf55ec..28d05d3 100644
      QList<QImage> m_tiles;
      QImage m_tilesImage;
 diff --git a/include/mainwindow.h b/include/mainwindow.h
-index a4d3a73..711b140 100644
+index a4d3a731b030d28d26f2e824a32bee1f7ec4c7b5..ae944e165d110914eec02d09ab6278a1bdf4e9c2 100644
 --- a/include/mainwindow.h
 +++ b/include/mainwindow.h
 @@ -28,7 +28,6 @@
@@ -221,18 +218,17 @@ index a4d3a73..711b140 100644
  #include "aboutporymap.h"
  #include "mapheaderform.h"
  #include "newlayoutdialog.h"
-@@ -191,6 +190,10 @@ private slots:
+@@ -191,6 +190,9 @@ private slots:
      void on_action_Reload_Project_triggered();
      void on_action_Close_Project_triggered();
      void on_action_Save_Project_triggered();
 +    void on_actionOpen_Latest_Legends_triggered();
-+    void on_actionOpen_Latest_Published_Legends_triggered();
 +    void on_actionCreate_Latest_Legends_ROM_triggered();
 +    void on_actionUpload_Legends_Changes_triggered();
      bool save(bool currentOnly = false);
  
      void openEventMap(Event *event);
-@@ -332,10 +335,6 @@ private:
+@@ -332,10 +334,6 @@ private:
      QPointer<FilterChildrenProxyModel> layoutListProxyModel = nullptr;
      QPointer<LayoutTreeModel> layoutTreeModel = nullptr;
  
@@ -243,16 +239,15 @@ index a4d3a73..711b140 100644
  
      QPointer<AboutPorymap> aboutWindow = nullptr;
      QPointer<WildMonChart> wildMonChart = nullptr;
-@@ -404,6 +403,8 @@ private:
+@@ -404,6 +402,7 @@ private:
      void showFileWatcherWarning();
      bool openProject(QString dir, bool initial = false);
      bool closeProject();
-+    void openLatestLegends(bool usePublishedSource);
 +    bool uploadLegendsChanges();
      void showRecentError(const QString &baseMessage);
      void showProjectOpenFailure();
  
-@@ -468,7 +469,6 @@ private:
+@@ -468,7 +467,6 @@ private:
      QObjectList shortcutableObjects() const;
      void addCustomHeaderValue(QString key, QJsonValue value, bool isNew = false);
  
@@ -261,7 +256,7 @@ index a4d3a73..711b140 100644
  
      void setSmartPathsEnabled(bool enabled);
 diff --git a/include/project.h b/include/project.h
-index 50d3307..ddd4341 100644
+index 50d3307cf618f4cd5e9603bdbe3e0ea8d9b5e354..ddd434178de4d4f346de5cc8ee45c1e181998c1a 100644
 --- a/include/project.h
 +++ b/include/project.h
 @@ -95,8 +95,8 @@ public:
@@ -328,7 +323,7 @@ index 50d3307..ddd4341 100644
  
  signals:
 diff --git a/include/ui/tileseteditor.h b/include/ui/tileseteditor.h
-index 8fced9b..9da3bfe 100644
+index 8fced9bb36a2de55b084e0522d0aa713eb599e68..9da3bfed0da0bcaeef746ce2d88ad8f2010dafdc 100644
 --- a/include/ui/tileseteditor.h
 +++ b/include/ui/tileseteditor.h
 @@ -63,6 +63,9 @@ public:
@@ -342,14 +337,14 @@ index 8fced9b..9da3bfe 100644
      QObjectList shortcutableObjects() const;
  
 diff --git a/porymap.pro b/porymap.pro
-index 53d8055..3ea4e80 100644
+index 53d8055ecfe5d88afb6f183b82d4a3472727ad4f..b42c76ab1a46f46d5e50dd5f0b927298a980e9bb 100644
 --- a/porymap.pro
 +++ b/porymap.pro
 @@ -42,8 +42,12 @@ DEFINES += PORYMAP_LATEST_COMMIT=\\\"$$LATEST_COMMIT\\\"
  
  VERSION = 6.3.1
  DEFINES += PORYMAP_VERSION=\\\"$$VERSION\\\"
-+isEmpty(PORYMAP_LEGENDS_VERSION): PORYMAP_LEGENDS_VERSION = 1.1.0
++isEmpty(PORYMAP_LEGENDS_VERSION): PORYMAP_LEGENDS_VERSION = 1.2.0
 +DEFINES += PORYMAP_LEGENDS_VERSION=\\\"$$PORYMAP_LEGENDS_VERSION\\\"
  
  SOURCES += src/core/advancemapparser.cpp \
@@ -368,7 +363,7 @@ index 53d8055..3ea4e80 100644
      include/core/bitpacker.h \
      include/core/blockdata.h \
 diff --git a/src/core/advancemapparser.cpp b/src/core/advancemapparser.cpp
-index 04348e9..78ca99e 100644
+index 04348e96abd21579f202ed67d7f927ab626738aa..78ca99ee67d39cc43b3f8ade8e10ce79e32fd073 100644
 --- a/src/core/advancemapparser.cpp
 +++ b/src/core/advancemapparser.cpp
 @@ -98,7 +98,7 @@ Layout *AdvanceMapParser::parseLayout(const QString &filepath, bool *error, cons
@@ -401,7 +396,7 @@ index 04348e9..78ca99e 100644
          metatiles.append(metatile);
 diff --git a/src/core/legendsdownloads.cpp b/src/core/legendsdownloads.cpp
 new file mode 100644
-index 0000000..454e1f8
+index 0000000000000000000000000000000000000000..454e1f8b074dbb562fedadbc1a826ef5a524311d
 --- /dev/null
 +++ b/src/core/legendsdownloads.cpp
 @@ -0,0 +1,370 @@
@@ -777,10 +772,10 @@ index 0000000..454e1f8
 +}
 diff --git a/src/core/legendsproject.cpp b/src/core/legendsproject.cpp
 new file mode 100644
-index 0000000..ff16368
+index 0000000000000000000000000000000000000000..ae03dfcd094b6bd92c1d6b94758c20c6774fd9f2
 --- /dev/null
 +++ b/src/core/legendsproject.cpp
-@@ -0,0 +1,397 @@
+@@ -0,0 +1,512 @@
 +#include "legendsproject.h"
 +
 +#include "project.h"
@@ -789,11 +784,16 @@ index 0000000..ff16368
 +#include <QDir>
 +#include <QEventLoop>
 +#include <QFileInfo>
++#include <QJsonArray>
++#include <QJsonDocument>
++#include <QJsonObject>
++#include <QLocale>
++#include <QMap>
 +#include <QProcess>
 +#include <QProgressDialog>
 +#include <QRegularExpression>
 +#include <QSaveFile>
-+#include <QSettings>
++#include <QScopeGuard>
 +#include <QStandardPaths>
 +#include <QTemporaryDir>
 +#include <QTimer>
@@ -805,8 +805,9 @@ index 0000000..ff16368
 +const QString site = QStringLiteral("https://babycrttv.github.io/pokeemerald-emerald-legends/");
 +
 +namespace {
-+const QString pendingPrefix = QStringLiteral("refs/porymap/legends-uploads/");
-+const QString uploadedPrefix = QStringLiteral("refs/porymap/legends-uploaded/");
++const QString officialBranch = QStringLiteral("master");
++const QString officialRef = QStringLiteral("refs/heads/master");
++const QString uploadedPrefix = QStringLiteral("refs/porymap/published-maps/");
 +
 +bool insideCheckout(const QString &path, const QString &root) {
 +#ifdef Q_OS_WIN
@@ -814,11 +815,6 @@ index 0000000..ff16368
 +#else
 +    return path.startsWith(root);
 +#endif
-+}
-+
-+bool isReviewBranch(const QString &branch) {
-+    static const QRegularExpression pattern(QStringLiteral("^porymap-edits/[0-9]{8}-[0-9]{6}-[a-f0-9]{8}$"));
-+    return pattern.match(branch).hasMatch();
 +}
 +
 +struct GitResult {
@@ -844,11 +840,11 @@ index 0000000..ff16368
 +
 +GitResult runGit(const QString &git, const QString &root, const QStringList &args,
 +                 QWidget *parent, const QString &progressText = {}, int timeoutMs = 12000,
-+                 const QString &index = {}) {
++                 const QString &index = {}, const QByteArray &input = {}) {
 +    QProcess process;
 +    process.setProgram(git);
 +    process.setWorkingDirectory(root);
-+    process.setArguments(args);
++    process.setArguments(index.isEmpty() ? args : QStringList{"-c", "core.sparseCheckout=false"} + args);
 +    auto environment = QProcessEnvironment::systemEnvironment();
 +    for (const auto &name : {"GIT_DIR", "GIT_COMMON_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
 +                             "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT"})
@@ -857,8 +853,12 @@ index 0000000..ff16368
 +    environment.insert("LC_ALL", "C");
 +    if (!index.isEmpty()) environment.insert("GIT_INDEX_FILE", index);
 +    process.setProcessEnvironment(environment);
-+    process.start(QIODevice::ReadOnly);
++    process.start(input.isNull() ? QIODevice::ReadOnly : QIODevice::ReadWrite);
 +    if (!process.waitForStarted(3000)) return {{}, QStringLiteral("Could not start Git.")};
++    if (!input.isNull()) {
++        process.write(input);
++        process.closeWriteChannel();
++    }
 +
 +    bool interrupted = false;
 +    if (progressText.isEmpty()) {
@@ -983,6 +983,116 @@ index 0000000..ff16368
 +           dir.exists("data/maps/map_groups.json") && dir.exists("data/layouts/layouts.json");
 +}
 +
++bool hasSameMapIds(const QJsonArray &oldEntries, const QJsonArray &newEntries) {
++    if (newEntries.size() < oldEntries.size()) return false;
++    for (qsizetype index = 0; index < oldEntries.size(); ++index) {
++        if (oldEntries.at(index) != newEntries.at(index)) return false;
++    }
++    return true;
++}
++
++QString checkMapIds(const Upload &upload, const QString &official, const QString &index, QWidget *parent) {
++    const QString path = QStringLiteral("data/maps/map_groups.json");
++    const auto changed = runGit(upload.git, upload.root, {"diff", "--cached", "--quiet", official, "--", path}, parent, {}, 12000, index);
++    if (changed.ok()) return {};
++    if (changed.exitCode != 1) return changed.error;
++    const auto previousFile = runGit(upload.git, upload.root, {"show", official + ':' + path}, parent);
++    const auto updatedFile = runGit(upload.git, upload.root, {"show", ':' + path}, parent, {}, 12000, index);
++    const auto previous = QJsonDocument::fromJson(previousFile.output).object();
++    const auto updated = QJsonDocument::fromJson(updatedFile.output).object();
++    const auto groups = previous.value("group_order").toArray();
++    const auto error = QStringLiteral("These changes move or remove existing map IDs used by player saves. New maps can be appended to a group.");
++    if (!previousFile.ok() || !updatedFile.ok() || groups.isEmpty() || !hasSameMapIds(groups, updated.value("group_order").toArray()))
++        return error;
++    for (const auto &group : groups) {
++        const QString name = group.toString();
++        if (!updated.value(name).isArray() || !hasSameMapIds(previous.value(name).toArray(), updated.value(name).toArray()))
++            return error;
++    }
++    return {};
++}
++
++QString prepareRelease(const Upload &upload, const QString &official, const QString &index, QWidget *parent, QString *version) {
++    const auto read = [&](const QString &path) {
++        return runGit(upload.git, upload.root, {"show", official + ':' + path}, parent);
++    };
++    const auto current = read("VERSION");
++    if (!current.ok()) return current.error;
++    const QByteArray oldVersion = current.output.trimmed();
++    const QString oldText = QString::fromLatin1(oldVersion);
++    static const QRegularExpression versionFormat(QStringLiteral("^[0-9]{1,6}(?:\\.[0-9]{1,6}){2,3}$"));
++    if (!versionFormat.match(oldText).hasMatch()) return QStringLiteral("The project's VERSION format needs attention.");
++    const auto parts = oldText.split('.');
++    *version = parts.at(0) + '.' + parts.at(1) + '.' + QString::number(parts.at(2).toInt() + 1);
++    const QByteArray nextVersion = version->toLatin1();
++
++    const QByteArray patchName("Pokemon-Emerald-Legends-v@VERSION@");
++    const QByteArray versionBadge("<div class=\"version\">v@VERSION@</div>");
++    const QMap<QString, QList<QByteArray>> markers = {
++        {"README.md", {"**Version:** @VERSION@<br>", patchName + ".bps", patchName + "-debug.bps"}},
++        {"src/main_menu.c", {"_(\"v@VERSION@\")", "_(\"v@VERSION@-D\")"}},
++        {"src/option_menu.c", {"LEGENDS v@VERSION@\"", "LEGENDS v@VERSION@-D\""}},
++        {"docs/index.html", {versionBadge, "<h2>Version @VERSION@</h2>", "Legends v@VERSION@</strong>",
++                             "Legends v@VERSION@ Debug</strong>", patchName + ".bps", patchName + "-debug.bps"}},
++        {"docs/patcher.html", {"v@VERSION@", "patcher.js?v=@VERSION@\""}},
++        {"docs/patcher.js", {"const VERSION = \"@VERSION@\";"}},
++        {"docs/wiki/dex-data.json", {"\"gameVersion\": \"@VERSION@\""}},
++        {"docs/changelog.html", {versionBadge, "changelogs for Pokémon Emerald: Legends v@VERSION@."}},
++    };
++    QMap<QString, QByteArray> files{{"VERSION", nextVersion + '\n'}};
++    for (auto entry = markers.cbegin(); entry != markers.cend(); ++entry) {
++        const auto file = read(entry.key());
++        if (!file.ok()) return file.error;
++        auto contents = file.output;
++        for (const auto &marker : entry.value()) {
++            auto before = QByteArray(marker).replace("@VERSION@", oldVersion);
++            auto after = QByteArray(marker).replace("@VERSION@", nextVersion);
++            if (!contents.contains(before)) return QStringLiteral("The release version label in %1 needs attention.").arg(entry.key());
++            contents.replace(before, after);
++        }
++        files.insert(entry.key(), contents);
++    }
++
++    const QDate today = QDate::currentDate();
++    const QByteArray entryText("Updated map data in Porymap.");
++    const QByteArray debugText("Included the same map changes as Release.");
++    const QByteArray oldHeading = "## [" + oldVersion + "] - ";
++    const QByteArray newHeading = "## [" + nextVersion + "] - " + today.toString(Qt::ISODate).toLatin1();
++    for (const QString &path : {QStringLiteral("CHANGELOG.md"), QStringLiteral("CHANGELOG-RELEASE.md"), QStringLiteral("CHANGELOG-DEBUG.md")}) {
++        const auto file = read(path);
++        if (!file.ok()) return file.error;
++        auto contents = file.output;
++        const auto position = contents.indexOf("\n## [");
++        if (position < 0 || contents.mid(position + 1, oldHeading.size()) != oldHeading)
++            return QStringLiteral("The latest changelog entry in %1 needs attention.").arg(path);
++        const QByteArray eol = contents.contains("\r\n") ? "\r\n" : "\n";
++        auto entry = newHeading + eol + eol + "- " + entryText + eol;
++        if (path == "CHANGELOG-DEBUG.md") entry += "- " + debugText + eol;
++        files.insert(path, contents.insert(position + 1, entry + eol));
++    }
++
++    auto &webChangelog = files["docs/changelog.html"];
++    const QByteArray card = "<div class=\"change-entry\"><h2>v";
++    const QByteArray previousCard = card + oldVersion + ' ';
++    const auto releasePosition = webChangelog.indexOf(previousCard);
++    const auto debugPosition = webChangelog.lastIndexOf(previousCard);
++    if (releasePosition < 0 || releasePosition == debugPosition || webChangelog.count(previousCard) != 2)
++        return QStringLiteral("The Release and Debug website changelogs need attention.");
++    const auto entry = card + nextVersion + " <span class=\"change-date\">" +
++        QLocale::c().toString(today, "MMMM d, yyyy").toLatin1() + "</span></h2><ul><li>" + entryText + "</li>";
++    const QByteArray eol = webChangelog.contains("\r\n") ? "\r\n" : "\n";
++    webChangelog.insert(debugPosition, entry + "<li>" + debugText + "</li></ul></div>" + eol + "        ");
++    webChangelog.insert(releasePosition, entry + "</ul></div>" + eol + "        ");
++
++    QByteArray indexEntries;
++    for (auto file = files.cbegin(); file != files.cend(); ++file) {
++        const auto blob = runGit(upload.git, upload.root, {"hash-object", "-w", "--stdin"}, parent, {}, 12000, {}, file.value());
++        if (!blob.ok()) return blob.error;
++        indexEntries += "100644 " + blob.output.trimmed() + '\t' + file.key().toUtf8() + '\0';
++    }
++    return runGit(upload.git, upload.root, {"update-index", "-z", "--index-info"}, parent, {}, 12000, index, indexEntries).error;
++}
++
 +}
 +
 +Upload prepareUpload(const Project &project, QWidget *parent, QString *error) {
@@ -1021,41 +1131,27 @@ index 0000000..ff16368
 +        *error = QStringLiteral("Finish resolving the checkout's Git conflicts before uploading.");
 +        return upload;
 +    }
-+    const auto pending = runGit(upload.git, upload.root, {"for-each-ref", "--sort=-refname", "--format=%(refname)", pendingPrefix}, parent);
-+    if (pending.ok()) upload.pendingRef = QString::fromUtf8(pending.output.split('\n').first());
-+    upload.files = uploadFiles(upload, parent, error);
-+    if (!error->isEmpty() || !upload.pendingRef.isEmpty()) return upload;
-+
-+    // Compare against the prior upload from this base so a regular Save can stay local.
 +    const auto published = runGit(upload.git, upload.root, {"rev-parse", "--verify", uploadedPrefix + upload.head}, parent);
-+    if (published.ok()) {
-+        upload.files = uploadFiles(upload, parent, error, QString::fromLatin1(published.output.trimmed()));
-+    }
++    upload.baseline = published.ok() ? QString::fromLatin1(published.output.trimmed()) : upload.head;
++    upload.files = uploadFiles(upload, parent, error, published.ok() ? upload.baseline : QString());
 +    return upload;
 +}
 +
 +bool localChanges(const Project &project, QWidget *parent) {
 +    QString error;
 +    const auto upload = prepareUpload(project, parent, &error);
-+    return error.isEmpty() && (!upload.files.isEmpty() || !upload.pendingRef.isEmpty());
++    return error.isEmpty() && !upload.files.isEmpty();
 +}
 +
 +UploadResult uploadChanges(const Upload &upload, QWidget *parent) {
 +    if (QString::fromLatin1(headAt(upload, parent)) != upload.head)
 +        return {{}, {}, QStringLiteral("The checkout changed during preparation. Review it and try again.")};
-+    QString ref = upload.pendingRef;
-+    QString branch;
-+    QString commit;
 +    QTemporaryDir temporary;
 +    if (!temporary.isValid()) return {{}, {}, QStringLiteral("Could not create a temporary Git index.")};
 +    const QString index = temporary.filePath("index");
 +    const auto git = [&](const QStringList &args, const QString &progress = {}, int timeout = 12000) {
 +        return runGit(upload.git, upload.root, args, parent, progress, timeout, index);
 +    };
-+    const auto prior = git({"rev-parse", "--verify", uploadedPrefix + upload.head});
-+    const QString parentCommit = prior.ok() ? QString::fromLatin1(prior.output.trimmed()) : upload.head;
-+    const auto parentTree = git({"rev-parse", parentCommit + "^{tree}"});
-+    if (!parentTree.ok()) return {{}, {}, parentTree.error};
 +    auto step = git({"read-tree", upload.head});
 +    if (!step.ok()) return {{}, {}, step.error};
 +    QString scanError;
@@ -1067,59 +1163,73 @@ index 0000000..ff16368
 +        step = git(args);
 +        if (!step.ok()) return {{}, {}, step.error};
 +    }
-+    const auto tree = git({"write-tree"});
-+    if (!tree.ok()) return {{}, {}, tree.error};
-+    const QString treeId = QString::fromLatin1(tree.output.trimmed());
-+    const auto pendingTree = ref.isEmpty() ? GitResult{} : git({"rev-parse", ref + "^{tree}"});
-+    const bool retry = !ref.isEmpty() && pendingTree.ok() &&
-+        (upload.files.isEmpty() || pendingTree.output.trimmed() == tree.output.trimmed());
-+    if (retry) {
-+        branch = QStringLiteral("porymap-edits/") + ref.mid(pendingPrefix.size());
-+        const auto saved = git({"rev-parse", ref});
-+        if (!saved.ok()) return {{}, {}, saved.error};
-+        commit = QString::fromLatin1(saved.output.trimmed());
-+    } else {
-+        if (tree.output.trimmed() == parentTree.output.trimmed()) return {};
-+        if (QString::fromLatin1(headAt(upload, parent)) != upload.head)
-+            return {{}, {}, QStringLiteral("The checkout changed during preparation. Review it and try again.")};
-+        const auto created = git({"commit-tree", treeId, "-p", parentCommit, "-m", "Porymap: edit Emerald Legends maps"});
-+        if (!created.ok()) return {{}, {}, created.error};
-+        commit = QString::fromLatin1(created.output.trimmed());
-+        const QString suffix = QDateTime::currentDateTimeUtc().toString("yyyyMMdd-HHmmss") + '-' +
-+                               QUuid::createUuid().toString(QUuid::WithoutBraces).left(8);
-+        branch = QStringLiteral("porymap-edits/") + suffix;
-+        ref = pendingPrefix + suffix;
-+        step = git({"update-ref", ref, commit});
-+        if (!step.ok()) return {{}, {}, step.error};
-+    }
++    const auto snapshot = git({"write-tree"});
++    if (!snapshot.ok()) return {{}, {}, snapshot.error};
++    const QString snapshotTree = QString::fromLatin1(snapshot.output.trimmed());
++    const auto changes = git({"diff", "--binary", "--full-index", "--no-renames", "--no-ext-diff", "--no-textconv",
++                              upload.baseline, snapshotTree, "--"});
++    if (!changes.ok()) return {{}, {}, changes.error};
++    if (changes.output.isEmpty()) return {};
++    if (QString::fromLatin1(headAt(upload, parent)) != upload.head)
++        return {{}, {}, QStringLiteral("The checkout changed during preparation. Review it and try again.")};
++
++    // Keep the working checkout and its real index available for further edits.
++    const QString upstream = "refs/porymap/official/" + QUuid::createUuid().toString(QUuid::WithoutBraces);
++    const auto cleanup = qScopeGuard([&] { git({"update-ref", "-d", upstream}); });
++    const auto acknowledge = [&] { return git({"update-ref", uploadedPrefix + upload.head, snapshotTree}); };
 +    const QStringList options{"-c", "push.followTags=false", "-c", "remote." + upload.remote + ".mirror=false",
 +                              "-c", "push.recurseSubmodules=no"};
-+    step = git(options + QStringList{"push", "--porcelain", upload.remote, commit + ":refs/heads/" + branch},
-+               QStringLiteral("Uploading map edits to GitHub…"), 180000);
-+    if (!step.ok()) return {branch, commit, step.error};
-+    QSettings().setValue("legends/lastUploadedBranch", branch);
-+    const auto mark = git({"update-ref", uploadedPrefix + upload.head, commit});
-+    git({"update-ref", "-d", ref, commit});
-+    return {branch, commit, {}, mark.ok() ? QString() : QStringLiteral("Use Open Latest Emerald Legends to continue from the uploaded snapshot.")};
++    for (int attempt = 0; attempt < 2; ++attempt) {
++        step = git({"fetch", "--no-tags", "--no-write-fetch-head", "--refmap=", repository + ".git", officialRef + ':' + upstream},
++                   QStringLiteral("Fetching the current Emerald Legends project…"), 240000);
++        if (!step.ok()) return {{}, {}, step.error};
++        const auto tip = git({"rev-parse", "--verify", upstream});
++        if (!tip.ok()) return {{}, {}, tip.error};
++        const QString official = QString::fromLatin1(tip.output.trimmed());
++        step = git({"read-tree", official});
++        if (!step.ok()) return {{}, {}, step.error};
++        step = runGit(upload.git, upload.root, {"apply", "--cached", "--3way", "--whitespace=nowarn", "-"},
++                      parent, QStringLiteral("Combining your map edits with the current project…"), 180000, index, changes.output);
++        if (!step.ok()) return {{}, {}, QStringLiteral("Could not combine your edits with the current project.\n") + step.error};
++        const auto hasMapChanges = git({"diff", "--cached", "--quiet", official, "--"});
++        if (hasMapChanges.ok()) {
++            acknowledge();
++            return {};
++        }
++        if (hasMapChanges.exitCode != 1) return {{}, {}, hasMapChanges.error};
++        QString error = checkMapIds(upload, official, index, parent);
++        if (!error.isEmpty()) return {{}, {}, error};
++        QString version;
++        error = prepareRelease(upload, official, index, parent, &version);
++        if (!error.isEmpty()) return {{}, {}, error};
++        const auto tree = git({"write-tree"});
++        if (!tree.ok()) return {{}, {}, tree.error};
++        const auto commit = git({"commit-tree", QString::fromLatin1(tree.output.trimmed()), "-p", official, "-m",
++                                  QStringLiteral("Porymap: publish Emerald Legends v%1 map update").arg(version)});
++        if (!commit.ok()) return {{}, {}, commit.error};
++        const auto revision = QString::fromLatin1(commit.output.trimmed());
++        step = git(options + QStringList{"push", "--porcelain", upload.remote, revision + ':' + officialRef},
++                   QStringLiteral("Uploading Emerald Legends v%1 to the project on GitHub…").arg(version), 180000);
++        if (step.ok()) {
++            const auto mark = acknowledge();
++            return {version, revision, {}, mark.ok() ? QString() :
++                QStringLiteral("Open Latest Emerald Legends to continue from the published source.")};
++        }
++        if (attempt == 0 && (step.output.contains("(fetch first)") || step.output.contains("(non-fast-forward)") ||
++                             step.error.contains("cannot lock ref"))) continue;
++        return {{}, {}, step.error};
++    }
++    return {{}, {}, QStringLiteral("The project changed during upload. Try uploading again.")};
 +}
 +
-+QString openLatestCheckout(QWidget *parent, QString *error, bool usePublishedSource) {
++QString openLatestCheckout(QWidget *parent, QString *error) {
 +    const QString git = findGit();
 +    if (git.isEmpty()) {
 +        *error = QStringLiteral("Install Git for Windows, then reopen Porymap and try again.");
 +        return {};
 +    }
-+    QSettings preferences;
-+    QString branch = usePublishedSource ? QStringLiteral("master") : preferences.value("legends/lastUploadedBranch", "master").toString();
-+    if (!isReviewBranch(branch)) branch = QStringLiteral("master");
-+    auto latest = runGit(git, {}, {"ls-remote", "--exit-code", repository + ".git", "refs/heads/" + branch},
++    const auto latest = runGit(git, {}, {"ls-remote", "--exit-code", repository + ".git", officialRef},
 +                               parent, QStringLiteral("Checking for the latest Emerald Legends maps…"), 45000);
-+    if (latest.exitCode == 2 && branch != "master") {
-+        branch = QStringLiteral("master");
-+        latest = runGit(git, {}, {"ls-remote", "--exit-code", repository + ".git", "refs/heads/master"},
-+                        parent, QStringLiteral("Checking for the latest Emerald Legends maps…"), 45000);
-+        if (latest.ok()) preferences.remove("legends/lastUploadedBranch");
-+    }
 +    if (!latest.ok()) { *error = latest.error; return {}; }
 +    const QString commit = QString::fromLatin1(latest.output.split('\t').first());
 +    if (!QRegularExpression("^[0-9a-f]{40}$").match(commit).hasMatch()) {
@@ -1147,7 +1257,7 @@ index 0000000..ff16368
 +#else
 +    const QStringList config{"-c", "core.autocrlf=false"};
 +#endif
-+    auto result = runGit(git, staging.path(), config + QStringList{"clone", "--depth", "1", "--single-branch", "--branch", branch,
++    auto result = runGit(git, staging.path(), config + QStringList{"clone", "--depth", "1", "--single-branch", "--branch", officialBranch,
 +                         "--filter=blob:none", "--no-checkout", repository + ".git", checkout},
 +                         parent, QStringLiteral("Downloading the latest Emerald Legends source…"), 480000);
 +    if (!result.ok()) { *error = result.error; return {}; }
@@ -1179,7 +1289,7 @@ index 0000000..ff16368
 +}
 +}
 diff --git a/src/core/mapconnection.cpp b/src/core/mapconnection.cpp
-index d2d3f04..45c1af1 100644
+index d2d3f0460c6a52669ca8f6856bfe7ec3103cd9e4..45c1af1597bd413b782da2515f211c8253248f99 100644
 --- a/src/core/mapconnection.cpp
 +++ b/src/core/mapconnection.cpp
 @@ -1,5 +1,6 @@
@@ -1216,7 +1326,7 @@ index d2d3f04..45c1af1 100644
  
  QImage MapConnection::renderImage() const {
 diff --git a/src/core/maplayout.cpp b/src/core/maplayout.cpp
-index 44616ab..8f88133 100644
+index 44616ab6c9c3ea9b04eff011586b7ec29183588f..8f8813359c381debe59471802c09b155ce1ffd91 100644
 --- a/src/core/maplayout.cpp
 +++ b/src/core/maplayout.cpp
 @@ -1,6 +1,7 @@
@@ -1257,7 +1367,7 @@ index 44616ab..8f88133 100644
  
  bool Layout::loadBorder(const QString &root) {
 diff --git a/src/core/metatile.cpp b/src/core/metatile.cpp
-index 00fff2b..460e281 100644
+index 00fff2ba4bd1f3d85c7be3356fa6bf0bb0d8fc70..460e2819802b6e4e41ce5352a70c1852971d403e 100644
 --- a/src/core/metatile.cpp
 +++ b/src/core/metatile.cpp
 @@ -27,14 +27,6 @@ Metatile::Metatile(const int numTiles) {
@@ -1321,7 +1431,7 @@ index 00fff2b..460e281 100644
      return (version == BaseGameVersion::pokefirered) ? 4 : 2;
  }
 diff --git a/src/core/tile.cpp b/src/core/tile.cpp
-index 88b98c5..2563a48 100644
+index 88b98c505edb838fbde191acdac2150c32070b46..2563a4885eef7cf79d7de1f31471d751a90a63a0 100644
 --- a/src/core/tile.cpp
 +++ b/src/core/tile.cpp
 @@ -1,6 +1,7 @@
@@ -1354,7 +1464,7 @@ index 88b98c5..2563a48 100644
 -    }
 -}
 diff --git a/src/core/tileset.cpp b/src/core/tileset.cpp
-index 0aa1f7d..96e564a 100644
+index 0aa1f7d6726e3c8670f0758724284c792f7d9272..96e564a59169d215cfb89b03ec138f675b5a00f1 100644
 --- a/src/core/tileset.cpp
 +++ b/src/core/tileset.cpp
 @@ -8,12 +8,14 @@
@@ -1664,7 +1774,7 @@ index 0aa1f7d..96e564a 100644
      }
      return success;
 diff --git a/src/editor.cpp b/src/editor.cpp
-index 34112f6..f1951f8 100644
+index 34112f6355b13d9381de7188624c36e5efeba151..f1951f8b005175897c62f8be19ab79d9fcf97c13 100644
 --- a/src/editor.cpp
 +++ b/src/editor.cpp
 @@ -1363,6 +1363,16 @@ bool Editor::setLayout(QString layoutId) {
@@ -1685,7 +1795,7 @@ index 34112f6..f1951f8 100644
      ui->comboBox_SecondaryTileset->setTextItem(this->layout->tileset_secondary_label);
  
 diff --git a/src/lib/fex/parser.cpp b/src/lib/fex/parser.cpp
-index ce4a9bb..100a4db 100644
+index ce4a9bbbfff95fc04a6e7ff5a424de215ac0de56..100a4db43fbd1fcf613299831658c2a7edb2ffd0 100644
 --- a/src/lib/fex/parser.cpp
 +++ b/src/lib/fex/parser.cpp
 @@ -397,6 +397,25 @@ namespace fex
@@ -1715,7 +1825,7 @@ index ce4a9bb..100a4db 100644
          {
              // Just skip past any reference indicators before identifiers.
 diff --git a/src/main.cpp b/src/main.cpp
-index dfd3bff..bf5a594 100644
+index dfd3bff258868dbae190117b95dd7ecf811e33ab..bf5a5941722d67065f96edd70b5ed650eb77d858 100644
 --- a/src/main.cpp
 +++ b/src/main.cpp
 @@ -2,6 +2,10 @@
@@ -1748,7 +1858,7 @@ index dfd3bff..bf5a594 100644
  
      QObject::connect(&a, &QCoreApplication::aboutToQuit, [=]() { delete porysplash; });
 diff --git a/src/mainwindow.cpp b/src/mainwindow.cpp
-index 08ce1a7..a7d4c5c 100644
+index 08ce1a7a599ef825967717b69626984cdc6d772b..024b244d707e3e3b58c8a04ab97043a00ca79a0d 100644
 --- a/src/mainwindow.cpp
 +++ b/src/mainwindow.cpp
 @@ -29,6 +29,8 @@
@@ -1794,17 +1904,16 @@ index 08ce1a7..a7d4c5c 100644
  }
  
  MainWindow::~MainWindow()
-@@ -131,6 +123,9 @@ void MainWindow::setWindowDisabled(bool disabled) {
+@@ -131,6 +123,8 @@ void MainWindow::setWindowDisabled(bool disabled) {
              ui->menuOpen_Recent_Project,
              ui->menuHelp,
              ui->action_Open_Project,
 +            ui->actionOpen_Latest_Legends,
-+            ui->actionOpen_Latest_Published_Legends,
 +            ui->actionCreate_Latest_Legends_ROM,
              ui->action_Exit,
              ui->actionAbout_Porymap,
              ui->actionOpen_Manual,
-@@ -196,14 +191,9 @@ void MainWindow::initWindow() {
+@@ -196,14 +190,9 @@ void MainWindow::initWindow() {
  
      QStringList missingModules;
  
@@ -1822,13 +1931,14 @@ index 08ce1a7..a7d4c5c 100644
  
  #ifndef QT_CHARTS_LIB
      ui->pushButton_SummaryChart->setVisible(false);
-@@ -400,37 +390,8 @@ void MainWindow::initExtraSignals() {
+@@ -400,38 +389,9 @@ void MainWindow::initExtraSignals() {
  }
  
  void MainWindow::on_actionCheck_for_Updates_triggered() {
 -    checkForUpdates(true);
--}
--
++    LegendsDownloads::checkForEditorUpdate(this);
+ }
+ 
 -#ifdef USE_UPDATE_PROMOTER
 -void MainWindow::checkForUpdates(bool requestedByUser) {
 -    if (!this->networkAccessManager)
@@ -1853,15 +1963,15 @@ index 08ce1a7..a7d4c5c 100644
 -    }
 -    this->updatePromoter->checkForUpdates();
 -    porymapConfig.lastUpdateCheckTime = QDateTime::currentDateTime();
-+    LegendsDownloads::checkForEditorUpdate(this);
- }
+-}
 -#else
 -void MainWindow::checkForUpdates(bool) {}
 -#endif
- 
+-
  void MainWindow::initEditor() {
      this->editor = new Editor(ui);
-@@ -780,6 +741,7 @@ bool MainWindow::openProject(QString dir, bool initial) {
+     connect(this->editor, &Editor::eventsChanged, this, &MainWindow::updateEvents);
+@@ -780,6 +740,7 @@ bool MainWindow::openProject(QString dir, bool initial) {
          return false;
      }
  
@@ -1869,7 +1979,7 @@ index 08ce1a7..a7d4c5c 100644
      const QString projectString = QString("%1project '%2'").arg(initial ? "recent " : "").arg(QDir::toNativeSeparators(dir));
  
      if (!QDir(dir).exists()) {
-@@ -1771,6 +1733,7 @@ void MainWindow::onNewTilesetCreated(Tileset *tileset) {
+@@ -1771,6 +1732,7 @@ void MainWindow::onNewTilesetCreated(Tileset *tileset) {
      logInfo(QString("Created a new tileset named %1.").arg(tileset->name));
  
      // Refresh tileset combo boxes
@@ -1877,21 +1987,13 @@ index 08ce1a7..a7d4c5c 100644
      if (!tileset->is_secondary) {
          int index = this->editor->project->primaryTilesetLabels.indexOf(tileset->name);
          ui->comboBox_PrimaryTileset->insertItem(index, tileset->name);
-@@ -1997,6 +1960,83 @@ void MainWindow::on_action_Save_triggered() {
+@@ -1997,6 +1959,78 @@ void MainWindow::on_action_Save_triggered() {
      save(true);
  }
  
 +void MainWindow::on_actionOpen_Latest_Legends_triggered() {
-+    openLatestLegends(false);
-+}
-+
-+void MainWindow::on_actionOpen_Latest_Published_Legends_triggered() {
-+    openLatestLegends(true);
-+}
-+
-+void MainWindow::openLatestLegends(bool usePublishedSource) {
 +    QString error;
-+    const QString folder = LegendsProject::openLatestCheckout(this, &error, usePublishedSource);
++    const QString folder = LegendsProject::openLatestCheckout(this, &error);
 +    if (folder.isEmpty()) {
 +        QMessageBox message(QMessageBox::Warning, QStringLiteral("Open Latest Emerald Legends"), error, QMessageBox::Close, this);
 +        message.setTextFormat(Qt::PlainText);
@@ -1931,7 +2033,7 @@ index 08ce1a7..a7d4c5c 100644
 +        message.exec();
 +        return false;
 +    }
-+    if (upload.files.isEmpty() && upload.pendingRef.isEmpty()) {
++    if (upload.files.isEmpty()) {
 +        QMessageBox::information(this, title, QStringLiteral("There are no map source changes to upload."));
 +        return true;
 +    }
@@ -1939,18 +2041,21 @@ index 08ce1a7..a7d4c5c 100644
 +    const auto result = LegendsProject::uploadChanges(upload, this);
 +    if (!result.error.isEmpty()) {
 +        QMessageBox message(QMessageBox::Warning, title,
-+            QStringLiteral("Your edits are saved locally. Check your GitHub sign-in and try uploading again."), QMessageBox::Close, this);
++            QStringLiteral("Your edits are saved locally. See the details for what stopped the upload."), QMessageBox::Close, this);
 +        message.setTextFormat(Qt::PlainText);
 +        message.setDetailedText(result.error);
 +        message.exec();
 +        return false;
 +    }
-+    if (result.branch.isEmpty()) return true;
-+    const QString link = LegendsProject::repository + "/tree/" + result.branch;
-+    QMessageBox success(QMessageBox::Information, title, QStringLiteral("Uploaded your edits to %1.").arg(result.branch), QMessageBox::Close, this);
-+    success.setInformativeText(QStringLiteral("Open Latest Emerald Legends will reopen this version. Share the branch link with ChatGPT.") +
++    if (result.commit.isEmpty()) {
++        QMessageBox::information(this, title, QStringLiteral("The project already contains these edits."));
++        return true;
++    }
++    const QString link = LegendsProject::repository + "/commit/" + result.commit;
++    QMessageBox success(QMessageBox::Information, title, QStringLiteral("Updated Emerald Legends to v%1 on GitHub.").arg(result.version), QMessageBox::Close, this);
++    success.setInformativeText(QStringLiteral("Your edits are in the main project. GitHub is running the checks for the new playable patch.") +
 +                               (result.localWarning.isEmpty() ? QString() : '\n' + result.localWarning));
-+    const auto copy = success.addButton(QStringLiteral("Copy Branch Link"), QMessageBox::ActionRole);
++    const auto copy = success.addButton(QStringLiteral("Copy Update Link"), QMessageBox::ActionRole);
 +    const auto open = success.addButton(QStringLiteral("Open on GitHub"), QMessageBox::ActionRole);
 +    success.exec();
 +    if (success.clickedButton() == copy) QApplication::clipboard()->setText(link);
@@ -1961,7 +2066,7 @@ index 08ce1a7..a7d4c5c 100644
  bool MainWindow::save(bool currentOnly) {
      bool success = currentOnly ? this->editor->saveCurrent() : this->editor->saveAll();
      if (!success) {
-@@ -2879,7 +2919,7 @@ void MainWindow::setPrimaryTileset(const QString &tilesetLabel) {
+@@ -2879,7 +2913,7 @@ void MainWindow::setPrimaryTileset(const QString &tilesetLabel) {
      if (!this->editor->layout || this->editor->layout->tileset_primary_label == tilesetLabel)
          return;
  
@@ -1970,7 +2075,7 @@ index 08ce1a7..a7d4c5c 100644
          editor->updatePrimaryTileset(tilesetLabel);
          redrawMapScene();
          updateTilesetEditor();
-@@ -2896,7 +2936,7 @@ void MainWindow::setSecondaryTileset(const QString &tilesetLabel) {
+@@ -2896,7 +2930,7 @@ void MainWindow::setSecondaryTileset(const QString &tilesetLabel) {
      if (!this->editor->layout || this->editor->layout->tileset_secondary_label == tilesetLabel)
          return;
  
@@ -1979,7 +2084,7 @@ index 08ce1a7..a7d4c5c 100644
          editor->updateSecondaryTileset(tilesetLabel);
          redrawMapScene();
          updateTilesetEditor();
-@@ -3059,11 +3099,6 @@ void MainWindow::on_actionPreferences_triggered() {
+@@ -3059,11 +3093,6 @@ void MainWindow::on_actionPreferences_triggered() {
  
  void MainWindow::togglePreferenceSpecificUi() {
      ui->actionOpen_Project_in_Text_Editor->setEnabled(!porymapConfig.textEditorOpenFolder.isEmpty());
@@ -1991,7 +2096,7 @@ index 08ce1a7..a7d4c5c 100644
  }
  
  void MainWindow::openProjectSettingsEditor(int tab) {
-@@ -3276,10 +3311,33 @@ bool MainWindow::closeProject() {
+@@ -3276,10 +3305,33 @@ bool MainWindow::closeProject() {
      if (!isProjectOpen())
          return true;
  
@@ -2030,7 +2135,7 @@ index 08ce1a7..a7d4c5c 100644
          if (reply == QMessageBox::Yes) {
              if (!save())
 diff --git a/src/project.cpp b/src/project.cpp
-index d43b094..a519d1f 100644
+index d43b0949303433111d4478ad76117c2b3445dd13..a519d1f5330d858bb7d97881b9f32a29a0cc153c 100644
 --- a/src/project.cpp
 +++ b/src/project.cpp
 @@ -18,6 +18,7 @@
@@ -2591,7 +2696,7 @@ index d43b094..a519d1f 100644
      emit mapSectionIdNamesChanged(this->mapSectionIdNames);
  }
 diff --git a/src/ui/aboutporymap.cpp b/src/ui/aboutporymap.cpp
-index a456b01..e0676d2 100644
+index a456b010d301ee46771fe5be276c902c517a09af..e0676d2c80140330b882a75ad49ddb335235ba7d 100644
 --- a/src/ui/aboutporymap.cpp
 +++ b/src/ui/aboutporymap.cpp
 @@ -20,7 +20,8 @@ AboutPorymap::AboutPorymap(QWidget *parent) :
@@ -2605,7 +2710,7 @@ index a456b01..e0676d2 100644
                                          .arg(commitHash.isEmpty() ? "" : QString(" (%1)").arg(commitHash))
                                          .arg(QStringLiteral(QT_VERSION_STR))
 diff --git a/src/ui/imageproviders.cpp b/src/ui/imageproviders.cpp
-index 5efa1e9..650d517 100644
+index 5efa1e91081a22af071df8da372836e6853bcd45..650d5177c0ba7bc0e74bd2ec8cbac4371d3a4ece 100644
 --- a/src/ui/imageproviders.cpp
 +++ b/src/ui/imageproviders.cpp
 @@ -246,7 +246,8 @@ QImage getMetatileSheetImage(const Tileset *primaryTileset,
@@ -2619,7 +2724,7 @@ index 5efa1e9..650d517 100644
      QImage image(qMax(primaryImage.width(), secondaryImage.width()), primaryImage.height() + secondaryImage.height(), QImage::Format_RGBA8888);
      image.fill(getInvalidImageColor());
 diff --git a/src/ui/metatileselector.cpp b/src/ui/metatileselector.cpp
-index 00725b9..3dfa013 100644
+index 00725b9a832475b8a49e0d4ce16979b80a05fed9..3dfa013a3ae310ee8c20492b70117b58f8738442 100644
 --- a/src/ui/metatileselector.cpp
 +++ b/src/ui/metatileselector.cpp
 @@ -214,9 +214,9 @@ uint16_t MetatileSelector::posToMetatileId(int x, int y, bool *ok) const {
@@ -2645,7 +2750,7 @@ index 00725b9..3dfa013 100644
      }
  
 diff --git a/src/ui/newlayoutform.cpp b/src/ui/newlayoutform.cpp
-index 11bdc0b..49984ea 100644
+index 11bdc0be72e54925f241d1054a1a5898e865db0c..49984ea12cde504d01287055416a5b79a320d67e 100644
 --- a/src/ui/newlayoutform.cpp
 +++ b/src/ui/newlayoutform.cpp
 @@ -16,7 +16,10 @@ NewLayoutForm::NewLayoutForm(QWidget *parent)
@@ -2672,7 +2777,7 @@ index 11bdc0b..49984ea 100644
  
      bool isValid = errorText.isEmpty();
 diff --git a/src/ui/paletteeditor.cpp b/src/ui/paletteeditor.cpp
-index ebc66cd..4589b24 100644
+index ebc66cde3849c37fd356d63a91109a4eb91e273a..4589b243f7e157f329f45eb78b2a1a3dd0624693 100644
 --- a/src/ui/paletteeditor.cpp
 +++ b/src/ui/paletteeditor.cpp
 @@ -93,17 +93,29 @@ void PaletteEditor::setBitDepth(int bits) {
@@ -2713,7 +2818,7 @@ index ebc66cd..4589b24 100644
      refreshColorInputs();
      emit changedPaletteColor();
 diff --git a/src/ui/prefab.cpp b/src/ui/prefab.cpp
-index 0baebee..1a6f98d 100644
+index 0baebee4f5bcaf5baa6b2bdac3d5791e140c558f..1a6f98d367ccbaac4e1f297fa9545c41b45ba08f 100644
 --- a/src/ui/prefab.cpp
 +++ b/src/ui/prefab.cpp
 @@ -265,7 +265,7 @@ void Prefab::addPrefab(MetatileSelection selection, Layout *layout, QString name
@@ -2726,7 +2831,7 @@ index 0baebee..1a6f98d 100644
          } else if (metatile.metatileId < Project::getNumMetatilesTotal()) {
              usesSecondaryTileset = true;
 diff --git a/src/ui/tileseteditor.cpp b/src/ui/tileseteditor.cpp
-index 723a2af..d20061a 100644
+index 723a2afdeb89c1752e9811a07715462c2279c645..d20061ad79fb4e177ba46a3be3732d9d4a0c3022 100644
 --- a/src/ui/tileseteditor.cpp
 +++ b/src/ui/tileseteditor.cpp
 @@ -151,7 +151,7 @@ void TilesetEditor::initAttributesUi() {
@@ -2854,7 +2959,7 @@ index 723a2af..d20061a 100644
                  } else {
                      if (usesSecondary) metatileSelector->usedMetatiles[metatileId]++;
 diff --git a/src/ui/tileseteditormetatileselector.cpp b/src/ui/tileseteditormetatileselector.cpp
-index 1329a49..0e4621d 100644
+index 1329a49b3d53ade6b1b93ef1bfee8fad980a25cf..0e4621de117406b90c3401ade90b2fbc32d8cbda 100644
 --- a/src/ui/tileseteditormetatileselector.cpp
 +++ b/src/ui/tileseteditormetatileselector.cpp
 @@ -230,9 +230,9 @@ uint16_t TilesetEditorMetatileSelector::posToMetatileId(int x, int y, bool *ok)
@@ -2880,7 +2985,7 @@ index 1329a49..0e4621d 100644
      }
  
 diff --git a/src/ui/tileseteditortileselector.cpp b/src/ui/tileseteditortileselector.cpp
-index 026b3d5..2443c9f 100644
+index 026b3d582974c9a5173319a6bbc64b250868d54b..2443c9ff3762c8717d9ce0fa2e6b82dcaee57dd3 100644
 --- a/src/ui/tileseteditortileselector.cpp
 +++ b/src/ui/tileseteditortileselector.cpp
 @@ -65,9 +65,9 @@ void TilesetEditorTileSelector::draw() {

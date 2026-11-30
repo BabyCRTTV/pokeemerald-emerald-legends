@@ -1,5 +1,9 @@
 # Development handoff
 
+## Porymap uploads to the main project · November 30, 2026
+
+**GPT-6 · Shared project updates and release verification.** Version 1.2 saves the owner's Porymap edits and makes a versioned commit to `master` using their GitHub access. The next game feature starts from that source. Uploads apply map deltas to the current GitHub tip in an isolated index, preserve existing map IDs and advance the game's version labels and changelogs. The usual production workflow builds and verifies both patches before promotion. An isolated Git remote verified the update, a rejected-push retry and reopening the exact updated source. [Editor source and build](../windows/porymap/Readme.md).
+
 ## Porymap for Emerald Legends · November 29, 2026
 
 **GPT-6 · Source-compatible editing and verified publication.** The portable Porymap companion uses native Legends map, layout and tileset source. File opens the owner's last uploaded branch or the latest official source. Uploads use `porymap-edits/` review branches. When the owner asks to continue from their edits, use their branch link or look up the newest timestamped upload if they gave no link. Compare that branch's map and tileset changes with current `master` before reconciling them. The editor test covered map editing and reopening, failed-push retry and successive uploads while preserving staged files. The in-editor patcher reproduced the published v0.0.96 ROM byte for byte with the supplied clean Emerald ROM. The Windows build passed on GitHub Actions. Its versioned release and update manifest publish independently from the game. Finish any in-flight game patch publication before committing editor updates because the game job binds its verification to the complete source snapshot. [Editor source and build](../windows/porymap/Readme.md). [Editor page](https://babycrttv.github.io/pokeemerald-emerald-legends/porymap/).

@@ -5,11 +5,11 @@ This portable Windows x64 build uses Porymap 6.3.1 with its standard map tools a
 ## Open, edit, and share
 
 1. Extract the ZIP and run `Porymap-Legends.exe`.
-2. Choose **File → Open Latest Emerald Legends**. This needs Git for Windows. On first use it opens the latest `master` source in an editable checkout. You can also use **File → Open Project** with your existing checkout.
-3. Make your changes and choose **File → Upload Changes to GitHub**. This saves in-editor map and tileset edits and pushes map source files to a `porymap-edits/` branch. GitHub may open a browser to sign you in the first time. Set your Git author name and email if Git prompts for an identity.
-4. Copy the branch link into ChatGPT when you want help incorporating those edits. **Open Latest Emerald Legends** will load the uploaded version on your next visit. Use **File → Open Latest Official Source** when you want the newest official checkout.
+2. Choose **File → Open Latest Emerald Legends**. This needs Git for Windows and opens the latest main project in an editable checkout. You can also use **File → Open Project** with an existing checkout.
+3. Make your changes and choose **File → Upload Changes to GitHub**. Porymap saves your edits, combines them with the current project, advances the game's version, and uploads to the main Emerald Legends repository. Use the GitHub account with write access. The first upload may ask you to sign in and configure your Git name and email.
+4. **Open Latest Emerald Legends** and the next ChatGPT session working on the project can both load the updated source. GitHub runs the game's verification checks and publishes the new playable patch after they pass.
 
-When closing with edits, choose **Save and Close**, **Close Without Saving**, or **Upload Changes to GitHub**. The upload action keeps your current branch and Git staging intact. The editor uses the project’s current source files and does not publish ROMs, saves, or personal Porymap configuration.
+When closing with edits, choose **Save and Close**, **Close Without Saving**, or **Upload Changes to GitHub**. The editor uploads map source and release metadata while keeping your current checkout and Git staging available. If edits conflict, they stay saved in your local project and the upload dialog identifies the affected files.
 
 ## Game and editor updates
 
