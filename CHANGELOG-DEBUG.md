@@ -2,6 +2,12 @@
 
 This is the developer-facing history for the **Debug** build. Shared Legends changes are repeated here so this file stands on its own; Debug-only behavior is called out separately.
 
+## [0.0.97] - 2026-11-29
+
+- Fixed mismatched path joins and corners in New Bark Town using the existing game tiles.
+- Rounded path edges behind the houses and restored two clipped tree canopies.
+- Included the same map fixes as Release.
+
 ## [0.0.96] - 2026-11-29
 
 - Polished eight Johto maps with rounded canopies, shaded roof materials, and stonework at the Violet and Ecruteak towers.
