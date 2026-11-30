@@ -1,0 +1,9 @@
+.editor-titlebar { grid-template-columns: 1fr auto; }
+.editor-hero { padding-block: clamp(35px, 8vw, 80px); }
+.editor-hero h1 { max-width: 820px; line-height: 1.02; }
+.hero-copy > .editor-version { color: var(--muted); font-size: 13px; }
+.editor-guide { margin-top: 22px; padding: clamp(22px, 4vw, 42px); }
+.editor-guide li { color: #cbe0d4; line-height: 1.65; margin-bottom: 8px; }
+.editor-guide code { color: var(--lime); overflow-wrap: anywhere; }
+.editor-guide ol { padding-left: 25px; }
+.editor-guide strong { color: var(--ink); }

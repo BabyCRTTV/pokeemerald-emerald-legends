@@ -1,5 +1,9 @@
 # Development handoff
 
+## Porymap for Emerald Legends · November 29, 2026
+
+**Model GPT-6.** The portable Porymap companion uses the native Legends map, layout and tileset source. File opens the latest official source or the user's last uploaded branch. Uploads use `porymap-edits/` review branches. For a resumed map task, inspect the branch link the owner provides, compare its map and tileset changes against the current `master`, and preserve the owner’s edits when reconciling them. The local map-upload test covered failed-push retry and successive uploads while preserving staged files. The in-editor patcher recreated the published v0.0.96 ROM byte for byte using the supplied clean Emerald ROM. The editor publishes independently from the game release through its versioned Windows build and update manifest. [Editor source and build](../windows/porymap/Readme.md). [Editor page](https://babycrttv.github.io/pokeemerald-emerald-legends/porymap/).
+
 ## New Bark Town path touch-up · November 29, 2026
 
 Model GPT-6 · The owner approved the stock-tile revision. Restored the original road layout and used existing corners, edges and complete trees to fix local joins, the ground behind roofs, and two clipped canopies. The east camera projection matches the new roof underlay. Collision, elevation, route entrances, and map events retain their original values. The approved map passed local mGBA traversal in both directions across Route 29 and Route 27 West, all three doors, and four v0.0.96 Continue, save, and reload cases. The release uses v0.0.97 across the ROM, download page, patcher, and changelogs. The LegendsDex encounter and portrait source pins remain current for their unchanged data. [Approved New Bark changes](https://github.com/BabyCRTTV/pokeemerald-emerald-legends/pull/131).
