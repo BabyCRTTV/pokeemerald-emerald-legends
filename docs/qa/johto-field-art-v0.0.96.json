@@ -1,0 +1,120 @@
+{
+  "version": "0.0.96",
+  "owner_approval": "2026-11-29",
+  "pull_request": 129,
+  "source_commit": "fecea8bf03fef65d70d77b40b5d1b0b370b6f181",
+  "source_tree": "ee3016e04e7b8faedf45f4a64fdbce27e7e76807",
+  "scope": {
+    "outdoor_maps": [
+      "New Bark Town",
+      "Route 27 West",
+      "Route 29",
+      "Cherrygrove City",
+      "Violet City",
+      "Azalea Town",
+      "Goldenrod City",
+      "Ecruteak City"
+    ],
+    "changed_map_metatiles": 462,
+    "checked_goldenrod_radio_square_projection_metatiles": 55,
+    "checked_route_27_new_bark_projection_metatiles": 21,
+    "collision_elevation_and_metatile_attributes_preserved": true
+  },
+  "candidate": {
+    "run": 46329264769,
+    "artifact": 15337966370,
+    "manifest_sha256": "c31f0bd7eb82914ec419c479e543fad7f9d13925306aaf4d938f710c934b0d38"
+  },
+  "production": {
+    "run": 46330780516,
+    "artifact": 15338177710,
+    "manifest_sha256": "eac8b4b1e8774ba2744792c94fd05a9bee69a10c16768e5e171653ad7d335615",
+    "rom_sha256": {
+      "pokeemerald.gba": "0f512b3c619faec1d87e146a8907b9a14778ee2518fcb7c5f90cc0f1ede739b2",
+      "pokeemerald-release.gba": "965d2567f48fb9e2f5d2ac36af665d2dc7d68e18dd969d8da310ca0d379810b6"
+    },
+    "decoder_results": {
+      "Pokemon-Emerald-Legends-v0.0.96.bps": {
+        "patch_sha256": "ed3c4566a1b030c5b7f8173e5546c9cadcdc45525bb21bb7da5b1892511f940d",
+        "target_sha256": "965d2567f48fb9e2f5d2ac36af665d2dc7d68e18dd969d8da310ca0d379810b6",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      },
+      "Pokemon-Emerald-Legends-v0.0.96-debug.bps": {
+        "patch_sha256": "a2306f566e090be196688b1213e2d9ee7d4b44f3f0f9b5a2a8236b661fc9af7c",
+        "target_sha256": "0f512b3c619faec1d87e146a8907b9a14778ee2518fcb7c5f90cc0f1ede739b2",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      }
+    }
+  },
+  "native_fixture_replay": {
+    "engine": "mGBA",
+    "production_release_bytes_match_candidate": true,
+    "saved_coordinate_order": "map group, map number, x, y",
+    "fixtures": [
+      {
+        "name": "New Bark Lab",
+        "coords": [
+          77,
+          6,
+          11,
+          10
+        ],
+        "save_counter": 2,
+        "screen_match": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Cherrygrove dock",
+        "coords": [
+          77,
+          8,
+          19,
+          22
+        ],
+        "save_counter": 2,
+        "screen_match": [
+          0.9847998884395481,
+          0.9847998884395481
+        ]
+      },
+      {
+        "name": "Violet tower",
+        "coords": [
+          77,
+          11,
+          20,
+          11
+        ],
+        "save_counter": 2,
+        "screen_match": [
+          0.9712432655022134,
+          0.9712432655022134
+        ]
+      },
+      {
+        "name": "Goldenrod rooftops",
+        "coords": [
+          77,
+          38,
+          8,
+          5
+        ],
+        "save_counter": 2,
+        "screen_match": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "pages": {
+    "run": 46332095953,
+    "artifact": 15338227698,
+    "release_site_commit": "b7e21d6d61dcd115b335617bc3c44cb6f4ab91d8",
+    "live_files_independently_verified": 21
+  }
+}
