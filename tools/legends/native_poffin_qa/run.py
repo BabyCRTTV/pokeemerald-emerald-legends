@@ -123,15 +123,9 @@ frames(500)
 core.wr(main, 0)
 command(0)
 frames(430)
-# Finish the automatic Center welcome before turning to the Poffin Maker.
-for _ in range(16):
-    command(1)
-    if value(20) == 1 and not value(21):
-        break
-    key(1, 100)
-else:
-    screenshot("failure-center-welcome")
-    raise AssertionError("First Center visit did not award the Grooming Kit and release controls")
+# The Poffin Maker is available directly after entering the Center.
+command(1)
+assert value(20) == 0 and not value(21), "Entering the Center interrupted play or awarded the Grooming Kit"
 key(64)
 key(1, 140)
 screenshot("07-First-Visit")

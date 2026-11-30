@@ -2,6 +2,12 @@
 
 This is the developer-facing history for the **Debug** build. Shared Legends changes are repeated here so this file stands on its own; Debug-only behavior is called out separately.
 
+## [0.0.98] - 2026-11-30
+
+- Fixed winter tall grass disappearing after the player or a follower walked through it.
+- Moved the one-time Grooming Kit gift to the first conversation with a Pokémon Center nurse. Previously claimed kits stayed claimed.
+- Included the same winter grass and nurse fixes as Release.
+
 ## [0.0.97] - 2026-11-29
 
 - Fixed mismatched path joins and corners in New Bark Town using the existing game tiles.
