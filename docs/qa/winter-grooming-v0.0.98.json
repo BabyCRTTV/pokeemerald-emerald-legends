@@ -1,0 +1,113 @@
+{
+  "version": "0.0.98",
+  "pull_request": 132,
+  "source_commit": "85505fb928d3573df91e1987c4b43c69a589ebec",
+  "source_tree": "de981533c3aa1eff45d0f6f37de875eed0103f0c",
+  "candidate": {
+    "run": 46360868083,
+    "artifact": 15350972279,
+    "manifest_sha256": "fb5101874e1bd1fa302ed623715d31e6f4c568c50bf760d08015adebaa34ff02"
+  },
+  "production": {
+    "run": 46363034040,
+    "artifact": 15352860682,
+    "manifest_sha256": "69375b1bd7eb6c1eda05e45096cca593118c1024385955c80b8de2c6136d73b4",
+    "matched_candidate_byte_for_byte": true,
+    "verified_patches": {
+      "Pokemon-Emerald-Legends-v0.0.98.bps": {
+        "patch_sha256": "8772ec5022147d95c32e44bbf02a2b349303509d10d912d39fdbf1a6ac4f687b",
+        "target_sha256": "3525b215efcbeaf91b92d47e65c5420ab8bb2881366515f8bb079653d6270281",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      },
+      "Pokemon-Emerald-Legends-v0.0.98-debug.bps": {
+        "patch_sha256": "547fd9d62873080b21350062ef5ca42e7a9c1a38f37db58b7f1d9fd71390e88c",
+        "target_sha256": "bd7ce8c03f4b4ba1970be6ae7e4c03400036db9777e635992ab960cfb35985da",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      }
+    }
+  },
+  "native": {
+    "engine": "mGBA",
+    "local_gameplay": {
+      "winter_route": "Route101",
+      "tile": [
+        11,
+        11
+      ],
+      "unchanged_pixels": true,
+      "first_nurses": [
+        "OldaleTown_PokemonCenter_1F",
+        "LegendsKanto_ViridianCity_PokemonCenter_1F",
+        "LegendsJohto_CherrygroveCenter"
+      ],
+      "persisted_claim": true,
+      "recognized_legacy_bag_and_pc": true
+    },
+    "production_release_save_replays": [
+      {
+        "name": "New Bark Lab",
+        "coords": [
+          77,
+          6,
+          11,
+          10
+        ],
+        "save_counter": 4,
+        "screen_match": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "Cherrygrove dock",
+        "coords": [
+          77,
+          8,
+          19,
+          22
+        ],
+        "save_counter": 4,
+        "screen_match": [
+          0.9847998884395481,
+          0.9847998884395481
+        ]
+      },
+      {
+        "name": "Violet tower",
+        "coords": [
+          77,
+          11,
+          20,
+          11
+        ],
+        "save_counter": 4,
+        "screen_match": [
+          0.9712432655022134,
+          0.9712432655022134
+        ]
+      },
+      {
+        "name": "Goldenrod rooftops",
+        "coords": [
+          77,
+          38,
+          8,
+          5
+        ],
+        "save_counter": 4,
+        "screen_match": [
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pages": {
+    "run": 46365194349,
+    "artifact": 15352550373,
+    "source_commit": "14887936b2a0b9b69901d1758c3980bac90b8365",
+    "actual_live_files_verified": 21
+  }
+}
