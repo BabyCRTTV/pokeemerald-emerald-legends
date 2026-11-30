@@ -1,0 +1,89 @@
+name: Build Porymap for Emerald Legends
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'windows/porymap/**'
+      - '.github/workflows/porymap-legends.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'windows/porymap/**'
+      - '.github/workflows/porymap-legends.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the editor release after building
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: porymap-legends-${{ github.event.pull_request.number || 'release' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: windows/porymap
+          persist-credentials: false
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: win64_mingw
+          modules: qtcharts
+          tools: tools_mingw1310,qt.tools.win64_mingw1310
+          cache: true
+      - name: Build and package the editor
+        shell: pwsh
+        run: ./windows/porymap/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: porymap-legends-windows
+          path: |
+            porymap-out/Porymap-Emerald-Legends-Windows-x64.zip
+            porymap-out/windows-version.json
+          if-no-files-found: error
+
+  publish:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || inputs.publish)
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: porymap-legends-windows
+      - name: Publish the versioned editor and its update manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' windows-version.json)
+          tag="porymap-legends-v$version"
+          zip=Porymap-Emerald-Legends-Windows-x64.zip
+          printf '%s  %s\n' "$(jq -r '.sha256' windows-version.json)" "$zip" | sha256sum -c -
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)
+          build_tree=$(gh api "repos/$GITHUB_REPOSITORY/contents/windows/porymap?ref=$GITHUB_SHA" --jq 'map([.path,.sha]) | sort')
+          live_tree=$(gh api "repos/$GITHUB_REPOSITORY/contents/windows/porymap?ref=$current" --jq 'map([.path,.sha]) | sort')
+          if [[ "$build_tree" != "$live_tree" ]]; then
+            echo 'Editor source advanced. Run this workflow again from the current revision.'
+            exit 1
+          fi
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets >/dev/null 2>&1; then
+            echo 'This editor version already exists. Increase windows/porymap/VERSION to publish a new version.'
+            exit 1
+          else
+            gh release create "$tag" "$zip" windows-version.json --target "$GITHUB_SHA" --title "Porymap for Emerald Legends $version" \
+              --notes 'Portable editor for the Emerald Legends source checkout.' --latest=false --repo "$GITHUB_REPOSITORY"
+          fi
