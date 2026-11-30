@@ -1,5 +1,9 @@
 # Development handoff
 
+## Winter grass and nurse gift · November 30, 2026
+
+Model GPT-6 · Removed the winter step effect that substituted bare ground for standard tall grass. Kept the seasonal sprite palette, rustle and native encounter behavior. Moved the Grooming Kit into the shared Pokémon Center nurse conversation. The unused system flag at 0x91C records a successful claim, and existing Bag or PC kits adopt the claim during a nurse conversation. An unsuccessful gift can be retried. The Trainer Hill and Trainer Tower nurses retain their regular services. The change uses the existing save layout and retains the current Porymap and New Bark revisions. Prepared v0.0.98 with matching game, website, patcher and guide versions. Owner requested publication after verification.
+
 ## Porymap uploads to the main project · November 30, 2026
 
 **GPT-6 · Shared project updates and release verification.** Version 1.2 saves the owner's Porymap edits and makes a versioned commit to `master` using their GitHub access. The next game feature starts from that source. Uploads apply map deltas to the current GitHub tip in an isolated index, preserve existing map IDs and advance the game's version labels and changelogs. The usual production workflow builds and verifies both patches before promotion. An isolated Git remote verified the update, a rejected-push retry and reopening the exact updated source. Version 1.2.1 fixed a lifetime error in Porymap's ordered JSON serializer that could exhaust memory when Upload saved a changed map. [Editor source and build](../windows/porymap/Readme.md).

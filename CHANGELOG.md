@@ -4,6 +4,11 @@ All notable Pokémon Emerald: Legends project changes are documented here.
 
 For build-specific player views, see [CHANGELOG-RELEASE.md](CHANGELOG-RELEASE.md) and [CHANGELOG-DEBUG.md](CHANGELOG-DEBUG.md). The canonical history below records the project as a whole.
 
+## [0.0.98] - 2026-11-30
+
+- Fixed winter tall grass disappearing after the player or a follower walked through it.
+- Moved the one-time Grooming Kit gift to the first conversation with a Pokémon Center nurse. Previously claimed kits stayed claimed.
+
 ## [0.0.97] - 2026-11-29
 
 - Fixed mismatched path joins and corners in New Bark Town using the existing game tiles.
