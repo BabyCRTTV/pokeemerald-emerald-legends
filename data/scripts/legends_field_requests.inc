@@ -275,24 +275,6 @@ LegendsFieldRequests_Text_OtherPatron:
 	.string "Please finish it, or speak to its\n"
 	.string "researcher to abandon it first.$"
 
-LegendsFieldRequests_EarlyBirchExplain:
-	msgbox LegendsFieldRequests_Text_EarlyBirchExplain, MSGBOX_DEFAULT
-	return
-
-LegendsFieldRequests_Text_EarlyBirchOffer:
-	.string "BIRCH: You have a good eye for\n"
-	.string "POKéMON. I could use that help!\p"
-	.string "Would you like to hear about\n"
-	.string "my field research?$"
-
-LegendsFieldRequests_Text_EarlyBirchExplain:
-	.string "BIRCH: Once you have a POKéDEX,\n"
-	.string "check in with me for field requests.\p"
-	.string "There are things to learn beyond\n"
-	.string "the GYM challenge. No rush, though!\p"
-	.string "First, get to know your new partner.\n"
-	.string "We'll study more as you explore.$"
-
 LegendsFieldRequests_EarlyDevonExplain:
 	msgbox LegendsFieldRequests_Text_EarlyDevonExplain, MSGBOX_DEFAULT
 	return

@@ -2,6 +2,10 @@
 
 This is the player-facing history for the recommended **Release** build. Shared Legends changes are repeated here so this file stands on its own; Release-only behavior is called out separately.
 
+## [0.0.99] - 2026-12-01
+
+- Moved Birch’s field-research invitation to after he hands over the Pokédex.
+
 ## [0.0.98] - 2026-11-30
 
 - Fixed winter tall grass disappearing after the player or a follower walked through it.

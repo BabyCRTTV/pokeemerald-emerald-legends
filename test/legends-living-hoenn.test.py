@@ -40,6 +40,15 @@ assert "FLAG_RECEIVED_CASTFORM" in weather2 and "GetAbnormalWeatherMapNameAndTyp
 assert "FLAG_RECEIVED_EXP_SHARE, LegendsDevonRequests_Talk" in devon
 assert "FLAG_DELIVERED_STEVEN_LETTER, RustboroCity_DevonCorp_3F_EventScript_GiveLuckyEgg" in devon
 assert "LegendsFieldRequests_Talk" in birch
+lab = "LittlerootTown_ProfessorBirchsLab_EventScript_"
+starter = birch.split(lab + "GiveStarterEvent::", 1)[1].split(lab + "GivePokedexEvent::", 1)[0]
+handoff = birch.split(lab + "GivePokedex::", 1)[1].split(lab + "MayGivePokeBalls::", 1)[0]
+receive = birch.split(lab + "ReceivePokedex::", 1)[1].split(lab + "PokemonAwait::", 1)[0]
+invitation = "msgbox LegendsFieldRequests_Text_Invitation, MSGBOX_DEFAULT"
+assert "LegendsFieldRequests_" not in starter
+assert birch.count(invitation) == 1
+assert handoff.index("call " + lab + "ReceivePokedex") < handoff.index(invitation)
+assert "setflag FLAG_SYS_POKEDEX_GET" in receive
 assert "goto_if_set FLAG_SYS_GAME_CLEAR, LittlerootTown_EventScript_FatManChampion" in read("data/maps/LittlerootTown/scripts.inc")
 assert "goto_if_set FLAG_BADGE01_GET, RustboroCity_EventScript_DevonEmployee2Badge" in read("data/maps/RustboroCity/scripts.inc")
 assert "goto_if_set FLAG_BADGE06_GET, FortreeCity_EventScript_OldManBadge" in read("data/maps/FortreeCity/scripts.inc")
