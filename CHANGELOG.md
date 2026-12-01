@@ -4,6 +4,10 @@ All notable Pokémon Emerald: Legends project changes are documented here.
 
 For build-specific player views, see [CHANGELOG-RELEASE.md](CHANGELOG-RELEASE.md) and [CHANGELOG-DEBUG.md](CHANGELOG-DEBUG.md). The canonical history below records the project as a whole.
 
+## [0.0.99] - 2026-12-01
+
+- Moved Birch’s field-research invitation to after he hands over the Pokédex.
+
 ## [0.0.98] - 2026-11-30
 
 - Fixed winter tall grass disappearing after the player or a follower walked through it.

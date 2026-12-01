@@ -1,5 +1,9 @@
 # Development handoff
 
+## Birch’s opening Field Requests dialogue · December 1, 2026
+
+Model GPT-6 · Removed the starter scene’s optional field-research pitch. Birch introduces Field Requests once in the Pokédex scene, after the grant enables the Pokédex. The starter nickname and Route 103 prompt retain their original flow. Field Requests, story flags, gifts, and the save layout retain their existing behavior. Added a focused regression for the order. Prepared v0.0.99 at the owner’s request.
+
 ## Winter grass and nurse gift · November 30, 2026
 
 Model GPT-6 · Removed the winter step effect that substituted bare ground for standard tall grass. Kept the seasonal sprite palette, rustle and native encounter behavior. Moved the Grooming Kit into the shared Pokémon Center nurse conversation. The unused system flag at 0x91C records a successful claim, and existing Bag or PC kits adopt the claim during a nurse conversation. An unsuccessful gift can be retried. The Trainer Hill and Trainer Tower nurses retain their regular services. The change uses the existing save layout and retains the current Porymap and New Bark revisions. Prepared v0.0.98 with matching game, website, patcher and guide versions. Published v0.0.98. Walking back out of the tested Route 101 tile preserved its winter grass pixels. Native input reached the first nurse gift in Oldale, Viridian and Cherrygrove. A second Center skipped the gift, and the claim survived save and reload. Existing kits in the Bag and PC skipped the gift as well. Candidate and production patches matched byte for byte, four v0.0.97 saves passed production Release Continue and resave checks, and 21 live site files matched the verified release. [Release evidence](qa/winter-grooming-v0.0.98.json).
