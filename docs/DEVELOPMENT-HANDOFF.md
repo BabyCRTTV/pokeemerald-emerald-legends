@@ -2,7 +2,7 @@
 
 ## Birch’s opening Field Requests dialogue · December 1, 2026
 
-Model GPT-6 · Removed the starter scene’s optional field-research pitch. Birch introduces Field Requests once in the Pokédex scene, after the grant enables the Pokédex. The starter nickname and Route 103 prompt retain their original flow. Field Requests, story flags, gifts, and the save layout retain their existing behavior. Added a focused regression for the order. Prepared v0.0.99 at the owner’s request.
+Model GPT-6 · Removed the starter scene’s optional field-research pitch. Birch introduces Field Requests once in the Pokédex scene, after the grant enables the Pokédex. The starter nickname and Route 103 prompt retain their original flow. Field Requests, story flags, gifts, and the save layout retain their existing behavior. Added a focused regression for the order. Published v0.0.99. Both lab scenes passed with controller input in mGBA. Candidate and production patches matched byte for byte and passed both decoders. Verified 21 live site files. [Release evidence](qa/birch-dialogue-v0.0.99.json).
 
 ## Winter grass and nurse gift · November 30, 2026
 
