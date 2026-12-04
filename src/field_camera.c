@@ -1,7 +1,5 @@
 #include "global.h"
 #include "legends_johto.h"
-#include "constants/metatile_labels.h"
-#include "legends_grass.h"
 #include "legends_grotto_review.h"
 #include "berry.h"
 #include "bike.h"
@@ -124,9 +122,18 @@ static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLa
     }
 }
 
-static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y)
+static void RedrawMapForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y,
+                                    bool8 crossedMap, const struct MapLayout *oldLayout)
 {
     const struct MapLayout *mapLayout = gMapHeader.mapLayout;
+
+    // Johto projections use the current map's tileset. Refresh visible tiles
+    // that would otherwise keep their old indices after the tileset changes.
+    if (crossedMap && LegendsJohtoGetConnectionTiles(oldLayout, mapLayout) != NULL)
+    {
+        DrawWholeMapView();
+        return;
+    }
 
     if (x > 0)
         RedrawMapSliceWest(cameraOffset, mapLayout);
@@ -244,11 +251,7 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
         metatiles = mapLayout->secondaryTileset->metatiles;
         metatileId -= GetNumMetatilesInPrimary(mapLayout);
     }
-    // Substitute artwork only; the map grid retains tall-grass behavior.
-    if (LegendsSnowGrassCleared(x, y))
-        DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), mapLayout->primaryTileset->metatiles + METATILE_General_Grass * NUM_TILES_PER_METATILE, offset);
-    else
-        DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), LegendsGrottoMotionTiles(x, y, mapId, metatiles + metatileId * NUM_TILES_PER_METATILE), offset);
+    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), LegendsGrottoMotionTiles(x, y, mapId, metatiles + metatileId * NUM_TILES_PER_METATILE), offset);
 }
 
 static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)
@@ -424,10 +427,7 @@ void CameraUpdateNoObjectRefresh(void)
         const struct MapLayout *oldLayout = gMapHeader.mapLayout;
         bool8 crossedMap = CameraMove(deltaX, deltaY);
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
-        if (crossedMap && LegendsJohtoGetConnectionTiles(oldLayout, gMapHeader.mapLayout) != NULL)
-            DrawWholeMapView();
-        else
-            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        RedrawMapForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2, crossedMap, oldLayout);
     }
 
     AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);
@@ -488,12 +488,13 @@ void CameraUpdate(void)
 
     if (deltaX != 0 || deltaY != 0)
     {
-        CameraMove(deltaX, deltaY);
+        const struct MapLayout *oldLayout = gMapHeader.mapLayout;
+        bool8 crossedMap = CameraMove(deltaX, deltaY);
         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
         SetBerryTreesSeen();
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        RedrawMapForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2, crossedMap, oldLayout);
         TryDespawnOWEsCrossingMapConnection();
     }
 

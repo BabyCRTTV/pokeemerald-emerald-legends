@@ -1,15 +1,16 @@
-EventScript_GroomingGift::
-	lockall
+EventScript_TryGroomingGift::
+	specialvar VAR_RESULT, GroomingCanReceiveKit
+	goto_if_eq VAR_RESULT, FALSE, Grooming_GiftEnd
 	msgbox Grooming_Welcome, MSGBOX_DEFAULT
 	giveitem ITEM_GROOMING_KIT
 	goto_if_eq VAR_RESULT, FALSE, Grooming_NoRoom
+	setflag FLAG_RECEIVED_GROOMING_KIT
 	msgbox Grooming_KitHint, MSGBOX_DEFAULT
-	releaseall
-	end
+Grooming_GiftEnd:
+	return
 Grooming_NoRoom:
 	msgbox Grooming_Full, MSGBOX_DEFAULT
-	releaseall
-	end
+	return
 
 EventScript_GroomingKit::
 	lockall

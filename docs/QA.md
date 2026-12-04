@@ -98,7 +98,7 @@ Follow the [player appearance emulator checklist](features/player-appearance.md#
 - Inspect all battle throw frames: cohesive garment panels, unaltered Poké Balls, bare hands on custom outfits and no blue mouth pixel on May.
 - Browse appearance while dialogue prints at slow/normal speed; check glyphs, shadows and arrows.
 - Test grass rustle and jumps in every season with a follower and simultaneous water ripple/reflection. Check excluded ash routes remain native.
-- In winter, cross standard grass; confirm tufts clear, encounters still occur, scrolling keeps scuffs, and a full map reload restores them. Test tree-edge/long grass remains intact.
+- In winter, cross standard tall grass and step off it. Check that the tufts stay visible through movement, scrolling, and re-entry. Check the normal rustle and encounters, including tree-edge and long grass.
 
 - [ ] Test Lavender with all five skin tones, both genders and the four battle back poses; inspect the scarf, hands and naming icon.
 - [ ] Test each of the 11 STARTERS modes before the rescue bag, verify all three balls, and confirm the rival counter or Zorua. Inspect Zoroark at Route 119 and Lilycove.

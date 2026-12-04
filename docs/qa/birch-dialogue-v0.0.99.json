@@ -1,0 +1,89 @@
+{
+  "version": "0.0.99",
+  "date": "2026-12-01",
+  "pull_request": 133,
+  "candidate": {
+    "run_id": 46720615102,
+    "id": 15528191420,
+    "digest": "sha256:979ef434185c2224fa8085ee7295ed61a8a9614d0ce4349a1e39fc8d8812b132",
+    "manifest_sha256": "dbac180c97fd8530f7334f7b607aaaa83cf50c69a5c143221516238d1f4f29e3",
+    "source_commit": "3190f30c62cf1be9caa54b3da8740706f9818744",
+    "source_tree": "21268d874e249a8165198631f75376d54301390b",
+    "native_receipts": 16,
+    "floating_ips_passed": true,
+    "local_browser_passed": true
+  },
+  "production": {
+    "run_id": 46724375021,
+    "id": 15529833873,
+    "digest": "sha256:445857e4c10817fe76c5e63c0c71d537c37a7867bb9fa1efc2dddc6caeda394a",
+    "manifest_sha256": "b9e8cff12b1ae2b40be1d791ea6e887ab52d7fd5c041f8d6584774d7e0caa5a8",
+    "source_commit": "8a103851ae1c979de6d1311775f32c5b02e46c9a",
+    "source_tree": "21268d874e249a8165198631f75376d54301390b",
+    "native_receipts": 16,
+    "floating_ips_passed": true,
+    "local_browser_passed": true,
+    "matched_candidate_byte_for_byte": true,
+    "verified_patches": {
+      "Pokemon-Emerald-Legends-v0.0.99.bps": {
+        "patch_sha256": "0ee054a5aafd84769cbb48a298f3b44a66804616791dab7ca9146176b98d97bd",
+        "target_sha256": "c6f86cd5bf1cdb7c220c74df724e0ca3edfcb090ec788b12420fc108105dd808",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      },
+      "Pokemon-Emerald-Legends-v0.0.99-debug.bps": {
+        "patch_sha256": "a3c3093055af3ed2b12fa489ae57234cdb5b15263ccb56272d536fe376ae54d1",
+        "target_sha256": "e427aabd6504fd362cc4eb226fe319f208bbefc9810217f6d8f3eb041d328ac0",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      }
+    }
+  },
+  "focused_mgba": {
+    "starter": {
+      "nickname_and_rival_prompts": 2,
+      "field_invitation": false,
+      "lab_state_after": 3,
+      "dex": false
+    },
+    "pokedex_handoff": {
+      "dex_seen_before_invitation": true,
+      "dex_and_received_flags_set_at_invitation": true,
+      "pokeballs_after": 5,
+      "lab_state_after": 5
+    },
+    "version": "0.0.99",
+    "emulator": "mGBA",
+    "rom_sha256": "066fa1029fd49b022bb0d3d4302f9f23b49a509d435837546a31cbb44c2e59bb",
+    "fixture": "Local Debug mGBA with seeded states before the two Littleroot laboratory scenes and controller input through each conversation.",
+    "capture_sha256": {
+      "starter-rival-prompt": "84ed3369d275167be3493f77bd388a4e9eacbed719ac7cf0e4c770caf77dbcae",
+      "received-pokedex": "f4df38542ae3256e0ab709310ec14113e5f08fd98a0a82b3b9746910c2c9b0c5",
+      "field-requests-invitation": "00a04d3fd915c765e3d7d6cdbd7538aaf82b853c0d2db53adf464ce98f92d2b5"
+    },
+    "exact_release": {
+      "rom_sha256": "c6f86cd5bf1cdb7c220c74df724e0ca3edfcb090ec788b12420fc108105dd808",
+      "emulator": "mGBA",
+      "normal_continue": true,
+      "ram_writes": false,
+      "check": "Read-only in-game screenshot matching of controller traces on the exact verified Release BPS target.",
+      "observed_by_stage": {
+        "2": [
+          "release-starter-prompt"
+        ],
+        "4": [
+          "release-pokedex",
+          "release-field-requests"
+        ]
+      }
+    }
+  },
+  "pages": {
+    "run": 46726580884,
+    "artifact": 15529409711,
+    "archive_digest": "sha256:ebc99605689c3aaae23bcc7bfe7677708c218eef1429f4c9136e491b6c813e00",
+    "source_commit": "746729b1b38dc37f89197adda7d05fdbdb55f4df",
+    "actual_live_files_verified": 21,
+    "verified_at_UTC": "2026-12-01T19:30:31.273451+00:00"
+  }
+}

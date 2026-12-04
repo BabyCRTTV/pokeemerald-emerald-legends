@@ -708,3 +708,4 @@ gSpecials::
 	def_special MissiveRumor
 	def_special CountMonkPlates
 	def_special LegendsJohtoMakeWildMonShiny
+	def_special GroomingCanReceiveKit

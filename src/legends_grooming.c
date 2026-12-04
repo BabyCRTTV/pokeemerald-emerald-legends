@@ -2,6 +2,7 @@
 #include "bg.h"
 #include "event_data.h"
 #include "gpu_regs.h"
+#include "item.h"
 #include "main.h"
 #include "menu.h"
 #include "overworld.h"
@@ -14,12 +15,35 @@
 #include "trainer_pokemon_sprites.h"
 #include "window.h"
 #include "trig.h"
+#include "constants/flags.h"
+#include "constants/maps.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
 enum BathStage { LATHER, RINSE, DRY, CLEAN };
 enum BathGraphic { BRUSH, PAIL, TOWEL, SUDS, DROP, GLINT };
 enum { TOOL_TAG = 0x4B17, EFFECT_COUNT = 6, BATH_WATERLINE = 80 };
+
+bool32 GroomingCanReceiveKit(void)
+{
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    // These battle facilities use the common nurse dialogue as well.
+    if (map == MAP_TRAINER_HILL_ENTRANCE || map == MAP_TRAINER_TOWER_LOBBY)
+        return FALSE;
+
+    if (FlagGet(FLAG_RECEIVED_GROOMING_KIT))
+        return FALSE;
+
+    // A kit awarded on a previous version is already claimed.
+    if (CheckBagHasItem(ITEM_GROOMING_KIT, 1) || CheckPCHasItem(ITEM_GROOMING_KIT, 1))
+    {
+        FlagSet(FLAG_RECEIVED_GROOMING_KIT);
+        return FALSE;
+    }
+
+    return TRUE;
+}
 
 static EWRAM_DATA struct {
     u8 slot, stage, progress, rinseFrames, bounce;

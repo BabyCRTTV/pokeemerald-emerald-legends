@@ -12,6 +12,7 @@ EventScript_AfterWhiteOutHeal_Frlg::
 	end
 
 EventScript_PkmnCenterNurse_Frlg::
+	call EventScript_TryGroomingGift
 	message Text_WelcomeWantToHealPkmn_Frlg
 	waitmessage
 	multichoice 19, 8, MULTI_YESNO, FALSE | (TRUE << 1)

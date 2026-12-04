@@ -4,6 +4,20 @@ All notable Pokémon Emerald: Legends project changes are documented here.
 
 For build-specific player views, see [CHANGELOG-RELEASE.md](CHANGELOG-RELEASE.md) and [CHANGELOG-DEBUG.md](CHANGELOG-DEBUG.md). The canonical history below records the project as a whole.
 
+## [0.0.99] - 2026-12-01
+
+- Moved Birch’s field-research invitation to after he hands over the Pokédex.
+
+## [0.0.98] - 2026-11-30
+
+- Fixed winter tall grass disappearing after the player or a follower walked through it.
+- Moved the one-time Grooming Kit gift to the first conversation with a Pokémon Center nurse. Previously claimed kits stayed claimed.
+
+## [0.0.97] - 2026-11-29
+
+- Fixed mismatched path joins and corners in New Bark Town using the existing game tiles.
+- Rounded path edges behind the houses and restored two clipped tree canopies.
+
 ## [0.0.96] - 2026-11-29
 
 - Polished eight Johto maps with rounded canopies, shaded roof materials, and stonework at the Violet and Ecruteak towers.

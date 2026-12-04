@@ -1,0 +1,181 @@
+{
+  "version": "0.0.97",
+  "owner_approval": "2026-11-29",
+  "pull_request": 131,
+  "approved_map_source": "bf7c10bf8108e16f53f8c070c80a34edd85713ab",
+  "source_commit": "6d17fb48bbeb5bd6b21a48513e4c1e1e29852c39",
+  "source_tree": "0918821fcdb9e419b6efa8dabbc7fd81259b6dec",
+  "scope": {
+    "town": "New Bark Town",
+    "map_blocks_changed": 59,
+    "route_projection_blocks_changed": 2,
+    "collision_elevation_metatile_attributes_preserved": true,
+    "asset_pixels_and_palettes_preserved": true
+  },
+  "candidate": {
+    "run": 46347364674,
+    "artifact": 15345271683,
+    "manifest_sha256": "69e6b78be962f54ae3dfff9d6a79219f5f8be3df200e885e0e978c23f2f151ea"
+  },
+  "production": {
+    "run": 46348771103,
+    "publisher_attempt": 2,
+    "artifact": 15345997504,
+    "manifest_sha256": "6ce90995d345c623f48f96a67b1b638d49f94277bd9f983c6825ce4f7c3a0031",
+    "patch_commit": "28a2b5112dd217fbb53bafa227085484b7421a86",
+    "matches_candidate_byte_for_byte": true,
+    "verified_patches": {
+      "Pokemon-Emerald-Legends-v0.0.97.bps": {
+        "patch_sha256": "8c3a13df30a86f46639a01a100f8e9af602aec029bec9a6957b84112f5a71543",
+        "target_sha256": "9031c06a752be7459b6b5e8d09d2209bdf943f83bea7234cada700171b2a222d",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      },
+      "Pokemon-Emerald-Legends-v0.0.97-debug.bps": {
+        "patch_sha256": "c55526fd6243d83289a871af3cdc160d9b6adc1c64422cd3b61cef02d2e24ce8",
+        "target_sha256": "4b119154fe24bd6686dd5471cdd277c8bd6b91bafd50f5083d001e39d00ab538",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      }
+    }
+  },
+  "native": {
+    "engine": "mGBA",
+    "controller_transitions": [
+      [
+        "LegendsJohto_NewBarkTown",
+        "LegendsJohto_Route27West",
+        [
+          77,
+          5,
+          1,
+          14
+        ]
+      ],
+      [
+        "LegendsJohto_Route27West",
+        "LegendsJohto_NewBarkTown",
+        [
+          77,
+          6,
+          31,
+          14
+        ]
+      ],
+      [
+        "LegendsJohto_NewBarkTown",
+        "LegendsJohto_Route29",
+        [
+          77,
+          7,
+          36,
+          14
+        ]
+      ],
+      [
+        "LegendsJohto_Route29",
+        "LegendsJohto_NewBarkTown",
+        [
+          77,
+          6,
+          1,
+          14
+        ]
+      ],
+      [
+        "LegendsJohto_NewBarkTown",
+        "LegendsJohto_ElmsLab",
+        [
+          77,
+          12,
+          6,
+          12
+        ]
+      ],
+      [
+        "LegendsJohto_NewBarkTown",
+        "LegendsJohto_WindkeepersHouse",
+        [
+          77,
+          13,
+          3,
+          8
+        ]
+      ],
+      [
+        "LegendsJohto_NewBarkTown",
+        "LegendsJohto_GardenHouse",
+        [
+          77,
+          14,
+          3,
+          8
+        ]
+      ]
+    ],
+    "production_release_save_replays": [
+      {
+        "name": "New Bark Lab",
+        "coords": [
+          77,
+          6,
+          11,
+          10
+        ],
+        "save_counter": 3,
+        "screen_match": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "Cherrygrove dock",
+        "coords": [
+          77,
+          8,
+          19,
+          22
+        ],
+        "save_counter": 3,
+        "screen_match": [
+          0.9847998884395481,
+          0.9847998884395481
+        ]
+      },
+      {
+        "name": "Violet tower",
+        "coords": [
+          77,
+          11,
+          20,
+          11
+        ],
+        "save_counter": 3,
+        "screen_match": [
+          0.9712432655022134,
+          0.9712432655022134
+        ]
+      },
+      {
+        "name": "Goldenrod rooftops",
+        "coords": [
+          77,
+          38,
+          8,
+          5
+        ],
+        "save_counter": 3,
+        "screen_match": [
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "pages": {
+    "source_commit": "622041a05b13044a3e5cab574f8933d6802d1115",
+    "actual_live_files_verified": 21,
+    "porymap_page_verified": true,
+    "release_manifest_sha256": "5a2d8f4eaad7b096ed454b4a6031d975a258eefc630c1a1dd16061d9858be4c9"
+  }
+}
