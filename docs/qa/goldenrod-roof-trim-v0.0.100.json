@@ -1,0 +1,94 @@
+{
+  "version": "0.0.100",
+  "date": "2026-12-03",
+  "pull_request": 130,
+  "approved_draft_verification": "goldenrod-roof-trim-v0.0.99.json",
+  "candidate": {
+    "run_id": 47254637279,
+    "artifact_id": 15803724738,
+    "archive_digest": "sha256:18e7e0943c68f84cbc63053eee8c43844eb2f467479f7c14a8371271203b08df",
+    "manifest_sha256": "c34046ef24dfe83a11bfdb05d2906e46c1f8349d183e154634d324e29b490b2c",
+    "source_commit": "a9f405eb756f49a7c921afaa908af1bcc35b5ad5",
+    "source_tree": "ec6a486439fe9e539fc2460264d45378d6a84675",
+    "native_receipts": 16,
+    "floating_ips_passed": true,
+    "browser_decoder_passed": true,
+    "verified_patches": {
+      "Pokemon-Emerald-Legends-v0.0.100.bps": {
+        "patch_sha256": "3006037e5767711a8309afd4a8f58208ef2c56d3759d37fe30a30f3e5b766e4a",
+        "target_sha256": "f62c6ae7d19707bb277582059032ceefc07d9779dff2c9c5e53267644b8baff7",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      },
+      "Pokemon-Emerald-Legends-v0.0.100-debug.bps": {
+        "patch_sha256": "d54fa83c4cd689e0d16a0116e70b0b537077c666a0aedb4c7e9d26e372f5328d",
+        "target_sha256": "853644f115e4eb6cc257b51103b5433f94a699e8a7ba754428e128cdc52bf27f",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      }
+    }
+  },
+  "production": {
+    "run_id": 47256530524,
+    "artifact_id": 15805858281,
+    "archive_digest": "sha256:20a54b57d690ab2d3304ac751ef7a6c0883d9ba9cd5a4c55842b0b1839e36721",
+    "manifest_sha256": "bee65e3fd0829a975992d17906ffc314fcef90025d6a83a2309b5920b58899c7",
+    "source_commit": "6ca7241a23e2d695bb72e7999fb50ae5100651a9",
+    "source_tree": "ec6a486439fe9e539fc2460264d45378d6a84675",
+    "native_receipts": 16,
+    "floating_ips_passed": true,
+    "browser_decoder_passed": true,
+    "verified_patches": {
+      "Pokemon-Emerald-Legends-v0.0.100.bps": {
+        "patch_sha256": "3006037e5767711a8309afd4a8f58208ef2c56d3759d37fe30a30f3e5b766e4a",
+        "target_sha256": "f62c6ae7d19707bb277582059032ceefc07d9779dff2c9c5e53267644b8baff7",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      },
+      "Pokemon-Emerald-Legends-v0.0.100-debug.bps": {
+        "patch_sha256": "d54fa83c4cd689e0d16a0116e70b0b537077c666a0aedb4c7e9d26e372f5328d",
+        "target_sha256": "853644f115e4eb6cc257b51103b5433f94a699e8a7ba754428e128cdc52bf27f",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      }
+    },
+    "matches_candidate_byte_for_byte": true
+  },
+  "local_gameplay": {
+    "version": "0.0.100",
+    "emulator": "mGBA 0.10.5",
+    "local_release_rom_sha256": "2b38e7c36e23c11d7bcfe9e095ac8c238689ddf210b2ce24c941249d26ac5d87",
+    "local_debug_rom_sha256": "c638da8590ba434fb497e622366ec020f1cb0b5ad0fe370448f1363135f6cb63",
+    "controlled_v0.0.99_saves_loaded_in_release": 8,
+    "radio_square_eave_pixels_matching_city": 2304,
+    "native_title_menu_layouts_per_build": 4,
+    "replays": [
+      "Radio Square and Route 34 both ways",
+      "Bike Shop entrance and exit",
+      "New Bark–Route 27 both ways"
+    ],
+    "capture_sha256": {
+      "goldenrod-north-shops": "e968f7c80a5faafbd0e781f987afe40872ff702a959cfe89389fe603398b81a3",
+      "radio-square-projection": "0f0abc5dc60152267c136a01dbc7270e70a1aa546503eb424fe6043a73d1eefc",
+      "new-bark-east-road": "f36dfe81efb105677a351572c793ad4c4eef3fce47c21e5366b8dcf44b232272"
+    }
+  },
+  "pages": {
+    "run_id": 47258517900,
+    "source_commit": "4d5036d90b6b7ed216dcd4b0e569ade86bd920c4",
+    "evidence_artifact_id": 15804108387,
+    "evidence_archive_digest": "sha256:ff3a6d68c2fefeb34f559e7ec3619a577658ea31cf611f60d654fec4de5789d6",
+    "live_result_artifact_id": 15805733741,
+    "live_result_archive_digest": "sha256:4dcdddab3bd47619bcadebba15133394312a5685dc5cf84a40510a0b26baef71",
+    "gates": {
+      "build-release-patch.yml": 47256530524,
+      "legends-checks.yml": 47256530734,
+      "wiki-apk.yml": 47256530659,
+      "wiki-checks.yml": 47256530621,
+      "wiki-windows.yml": 47256530587
+    },
+    "independent_expected_receipt_sha256": "de364e29e31d42ac354815ded071972f042ab78c9d94af28d4856fba6748d621",
+    "actual_live_files_verified": 21,
+    "verified_at_UTC": "2026-12-04T03:23:14.898608+00:00"
+  }
+}
