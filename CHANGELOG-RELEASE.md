@@ -2,6 +2,11 @@
 
 This is the player-facing history for the recommended **Release** build. Shared Legends changes are repeated here so this file stands on its own; Release-only behavior is called out separately.
 
+## [0.0.100] - 2026-12-03
+
+- Matched the trim beneath five Goldenrod roofs to the gold façades.
+- Fixed scrambled scenery when walking between connected Johto maps, including Goldenrod and Radio Square.
+
 ## [0.0.99] - 2026-12-01
 
 - Moved Birch’s field-research invitation to after he hands over the Pokédex.
