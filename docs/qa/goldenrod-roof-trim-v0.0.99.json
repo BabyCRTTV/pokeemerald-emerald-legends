@@ -1,0 +1,58 @@
+{
+  "version": "0.0.99",
+  "date": "2026-12-03",
+  "draft_pull_request": 130,
+  "master_base": "f639778bfe0125e49d21752350bb13187f5be9d8",
+  "previous_draft": "cfa0c172359acbbe10944440f3dbc9e24b045fa3",
+  "changed_game_input_blobs": {
+    "data/tilesets/secondary/legends_johto_edge_legendskantoceladoncity/metatiles.bin": "a417ae5ba56ebdc4e83d631a8185b24de2a8e9ca",
+    "data/tilesets/secondary/legends_johto_edge_legendskantoceladoncity/tiles.png": "c9a99c5da12a82cffff8dd6293ee2b1baa2bac91",
+    "data/tilesets/secondary/legends_johto_edge_legendskantosaffroncity/metatiles.bin": "60a855a1beb02f56e69dc7cc145755569e964e67",
+    "data/tilesets/secondary/legends_johto_edge_legendskantosaffroncity/tiles.png": "c3438cadcfb67f0be08f3c70ea2dd1d3cc6240ea",
+    "src/field_camera.c": "77f75a7ebd209d52a7ebbab62bdade26ebafe91e"
+  },
+  "compiler": "Debian arm-none-eabi-gcc 14.2.1 and GNU Binutils 2.44",
+  "emulator": "mGBA 0.10.5 native core",
+  "before_redraw_fix_release_sha256": "067f426fb7b659772f0e55d9a03bf56df2c771a10e9d4584085dc278d4a58408",
+  "debug_rom_sha256": "eccb7865c31340de1c97f92d34435ea1c108a664d1cc29b18ca6e59702242c0f",
+  "release_rom_sha256": "200d32a1619bad342115fad5c96ba314308d5652a76008830f4b9e84531481e4",
+  "fixture_scope": "Six controlled normal-format batteries from the same v0.0.99 art candidate before the redraw change. Both builds loaded them through normal Continue. Replay used controller input and read-only observations.",
+  "native_checks": {
+    "debug_quickstart": true,
+    "release_continue_positions": 6,
+    "radio_square_crossings_each_build": 2,
+    "route34_crossings_release": 2,
+    "bike_shop_entrance_and_exit_each_build": true,
+    "city_facades_rendered_in_each_build": 5
+  },
+  "radio_square_eave_pixel_check": {
+    "expected": "Identical screen-aligned strips at both northern buildings. Reference is the same roof from Goldenrod immediately across the boundary, aligned by one 16-pixel row.",
+    "sampled_pixels": 2304,
+    "matched_before_fix": 584,
+    "matched_after_fix_debug": 2304,
+    "matched_after_fix_release": 2304
+  },
+  "host_checks": [
+    "test/legends-johto.test.py",
+    "test/legends-night-lights.test.py",
+    "test/legends-seasons.test.py"
+  ],
+  "capture_sha256_release": {
+    "north-shops": "e968f7c80a5faafbd0e781f987afe40872ff702a959cfe89389fe603398b81a3",
+    "bike-shop": "0cae58b217fb5e98aba1fc06f5ae666a05214321fef7d1989390358fe5769b4e",
+    "southeast": "e33e58bced0687847028b1c2378e3793fe4f57e333203f1067f10ff6d6317f23",
+    "southwest": "09d9ff4454283b42000d94f38c547c47465df3743f4beb754124248c4c20a8f3",
+    "radio-crossing": "42775d97f1c9b362e7bd32a59b7b5197783845579e61f940702ac023b3d49bf7",
+    "radio-projection": "0f0abc5dc60152267c136a01dbc7270e70a1aa546503eb424fe6043a73d1eefc",
+    "route34": "2fdf7d53fae8a8b979b164fd9eda626ea2a1a365c2a2194481d1211a3540f6a5",
+    "route34-return": "12d896d4a469518271ecf98974aa327cb5ab9b649dbdefce8329d906e22003c0",
+    "bike-shop-indoor": "c464d6bbcf2c5f45fd30c54e39412c7c2317d4393feb76b21e7f801fed48b0e2"
+  },
+  "harness_sha256": {
+    "fixture.c": "66124d5e632dcf0de851ec2b81f8c475bf436186fc320b5964dd0abb2dabfebe",
+    "playback.c": "d9f6424c01214243f7ff63eb32ef52603267d51231a5d9c6820c36fb46a9b61d",
+    "run.py": "bdc55a67f3ce648235f85fc9e8efc2b1126079a61c2683281d7f570573ce6f63"
+  },
+  "save_impact": "Rendering only. Existing serialized layouts, IDs and player positions are used.",
+  "scope": "Goldenrod and the two adjacent crossings on controlled batteries. A full Johto playthrough and historical-save matrix are outside this draft check."
+}

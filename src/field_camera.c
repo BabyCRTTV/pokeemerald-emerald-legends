@@ -122,9 +122,18 @@ static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLa
     }
 }
 
-static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y)
+static void RedrawMapForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y,
+                                    bool8 crossedMap, const struct MapLayout *oldLayout)
 {
     const struct MapLayout *mapLayout = gMapHeader.mapLayout;
+
+    // Johto projections use the current map's tileset. Refresh visible tiles
+    // that would otherwise keep their old indices after the tileset changes.
+    if (crossedMap && LegendsJohtoGetConnectionTiles(oldLayout, mapLayout) != NULL)
+    {
+        DrawWholeMapView();
+        return;
+    }
 
     if (x > 0)
         RedrawMapSliceWest(cameraOffset, mapLayout);
@@ -418,10 +427,7 @@ void CameraUpdateNoObjectRefresh(void)
         const struct MapLayout *oldLayout = gMapHeader.mapLayout;
         bool8 crossedMap = CameraMove(deltaX, deltaY);
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
-        if (crossedMap && LegendsJohtoGetConnectionTiles(oldLayout, gMapHeader.mapLayout) != NULL)
-            DrawWholeMapView();
-        else
-            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        RedrawMapForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2, crossedMap, oldLayout);
     }
 
     AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);
@@ -482,12 +488,13 @@ void CameraUpdate(void)
 
     if (deltaX != 0 || deltaY != 0)
     {
-        CameraMove(deltaX, deltaY);
+        const struct MapLayout *oldLayout = gMapHeader.mapLayout;
+        bool8 crossedMap = CameraMove(deltaX, deltaY);
         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
         SetBerryTreesSeen();
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        RedrawMapForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2, crossedMap, oldLayout);
         TryDespawnOWEsCrossingMapConnection();
     }
 

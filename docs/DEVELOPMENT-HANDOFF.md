@@ -1,5 +1,9 @@
 # Development handoff
 
+## Goldenrod roof trim and camera crossing · December 3, 2026
+
+Model GPT-6 · Brought the existing [Goldenrod art draft](https://github.com/BabyCRTTV/pokeemerald-emerald-legends/pull/130) forward to v0.0.99. Gold trim continues up to the five slate roofs. The mGBA replay exposed stale roof tiles when walking from Goldenrod into Radio Square. Normal and no-object-refresh camera updates now share a full redraw on Johto's projected crossings. The work uses the existing map positions, door geometry and save format. Debug and Release both compiled and loaded six controlled batteries through normal Continue. The Radio Square crossing worked both ways, with both eave strips matching the city view pixel for pixel. Release also verified both directions on Route 34 and the Bike Shop entrance and exit. The Johto, seasonal, night-lighting and Debug Quickstart checks passed. The owner approved publication on December 3. Prepared v0.0.100 across the game, three changelogs, website, browser patcher and LegendsDex version label. [Approved PR #130](https://github.com/BabyCRTTV/pokeemerald-emerald-legends/pull/130) · [Local draft verification](qa/goldenrod-roof-trim-v0.0.99.json).
+
 ## Birch’s opening Field Requests dialogue · December 1, 2026
 
 Model GPT-6 · Removed the starter scene’s optional field-research pitch. Birch introduces Field Requests once in the Pokédex scene, after the grant enables the Pokédex. The starter nickname and Route 103 prompt retain their original flow. Field Requests, story flags, gifts, and the save layout retain their existing behavior. Added a focused regression for the order. Published v0.0.99. Both lab scenes passed with controller input in mGBA. Candidate and production patches matched byte for byte and passed both decoders. Verified 21 live site files. [Release evidence](qa/birch-dialogue-v0.0.99.json).

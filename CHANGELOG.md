@@ -4,6 +4,11 @@ All notable Pokémon Emerald: Legends project changes are documented here.
 
 For build-specific player views, see [CHANGELOG-RELEASE.md](CHANGELOG-RELEASE.md) and [CHANGELOG-DEBUG.md](CHANGELOG-DEBUG.md). The canonical history below records the project as a whole.
 
+## [0.0.100] - 2026-12-03
+
+- Matched the trim beneath five Goldenrod roofs to the gold façades.
+- Fixed scrambled scenery when walking between connected Johto maps, including Goldenrod and Radio Square.
+
 ## [0.0.99] - 2026-12-01
 
 - Moved Birch’s field-research invitation to after he hands over the Pokédex.
