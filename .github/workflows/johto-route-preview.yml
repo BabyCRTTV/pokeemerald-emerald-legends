@@ -5,26 +5,34 @@ on:
 permissions:
   contents: read
 jobs:
-  survey:
+  walk:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Gather exact terrain inputs for map review
+      - name: Check Johto layouts
+        run: python3 test/legends-johto.test.py
+      - name: Install native tools
         run: |
-          mkdir -p build/terrain
-          git ls-files | grep -Ei '^data/layouts/(LegendsJohto_(Route29|Route30|Route31|NewBarkTown|CherrygroveCity|VioletCity|Route27West|Route46)|Route101|Route102|LegendsKanto_(PalletTown|ViridianCity))/.*bin$|^data/tilesets/(primary/(general|legends_kanto_general)|secondary/legends_johto_edge_(legendskanto(pallettown|viridiancity|vermilioncity)|rustboro))/|^data/tilesets/legends_lights/general_metatiles.bin' > build/paths
-          git ls-files | grep -Ei "^(data/layouts/legends_johto_seams/.*_to_LegendsJohto_Route(29|30|31).bin|data/tilesets/(legends_lights/general.*|primary/general_frlg/.*|secondary/(pallet_town_frlg|viridian_city_frlg|rustboro)/palettes/.*))$" >> build/paths
-          sort -u -o build/paths build/paths
-          git ls-files | grep -Ei 'johto.*(seam|projection)|route(29|30|31).*bin|[Kk]anto.*general.*tiles.png' > build/terrain/index.txt
-          while read -r f; do
-            test "$(git hash-object "$f")" = "$(git rev-parse "HEAD:$f")"
-            cp --parents "$f" build/terrain/
-            echo "$(git hash-object "$f") $f" >> build/terrain/hashes
-          done < build/paths
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            printf '%s\n' 'https://archive.ubuntu.com/ubuntu' | sudo tee /etc/apt/apt-mirrors.txt
+          fi
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends \
+            build-essential gcc-arm-none-eabi binutils-arm-none-eabi \
+            libnewlib-arm-none-eabi libpng-dev libmgba-dev python3-pil g++ git
+      - name: Build unmodified Legends Debug ROM and ELF
+        run: make -j"$(nproc)"
+      - name: Record mGBA walks
+        run: python3 tools/legends/johto_route_preview/run.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: johto-terrain
-          path: build/terrain
-          retention-days: 2
+          name: johto-route-walks
+          path: |
+            build/johto-walks/*.png
+            build/johto-walks/*.json
+            build/johto-walks/*.log
+          retention-days: 7
