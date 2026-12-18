@@ -23,25 +23,23 @@ int main(int argc,char **argv){
  video=calloc(240*160,sizeof(color_t));c->setVideoBuffer(c,video,240);struct VFile *f=VFileOpen(argv[1],O_RDONLY);assert(f&&c->loadROM(c,f));
 
 
- for(int i=0;i<9;i++){
+ for(int i=0;i<=6;i+=6){
   c->setKeys(c,0);c->reset(c);frames(500);
   c->busWrite32(c,mainAddr,0);c->busWrite32(c,0x0203ffc4,i);
   command(0);frames(480);snapshot();
   printf("%02d start %d.%d (%d,%d) top %03x door %03x collision %d script %d season %d hour %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(8),box(7),box(9),box(12),box(14),box(13),box(15));
-  int through=(i==0 || i==6);
-  int limit=through?720:(i==5||i>=7?222:72);
-  for(int frame=0;frame<limit;frame++){
+  assert(box(5)==77 && box(6)==10 && box(7)==0x300 && box(8)==0x2ff);
+  // The interior arrival tile is a ladder. Walk two squares into the cave,
+  // then return to the ladder to exercise the reciprocal warp.
+  for(int frame=0;frame<850;frame++){
    unsigned pad=0;
-   if(i==5||i>=7){
-    if(frame>=24&&frame<180)pad=i==5?32:i==7?64:128;
-   }else{
-    if(frame>=12&&frame<15)pad=64;
-    if(through && frame>=92 && frame<150)pad=64;
-    if(through && frame>=410 && frame<460)pad=128;
-   }
+   if(frame>=12 && frame<15)pad=64;
+   if(frame>=92 && frame<150)pad=64;
+   if(frame>=366 && frame<393)pad=128;
+   if(frame>=460 && frame<511)pad=64;
    c->setKeys(c,pad);frames(1);
    char name[64];snprintf(name,sizeof(name),"cave-%02d-%03d",i,frame);capture(argv[2],name);
-   if(through&&frame==385){
+   if(frame==345||frame==438){
     snapshot();printf("%02d interior %d.%d (%d,%d) noclip %d\n",i,box(5),box(6),box(10),box(11),box(15));
    }
   }
