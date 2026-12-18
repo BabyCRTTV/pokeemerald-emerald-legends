@@ -37,14 +37,15 @@ void qa(void)
         VarSet(VAR_BIRCH_LAB_STATE, 5);
         CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_TREECKO, 25, 32, OTID_STRUCT_PLAYER_ID);
         gPartiesCount[B_TRAINER_PLAYER] = 1;
-        u32 scene=b[1]%8;
+        u32 scene=b[1]%10;
         u16 map=scene==7?MAP_LEGENDS_JOHTO_ROUTE29:
-                scene==1||scene==4?MAP_LEGENDS_JOHTO_ROUTE30:MAP_LEGENDS_JOHTO_ROUTE31;
-        const u8 x[]={13,10,13,8,17,17,3,35};
-        const u8 y[]={9,21,12,12,4,20,9,14};
+                scene==9?MAP_LEGENDS_JOHTO_CHERRYGROVE_CITY:
+                scene==1||scene==4||scene==8?MAP_LEGENDS_JOHTO_ROUTE30:MAP_LEGENDS_JOHTO_ROUTE31;
+        const u8 x[]={13,10,13,8,17,17,3,35,16,18};
+        const u8 y[]={9,21,12,12,4,20,9,14,27,4};
         LegendsClockSetManual(12,0); RtcCalcLocalTime();
         LegendsSetSeasonMode(LEGENDS_SEASONS_PLAYTIME);
-        LegendsSetPlaytimeSeason(b[1]<8?LEGENDS_SUMMER:LEGENDS_SPRING);
+        LegendsSetPlaytimeSeason(b[1]<10?LEGENDS_SUMMER:LEGENDS_SPRING);
         LegendsJournalInit(FALSE);
         SetWarpDestination(MAP_GROUP(map),MAP_NUM(map),-1,x[scene],y[scene]);
         WarpIntoMap(); b[4]=1; SetMainCallback2(CB2_LoadMap); return;

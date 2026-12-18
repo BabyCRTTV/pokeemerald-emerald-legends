@@ -7,6 +7,7 @@
 #if !IS_FRLG
 #define JOHTO_VIEW_MARKER_INDEX (MAP_OFFSET_W * MAP_OFFSET_H)
 #define JOHTO_VIEW_REVISION 0x4A06
+#define JOHTO_MEADOW_VIEW_REVISION 0x4A07
 #define JOHTO_REDESIGN_PREVIEW_LAYOUT_START 956
 STATIC_ASSERT(JOHTO_VIEW_MARKER_INDEX < ARRAY_COUNT(gSaveBlock1Ptr->mapView), JohtoViewMarkerFits);
 
@@ -28,6 +29,19 @@ struct JohtoSeam
 
 #include "data/legends_johto_seams.h"
 
+static u16 JohtoViewRevision(u8 mapNum)
+{
+    switch (mapNum)
+    {
+    case MAP_NUM(MAP_LEGENDS_JOHTO_ROUTE29):
+    case MAP_NUM(MAP_LEGENDS_JOHTO_ROUTE30):
+    case MAP_NUM(MAP_LEGENDS_JOHTO_ROUTE31):
+        return JOHTO_MEADOW_VIEW_REVISION;
+    default:
+        return JOHTO_VIEW_REVISION;
+    }
+}
+
 static void MoveResumedActor(struct ObjectEvent *actor, struct Coords16 pos, u8 elevation)
 {
     if (!actor->isPlayer && actor->localId != LOCALID_FOLLOWING_POKEMON)
@@ -43,7 +57,7 @@ void LegendsJohtoMarkSavedScenery(void)
 {
 #if !IS_FRLG
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LEGENDS_JOHTO_NEW_BARK_TOWN))
-        gSaveBlock1Ptr->mapView[JOHTO_VIEW_MARKER_INDEX] = JOHTO_VIEW_REVISION;
+        gSaveBlock1Ptr->mapView[JOHTO_VIEW_MARKER_INDEX] = JohtoViewRevision(gSaveBlock1Ptr->location.mapNum);
 #endif
 }
 
@@ -65,8 +79,13 @@ bool32 LegendsJohtoRestoreLegacyScenery(void)
     if (!LegendsJohtoUsesNativeLayout() || mapNum >= ARRAY_COUNT(sJohtoResumeTables))
         return FALSE;
     gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
-    if (gSaveBlock1Ptr->mapView[JOHTO_VIEW_MARKER_INDEX] == JOHTO_VIEW_REVISION)
+    u16 savedRevision = gSaveBlock1Ptr->mapView[JOHTO_VIEW_MARKER_INDEX];
+    if (savedRevision == JohtoViewRevision(mapNum))
         return FALSE;
+    // These routes retained every coordinate. Discard only the old cached
+    // scenery, particularly the Emerald tile IDs on the former Route 30.
+    if (savedRevision == JOHTO_VIEW_REVISION)
+        return TRUE;
 
     struct Coords16 pos = gSaveBlock1Ptr->pos;
     // The visual review build already uses the same scenery in a private layout range.

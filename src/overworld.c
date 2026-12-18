@@ -242,7 +242,6 @@ EWRAM_DATA static enum Species sAmbientCrySpecies = SPECIES_NONE;
 EWRAM_DATA static bool8 sIsAmbientCryWaterMon = FALSE;
 EWRAM_DATA static u8 sHoursOverride = 0; // used to override apparent time of day hours
 EWRAM_DATA struct LinkPlayerObjectEvent gLinkPlayerObjectEvents[4] = {0};
-EWRAM_DATA vbool8 gFieldTilesetSwapPending = FALSE;
 EWRAM_DATA bool8 gExitStairsMovementDisabled = FALSE;
 EWRAM_DATA bool8 gDisableMapMusicChangeOnMapLoad = MUSIC_DISABLE_OFF;
 static EWRAM_DATA const struct CreditsOverworldCmd *sCreditsOverworld_Script = NULL;
@@ -927,9 +926,6 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
          || oldLayout->isFrlg != gMapHeader.mapLayout->isFrlg);
     if (reloadPrimary)
     {
-        // Decompression and the full redraw can span multiple VBlanks.
-        // Keep the old field visible until its replacement tilemaps are queued.
-        gFieldTilesetSwapPending = TRUE;
         CopyMapTilesetsToVram(gMapHeader.mapLayout);
         LoadMapTilesetPalettes(gMapHeader.mapLayout);
         InitTilesetAnimations();
@@ -1902,7 +1898,6 @@ static void OverworldBasic(void)
     UpdatePaletteFade();
     UpdateTilesetAnimations();
     DoScheduledBgTilemapCopiesToVram();
-    gFieldTilesetSwapPending = FALSE;
     // Every minute if no palette fade is active, update TOD blending as needed
     if (!gPaletteFade.active && --gTimeUpdateCounter <= 0)
     {
@@ -2305,9 +2300,6 @@ static void PulseStorefrontSigns(void)
 
 static void VBlankCB_Field(void)
 {
-    if (gFieldTilesetSwapPending)
-        return;
-
     LoadOam();
     ProcessSpriteCopyRequests();
     ScanlineEffect_InitHBlankDmaTransfer();
@@ -3966,7 +3958,6 @@ void Overworld_CreditsMainCB(void)
     UpdatePaletteFade();
     UpdateTilesetAnimations();
     DoScheduledBgTilemapCopiesToVram();
-    gFieldTilesetSwapPending = FALSE;
     if (fading)
         SetFieldVBlankCallback();
 }

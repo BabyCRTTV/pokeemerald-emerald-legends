@@ -367,9 +367,7 @@ static void VBlankIntr(void)
     gMain.vblankCounter2++;
 
     CopyBufferedValuesToGpuRegs();
-    // Do not display the new field tiles with the preceding map's indices.
-    if (!gFieldTilesetSwapPending)
-        ProcessDma3Requests();
+    ProcessDma3Requests();
 
     gPcmDmaCounter = gSoundInfo.pcmDmaCounter;
 
