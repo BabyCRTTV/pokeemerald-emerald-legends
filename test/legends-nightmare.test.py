@@ -43,6 +43,10 @@ current_global=re.sub(r'#define LEGENDS_POFFIN_CAPACITY 40\n\nstruct LegendsPoff
 current_global=current_global.replace('    struct LegendsPoffinSave poffins;\n','')
 current_global=re.sub(r'// Size of the published first-time item bitmap\. New IDs past it use the tail\.\n#define ITEM_FLAGS_COUNT 110\n#define LEGENDS_ITEM_FLAGS_EXTRA_COUNT \d+\n#define LEGENDS_MEAL_SLOTS 3', '#define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))',current_global)
 current_global=re.sub(r'struct LegendsMealBuff\n\{.*?\n\};\n\nstruct LegendsMealSave\n\{.*?\n\};\n\n','',current_global,flags=re.S)
+# Require exactly one trailing recipe pin. The sector test verifies byte offset 1384.
+pin_tail = '    u8 extraItemFlags[LEGENDS_ITEM_FLAGS_EXTRA_COUNT];\n    u32 pinnedRecipe;\n}; /* max size 1624 bytes */'
+assert current_global.count(pin_tail) == 1
+current_global = current_global.replace('    u32 pinnedRecipe;\n', '', 1)
 current_global=current_global.replace('    struct LegendsMealSave meals;\n','').replace('    u8 extraItemFlags[LEGENDS_ITEM_FLAGS_EXTRA_COUNT];\n','')
 assert 'u16 pocketSizes[POCKETS_COUNT];' in current_global
 assert 'struct ItemSlot slots[LEGENDS_BAG_SLOTS];' in current_global
