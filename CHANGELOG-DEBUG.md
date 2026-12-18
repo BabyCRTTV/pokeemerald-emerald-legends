@@ -2,6 +2,12 @@
 
 This is the developer-facing history for the **Debug** build. Shared Legends changes are repeated here so this file stands on its own; Debug-only behavior is called out separately.
 
+## [0.0.101] - 2026-12-17
+
+- Added a message in a bottle at low tide in Dewford and a keepsake for the Postcard Case.
+- Added recipe pinning with SELECT and a shopping list in the Poké Mart INGREDIENTS menu.
+- Added next-season hints for registered DexNav searches on land and water.
+
 ## [0.0.100] - 2026-12-03
 
 - Matched the trim beneath five Goldenrod roofs to the gold façades.

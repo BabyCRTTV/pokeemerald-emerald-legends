@@ -709,3 +709,5 @@ gSpecials::
 	def_special CountMonkPlates
 	def_special LegendsJohtoMakeWildMonShiny
 	def_special GroomingCanReceiveKit
+	def_special BottleSetVisibility
+	def_special BottleViewDrawing
