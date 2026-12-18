@@ -309,5 +309,62 @@
     }
   },
   "method": "Screen difference after allowing one pixel of camera motion. Change counts pixels with any RGB channel difference above 68, excluding the outer four pixels. Black frames occur in the cave entry fade.",
-  "limits": "Controlled Debug starts, spring and summer at noon. Old scenery marker tested on host only. No personal save or Release verification yet."
+  "limits": "Controlled Debug starts, spring and summer at noon. Old scenery marker tested on host only. No personal save or Release verification yet.",
+  "entrance_preview": {
+    "source": "bfe41b5ea848a5bc0c555d4e364f44f601bd05cf",
+    "game_delta": [
+      "data/layouts/LegendsJohto_Route31/map.bin",
+      "data/tilesets/secondary/legends_johto_edge_legendskantoviridiancity/tiles.png",
+      "data/tilesets/secondary/legends_johto_edge_legendskantoviridiancity/metatiles.bin",
+      "data/tilesets/secondary/legends_johto_edge_legendskantoviridiancity/metatile_attributes.bin"
+    ],
+    "reference": "Route 106 Granite Cave (48,15\u201316), 0x064/0x0A7, native shapes remapped to rock palette 1 in slots 1008\u20131015",
+    "checks": "Two blocks changed at x=8 y=6\u20137. Same collision, elevation, warp behavior, and visible connection strips. Existing tiles preserved. First walk left the ladder and stopped inside. Second test stepped back onto the ladder.",
+    "ROM_sha256": "8cf56ca8ba84fb5ce224f663bb32f473fe454271f113db952d34551e5b93e8c1",
+    "runs": [
+      {
+        "run_id": 50228743845,
+        "archive": "sha256:1c128e2bfd3ee353053d55db0f5b002c697865fa328b5bac9d3785ab38ce96d4",
+        "log": [
+          "00 start 77.10 (8,9) top 2ff door 300 collision 0 script 0 season 1 hour 12 noclip 0",
+          "00 interior 77.97 (23,33) noclip 0",
+          "00 end 77.97 (23,35) collision 0 script 0 season 1 hour 12 noclip 0",
+          "01 start 0.21 (48,18) top 064 door 0a7 collision 0 script 0 season 1 hour 12 noclip 0",
+          "01 end 0.21 (48,18) collision 0 script 0 season 1 hour 12 noclip 0",
+          "02 start 75.59 (8,21) top 07c door 0a9 collision 1 script 0 season 1 hour 12 noclip 0",
+          "02 end 75.59 (8,21) collision 1 script 0 season 1 hour 12 noclip 0",
+          "03 start 75.75 (19,7) top 07c door 0a9 collision 0 script 0 season 1 hour 12 noclip 0",
+          "03 end 75.75 (19,7) collision 0 script 0 season 1 hour 12 noclip 0",
+          "04 start 0.31 (47,10) top 09f door 0a7 collision 0 script 0 season 1 hour 12 noclip 0",
+          "04 end 0.31 (47,10) collision 0 script 0 season 1 hour 12 noclip 0",
+          "05 start 77.10 (13,9) top 009 door 011 collision 0 script 0 season 1 hour 12 noclip 0",
+          "05 end 77.10 (3,9) collision 0 script 0 season 1 hour 12 noclip 0",
+          "06 start 77.10 (8,9) top 2ff door 300 collision 0 script 0 season 0 hour 12 noclip 0",
+          "06 interior 77.97 (23,33) noclip 0",
+          "06 end 77.97 (23,35) collision 0 script 0 season 0 hour 12 noclip 0",
+          "07 start 77.9 (17,4) top 0d9 door 0d9 collision 0 script 0 season 1 hour 12 noclip 0",
+          "07 end 77.10 (17,17) collision 0 script 0 season 1 hour 12 noclip 0",
+          "08 start 77.10 (17,20) top 0d9 door 0d9 collision 0 script 0 season 1 hour 12 noclip 0",
+          "08 end 77.9 (17,7) collision 0 script 0 season 1 hour 12 noclip 0"
+        ],
+        "frames": 2394
+      },
+      {
+        "run_id": 50229607019,
+        "archive": "sha256:7b1e357cec6a4934d21c930d9f30330a10ecb6c82412202a3009c9f05c8f52c4",
+        "log": [
+          "00 start 77.10 (8,9) top 2ff door 300 collision 0 script 0 season 1 hour 12 noclip 0",
+          "00 interior 77.97 (23,33) noclip 0",
+          "00 interior 77.97 (23,35) noclip 0",
+          "00 end 77.10 (8,8) collision 0 script 0 season 1 hour 12 noclip 0",
+          "06 start 77.10 (8,9) top 2ff door 300 collision 0 script 0 season 0 hour 12 noclip 0",
+          "06 interior 77.97 (23,33) noclip 0",
+          "06 interior 77.97 (23,35) noclip 0",
+          "06 end 77.10 (8,8) collision 0 script 0 season 0 hour 12 noclip 0"
+        ],
+        "frames": 1700
+      }
+    ],
+    "limits": "Unpublished mGBA Debug preview, controlled starts, no change to the interior, no Release build."
+  }
 }

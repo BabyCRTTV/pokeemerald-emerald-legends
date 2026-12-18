@@ -1,5 +1,9 @@
 # Development handoff
 
+## Dark Cave exterior · December 18, 2026 · Third preview only
+
+Model GPT-6 · The prior Route 31 doorway used the normal Kanto 0xA9 under plain rock. Mt. Moon and Rock Tunnel use 0x7C above it. The owner requested a standard entrance, so the preview uses Route 106 Granite Cave’s two blocks in the existing Johto cliff palette. Both spring and summer mGBA round trips returned to (8,8) from the interior ladder. [Evidence](qa/johto-routes-29-31-preview.json). Await owner review. If approved, include all three Viridian edge tileset files listed in the entrance record alongside the prior route changes below. No preview tooling goes to master.
+
 ## Johto Routes 29–31 · December 17, 2026 · Second preview only
 
 Model GPT-6 · Rebuilt Dark Cave’s exterior with fitted grass edges. Review of the first preview exposed a one-frame tileset swap at the 30–31 crossing despite correct movement. A transfer delay still flashed and was reverted. Route 30 now uses the neighboring FRLG terrain, preserving its paths and encounter footprints. A route-specific marker drops obsolete cached scenery without relocating the player. Johto checks and 20 Debug mGBA walks passed. [Preview evidence](qa/johto-routes-29-31-preview.json). Pending owner approval. For release, carry the route maps, Route 30 border and layout entry, seven projections and src/legends_johto.c to current master. Exclude the preview workflow and fixtures. Verify native old battery Continue and resave on Route 30 and perform release checks before shipping.
