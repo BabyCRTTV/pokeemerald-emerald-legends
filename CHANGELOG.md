@@ -4,6 +4,12 @@ All notable Pokémon Emerald: Legends project changes are documented here.
 
 For build-specific player views, see [CHANGELOG-RELEASE.md](CHANGELOG-RELEASE.md) and [CHANGELOG-DEBUG.md](CHANGELOG-DEBUG.md). The canonical history below records the project as a whole.
 
+## [0.0.101] - 2026-12-17
+
+- Added a message in a bottle at low tide in Dewford and a keepsake for the Postcard Case.
+- Added recipe pinning with SELECT and a shopping list in the Poké Mart INGREDIENTS menu.
+- Added next-season hints for registered DexNav searches on land and water.
+
 ## [0.0.100] - 2026-12-03
 
 - Matched the trim beneath five Goldenrod roofs to the gold façades.

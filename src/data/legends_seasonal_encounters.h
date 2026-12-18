@@ -1,6 +1,6 @@
 // Seasonal grass and Surf encounters on playable Hoenn and Kanto routes.
 // See docs/features/seasonal-encounters.md for the full distribution and approval state.
-struct LegendsSeasonalLandTable
+struct LegendsSeasonalTable
 {
     u16 map;
     struct WildPokemonInfo seasons[LEGENDS_SEASON_COUNT];
@@ -2310,7 +2310,7 @@ static const struct WildPokemon sRoute130WinterMons[NUM_LAND_MONS_ENCOUNTER_SLOT
     {5, 5, SPECIES_WYNAUT},
 };
 
-static const struct LegendsSeasonalLandTable sLegendsSeasonalLand[] =
+static const struct LegendsSeasonalTable sLegendsSeasonalLand[] =
 {
     {MAP_ROUTE101, {
         [LEGENDS_SPRING] = {20, sRoute101SpringMons},
@@ -2531,12 +2531,6 @@ static const struct LegendsSeasonalLandTable sLegendsSeasonalLand[] =
 };
 
 // Native Surf weights: 60/30/5/4/1. Residents retain 65%; visitors 30%/5%.
-struct LegendsSeasonalWaterTable
-{
-    u16 map;
-    struct WildPokemonInfo seasons[LEGENDS_SEASON_COUNT];
-};
-
 static const struct WildPokemon sRoute105SpringWaterMons[NUM_WATER_MONS_ENCOUNTER_SLOTS] =
 {
     {5, 35, SPECIES_TENTACOOL},
@@ -3977,7 +3971,7 @@ static const struct WildPokemon sKantoRoute11WinterWaterMons[NUM_WATER_MONS_ENCO
     {35, 40, SPECIES_TENTACOOL},
 };
 
-static const struct LegendsSeasonalWaterTable sLegendsSeasonalWater[] =
+static const struct LegendsSeasonalTable sLegendsSeasonalWater[] =
 {
     {MAP_ROUTE105, {
         [LEGENDS_SPRING] = {4, sRoute105SpringWaterMons},
