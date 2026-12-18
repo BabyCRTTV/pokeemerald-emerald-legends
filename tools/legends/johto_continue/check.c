@@ -37,9 +37,23 @@ static void capture(int scene,int stage,const char *tag){
     assert(f&&fwrite(video,4,240*160,f)==240*160);fclose(f);
 }
 static void saveAs(int i,int stage){
-    command(1);
+    if(stage==0){
+        command(1);
     printf("Save stage %d fixture %d status %d marker %x\n",stage,i,box(5),box(6));
     assert(box(5)==1&&box(6)==(stage==0?0x4a06:0x4a07));
+    }else{
+        // The last three rows are Save, Option and Exit. Start on row zero.
+        input(8,3); frames(100);
+        for(int step=0;step<3;step++){input(64,3);frames(35);}
+        capture(i,stage,"menu");
+        input(1,3);frames(190);
+        capture(i,stage,"confirm");
+        input(1,3);frames(180);
+        input(1,3);frames(500);
+        capture(i,stage,"saved");
+        unsigned ptr=c->busRead32(c,sb);
+        printf("Current view marker %04x\n",c->busRead16(c,ptr+0x34+210*2));
+    }
     void *data=NULL; size_t n=c->savedataClone(c,&data);
     assert(n==131072&&data);
     char path[128];snprintf(path,sizeof(path),"controlled-%d-%d.sav",i,stage);
