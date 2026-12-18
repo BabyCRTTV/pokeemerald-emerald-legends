@@ -2,6 +2,12 @@
 
 This is the developer-facing history for the **Debug** build. Shared Legends changes are repeated here so this file stands on its own; Debug-only behavior is called out separately.
 
+## [0.0.102] - 2026-12-18
+
+- Polished the paths and cliffs on Johto Routes 29–31 and fixed a brief scenery flash between Routes 30 and 31.
+- Matched the rock around 15 Johto entrances to Mt. Moon, including both sides of Dark Cave, Union Cave and Tohjo Falls.
+- Refreshed outdated scenery when continuing older saves on Routes 29–31 without moving the player.
+
 ## [0.0.101] - 2026-12-17
 
 - Added a message in a bottle at low tide in Dewford and a keepsake for the Postcard Case.
