@@ -1,0 +1,94 @@
+{
+  "base": "5fa658ca399914c756f9b807c2379079a679fd54",
+  "preview_commit": "a1b5ae937db5e914fccb4ad61e573e8419d6d6f7",
+  "game_files": [
+    "data/layouts/LegendsJohto_Route29/map.bin",
+    "data/layouts/LegendsJohto_Route30/map.bin",
+    "data/layouts/LegendsJohto_Route31/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_CherrygroveCity_to_LegendsJohto_Route29.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_CherrygroveCity_to_LegendsJohto_Route30.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_Route30_to_LegendsJohto_Route31.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_Route31_to_LegendsJohto_Route30.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_Route46_to_LegendsJohto_Route29.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_VioletCity_to_LegendsJohto_Route31.bin"
+  ],
+  "runs": [
+    {
+      "run": 50222287990,
+      "lighting": "night",
+      "emulator": "native mGBA core",
+      "ROM_sha256": "baa84326e0898c6474c9fe225476c268a568ee3ff39a9b6ca2fc2faf364f8df3",
+      "frames": 888,
+      "harness": {
+        "arm.c": "634b39b93f1939261baa3c3630b9851379b90457f998ddccdfdee981e3c4dc25",
+        "host.c": "3f58d040656c50213311fec760b92c6654535e3864258bc3f536c3d6eb62850e",
+        "run.py": "c0a7d53bed699b0a9abbdf977419be80b63268e9b148ebff45a9db8bb0d4fc7e"
+      },
+      "walks": [
+        "00 start 77.7 (27,13) collision 0 script 0 season 1 noclip 0",
+        "00 end 77.7 (17,13) collision 0 script 0 season 1 noclip 0",
+        "01 start 77.9 (10,21) collision 0 script 0 season 1 noclip 0",
+        "01 end 77.9 (10,11) collision 0 script 0 season 1 noclip 0",
+        "02 start 77.10 (13,12) collision 0 script 0 season 1 noclip 0",
+        "02 end 77.10 (3,12) collision 0 script 0 season 1 noclip 0",
+        "03 start 77.7 (35,14) collision 0 script 0 season 1 noclip 0",
+        "03 end 77.6 (7,14) collision 0 script 0 season 1 noclip 0",
+        "04 start 77.9 (17,4) collision 0 script 0 season 1 noclip 0",
+        "04 end 77.10 (17,18) collision 0 script 0 season 1 noclip 0",
+        "05 start 77.10 (17,20) collision 0 script 0 season 1 noclip 0",
+        "05 end 77.9 (17,7) collision 0 script 0 season 1 noclip 0",
+        "06 start 77.7 (27,13) collision 0 script 0 season 0 noclip 0",
+        "06 end 77.7 (17,13) collision 0 script 0 season 0 noclip 0",
+        "07 start 77.9 (10,21) collision 0 script 0 season 0 noclip 0",
+        "07 end 77.9 (10,11) collision 0 script 0 season 0 noclip 0",
+        "08 start 77.10 (13,12) collision 0 script 0 season 0 noclip 0",
+        "08 end 77.10 (3,12) collision 0 script 0 season 0 noclip 0",
+        "09 start 77.7 (35,14) collision 0 script 0 season 0 noclip 0",
+        "09 end 77.6 (7,14) collision 0 script 0 season 0 noclip 0",
+        "10 start 77.9 (17,4) collision 0 script 0 season 0 noclip 0",
+        "10 end 77.10 (17,18) collision 0 script 0 season 0 noclip 0",
+        "11 start 77.10 (17,20) collision 0 script 0 season 0 noclip 0",
+        "11 end 77.9 (17,7) collision 0 script 0 season 0 noclip 0"
+      ]
+    },
+    {
+      "run": 50222976347,
+      "lighting": "noon",
+      "emulator": "native mGBA core",
+      "ROM_sha256": "baa84326e0898c6474c9fe225476c268a568ee3ff39a9b6ca2fc2faf364f8df3",
+      "frames": 888,
+      "harness": {
+        "arm.c": "46e5de00f841c442709a78b1815efe13bbe2bf69df3fc5842ea60c86415299ed",
+        "host.c": "c453cf02394ad0486ceb10f78a35975fb3652b58d305cf8b4a5f7b0028c138ab",
+        "run.py": "c0a7d53bed699b0a9abbdf977419be80b63268e9b148ebff45a9db8bb0d4fc7e"
+      },
+      "walks": [
+        "00 start 77.7 (27,13) collision 0 script 0 season 1 hour 12 noclip 0",
+        "00 end 77.7 (17,13) collision 0 script 0 season 1 hour 12 noclip 0",
+        "01 start 77.9 (10,21) collision 0 script 0 season 1 hour 12 noclip 0",
+        "01 end 77.9 (10,11) collision 0 script 0 season 1 hour 12 noclip 0",
+        "02 start 77.10 (13,12) collision 0 script 0 season 1 hour 12 noclip 0",
+        "02 end 77.10 (3,12) collision 0 script 0 season 1 hour 12 noclip 0",
+        "03 start 77.7 (35,14) collision 0 script 0 season 1 hour 12 noclip 0",
+        "03 end 77.6 (7,14) collision 0 script 0 season 1 hour 12 noclip 0",
+        "04 start 77.9 (17,4) collision 0 script 0 season 1 hour 12 noclip 0",
+        "04 end 77.10 (17,18) collision 0 script 0 season 1 hour 12 noclip 0",
+        "05 start 77.10 (17,20) collision 0 script 0 season 1 hour 12 noclip 0",
+        "05 end 77.9 (17,7) collision 0 script 0 season 1 hour 12 noclip 0",
+        "06 start 77.7 (27,13) collision 0 script 0 season 0 hour 12 noclip 0",
+        "06 end 77.7 (17,13) collision 0 script 0 season 0 hour 12 noclip 0",
+        "07 start 77.9 (10,21) collision 0 script 0 season 0 hour 12 noclip 0",
+        "07 end 77.9 (10,11) collision 0 script 0 season 0 hour 12 noclip 0",
+        "08 start 77.10 (13,12) collision 0 script 0 season 0 hour 12 noclip 0",
+        "08 end 77.10 (3,12) collision 0 script 0 season 0 hour 12 noclip 0",
+        "09 start 77.7 (35,14) collision 0 script 0 season 0 hour 12 noclip 0",
+        "09 end 77.6 (7,14) collision 0 script 0 season 0 hour 12 noclip 0",
+        "10 start 77.9 (17,4) collision 0 script 0 season 0 hour 12 noclip 0",
+        "10 end 77.10 (17,18) collision 0 script 0 season 0 hour 12 noclip 0",
+        "11 start 77.10 (17,20) collision 0 script 0 season 0 hour 12 noclip 0",
+        "11 end 77.9 (17,7) collision 0 script 0 season 0 hour 12 noclip 0"
+      ]
+    }
+  ],
+  "limits": "Controlled Debug map starts and standard directional input. No Release, historical battery replay or publication for this visual preview."
+}

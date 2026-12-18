@@ -1,5 +1,9 @@
 # Development handoff
 
+## Johto Routes 29–31 · December 17, 2026 · Preview only
+
+Model GPT-6 · Adjusted the sign fork on Route 29, switched Route 30 to native warm dirt, joined Route 31’s split path and added meadow flowers. Updated six incoming camera projections. Preserved collision, elevation, encounter grass and all 2,649 resume destinations. The Johto regression and 24 mGBA walks passed in two lighting conditions. [Preview record](qa/johto-routes-29-31-preview.json). Awaiting owner review. On approval, carry only the three layouts and six projections forward from the preview branch, rechecking current source and versioning the release. Keep the capture workflow and fixtures off master.
+
 ## Message in a Bottle, recipe shopping and DexNav · December 17, 2026
 
 Model GPT-6 · Owner requested completion and publication of drafts #111, #112 and #121. Integrated against dbec6815. Preserved Johto’s Faye and Oren flags and Elm graphics by moving the bottle to 0x4CC/0x4CD and 0xE07. Appended map objects and specials after existing entries. The tagged recipe pin starts at SaveBlock3 offset 1384. Updated the current guide without changing encounter distributions. Host checks passed for recipe and save sectors, Bag migration, flag and graphics ownership, 304 seasonal tables and the wiki reader. Leak detection was unavailable under ptrace. The historical layout regression requires the exact four-byte tail. Published v0.0.101 via #134. Both builds passed shared mGBA checks and both decoders. Candidate and production patches matched, and Pages verified 21 files including both patch CRCs. Feature-specific playthroughs were on the original drafts. [Release evidence](qa/dewford-shopping-dexnav-v0.0.101.json).
