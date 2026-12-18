@@ -1,5 +1,9 @@
 # Development handoff
 
+## Johto and Kanto cave entrances · December 18, 2026 · Fifth preview only
+
+Model GPT-6 · The owner accepted the Route 31 Mt. Moon treatment and requested a regional review. Kept that map intact, fitted the rock around 14 more Johto mouths and synchronized 12 adjacent views. Retained Blackthorn’s pale stone doorway, Mt. Ember’s volcanic approaches, both open Ice Path connections and Kanto’s existing cliffs. [Debug evidence and production paths](qa/johto-kanto-cave-entrances.json) cover build 57434d84 and 27 successful mGBA approaches. Pending owner review. Carry the listed layouts on top of the fourth preview’s game changes if approved. Exclude the workflow and capture fixtures. Check Release, crossings and old battery saves before publishing.
+
 ## Mt. Moon entrance on Route 31 · December 18, 2026 · Fourth preview only
 
 Model GPT-6 · The owner requested Mt. Moon after declining the Granite Cave entrance. This supersedes the third preview. Restored all three Viridian edge assets to master and matched the Route 4 doorway and ledge using the common Kanto terrain. The 48×48 center matched all 2,304 pixels in Debug mGBA. Both spring and summer ladder round trips returned to Route 31 (8,8). [Evidence](qa/johto-routes-29-31-preview.json). Pending owner review. If approved, use the fourth preview's Route 31 layout and both incoming projections with the remaining route and scenery changes from preview two. Exclude the Granite Cave assets and all preview tooling. Release and older battery checks remain open.

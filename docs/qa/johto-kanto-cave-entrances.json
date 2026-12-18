@@ -1,0 +1,724 @@
+{
+  "date": "2026-12-18",
+  "model": "GPT-6",
+  "stage": "Preview only. Route 31 art accepted. Awaiting review of the regional pass.",
+  "branch": "preview/johto-meadow-roads",
+  "base_before_audit": "ff6b34ce1d3ef263c490224bf495fb4c5668707d",
+  "build_commit": "57434d84fb29a0682c56eb18290231e28b128f09",
+  "workflow": "https://github.com/BabyCRTTV/pokeemerald-emerald-legends/actions/runs/50334573561",
+  "artifact": 17244336330,
+  "archive_sha256": "1c349aa90cd65f089d4f33d0fecea94a89b7b8fe98d74b7d324842c6ce0d2e2d",
+  "version": "0.0.101",
+  "variant": "Debug",
+  "ROM_sha256": "65d7fae85fd6a55677e4a21799c676a115ea1bfff27ed41c9cf86bdbba8900a1",
+  "emulator": "native mGBA core",
+  "harness": {
+    "arm.c": "04747e4996706dbe41e574a003fc1b010e4d214f5ab7bc4b6aa07feef418ee28",
+    "host.c": "583d8cc007e7c479d4332f61d211e68e69fb9eb6872aabaaf065a6d0c7f2db58",
+    "run.py": "bee06416f9b05c08582630a7060c5615ccdf9cf259f244ddce88a83304537140"
+  },
+  "scope": "All 224 maps in the Legends Kanto and Johto groups, including the Mt. Ember trip. The graph from outdoor entrances covers all 27 underground maps. The blocked self-link at Mt. Ember (42,39) goes nowhere and was visually inspected separately. Cliff Edge Gate connects outdoor routes.",
+  "verification": [
+    "Johto layout test and Debug compilation passed. Controlled starts with ordinary directional input and collision enabled. All 25 external warps reached the expected map. Return events paired in source. Both continuous approaches entered Ice Path. The four arrival numbers are group, map, x, y.",
+    "Verified all 834 frame digests. The 15 Johto Kanto-style entrances match the full Mt. Moon center in map data. Gallery comparison with the Route 4 east frame matched all 48 × 48 centers except the fitted right edge of Rock Tunnel north and player overlap at Rock Tunnel north and Burned Tower. The west Mt. Moon shot uses the prior clear Debug capture as marked because the current run had bright weather. Both were tested in the current build.",
+    "190 blocked rock cells in 14 Johto layouts plus 12 corresponding seam files. No changes to collision or elevation bits, passable cells, warp events, tileset files, map dimensions, scripts or save data. No Kanto map changes."
+  ],
+  "limits": "No full story, exhaustive return walks, every season, every projected crossing, Release, older battery or handheld checks in this pass. Keep preview tools out of release.",
+  "production_paths": [
+    "data/layouts/LegendsJohto_Route26/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_Route27East_to_LegendsJohto_Route26.bin",
+    "data/layouts/LegendsJohto_Route27East/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_Route26_to_LegendsJohto_Route27East.bin",
+    "data/layouts/LegendsJohto_Route27West/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_NewBarkTown_to_LegendsJohto_Route27West.bin",
+    "data/layouts/LegendsJohto_Route32/map.bin",
+    "data/layouts/LegendsJohto_Route33/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_AzaleaTown_to_LegendsJohto_Route33.bin",
+    "data/layouts/LegendsJohto_AzaleaTown/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_Route33_to_LegendsJohto_AzaleaTown.bin",
+    "data/layouts/LegendsJohto_RuinsOfAlph/map.bin",
+    "data/layouts/LegendsJohto_Route41/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_CianwoodCity_to_LegendsJohto_Route41.bin",
+    "data/layouts/LegendsJohto_Route42/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_MahoganyTown_to_LegendsJohto_Route42.bin",
+    "data/layouts/LegendsJohto_Route45/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_Route46_to_LegendsJohto_Route45.bin",
+    "data/layouts/LegendsJohto_Route47/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_CliffEdgeGate_to_LegendsJohto_Route47.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_Route48_to_LegendsJohto_Route47.bin",
+    "data/layouts/LegendsJohto_MtSilver/map.bin",
+    "data/layouts/LegendsJohto_EcruteakCity/map.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_Route38_to_LegendsJohto_EcruteakCity.bin",
+    "data/layouts/legends_johto_seams/LegendsJohto_Route37_to_LegendsJohto_EcruteakCity.bin",
+    "data/layouts/LegendsJohto_Route23/map.bin"
+  ],
+  "preview_media": {
+    "Cave-Entrance-Walkthrough.mp4": "fde885afeb7af2281bba59ef03cbf503a640ac8dc084554f183b0a62dce1c5a2",
+    "Johto-and-Kanto-Cave-Entrances.png": "be1da6e97f15fe8854b34880ea38935e3e76bc6e146516c7b84de7d1c17b5bfa"
+  },
+  "reference": {
+    "file": "cave-03-060.png",
+    "prior_debug_sha256": "840e88136df02a3f31fddebffc4c2d4d8bfcf9fe5a7e3ae1bf63248533fe2782"
+  },
+  "approaches": [
+    {
+      "site": "Rock Tunnel · Route 10 · North",
+      "exterior": "MAP_LEGENDS_KANTO_ROUTE10",
+      "start_xy": [
+        8,
+        20
+      ],
+      "destination": "MAP_LEGENDS_KANTO_ROCK_TUNNEL_1F",
+      "arrival": [
+        75,
+        60,
+        17,
+        2
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        8,
+        19
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "Mt. Moon with fitted right edge",
+      "gallery_frame_sha256": "4d3af97d94ab788724df0298e8db1198dea05861e1a82449df3990bc157e0efd"
+    },
+    {
+      "site": "Rock Tunnel · Route 10 · South",
+      "exterior": "MAP_LEGENDS_KANTO_ROUTE10",
+      "start_xy": [
+        8,
+        59
+      ],
+      "destination": "MAP_LEGENDS_KANTO_ROCK_TUNNEL_1F",
+      "arrival": [
+        75,
+        60,
+        18,
+        37
+      ],
+      "warp": 1,
+      "entrance_xy": [
+        8,
+        57
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "1ad86adbaf9f66c1cc734a341de9500708b5a2faededa2ba3db5d71264b918f6"
+    },
+    {
+      "site": "Seafoam Islands · Route 20 · West",
+      "exterior": "MAP_LEGENDS_KANTO_ROUTE20",
+      "start_xy": [
+        60,
+        10
+      ],
+      "destination": "MAP_LEGENDS_KANTO_SEAFOAM_ISLANDS_1F",
+      "arrival": [
+        75,
+        65,
+        6,
+        21
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        60,
+        8
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "32c8e6cfa709fddcac983c146a4c2a4af353c3f87a01c8c8bfad0eef63422005"
+    },
+    {
+      "site": "Seafoam Islands · Route 20 · East",
+      "exterior": "MAP_LEGENDS_KANTO_ROUTE20",
+      "start_xy": [
+        72,
+        16
+      ],
+      "destination": "MAP_LEGENDS_KANTO_SEAFOAM_ISLANDS_1F",
+      "arrival": [
+        75,
+        65,
+        32,
+        21
+      ],
+      "warp": 1,
+      "entrance_xy": [
+        72,
+        14
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "a484ca370eddc8b47c2a301d901bff18882b7695b60cad27ae9dca68b8f4bb51"
+    },
+    {
+      "site": "Mt. Moon · Route 4 · West · Prior capture",
+      "exterior": "MAP_LEGENDS_KANTO_ROUTE4",
+      "start_xy": [
+        19,
+        7
+      ],
+      "destination": "MAP_LEGENDS_KANTO_MT_MOON_1F",
+      "arrival": [
+        75,
+        77,
+        18,
+        37
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        19,
+        5
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "b965996d81dd91a8ca0e8118b861256bf4c3040a8e2fd21cf47abeab7fe253bb"
+    },
+    {
+      "site": "Mt. Moon · Route 4 · East",
+      "exterior": "MAP_LEGENDS_KANTO_ROUTE4",
+      "start_xy": [
+        32,
+        7
+      ],
+      "destination": "MAP_LEGENDS_KANTO_MT_MOON_B1F",
+      "arrival": [
+        75,
+        78,
+        45,
+        4
+      ],
+      "warp": 1,
+      "entrance_xy": [
+        32,
+        5
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "1852132983995a61f74951953d983fd31c0d7892a4e95b3c06a1c8014a5b92de"
+    },
+    {
+      "site": "Mt. Ember · Summit Path · 1F",
+      "exterior": "MAP_LEGENDS_KANTO_MT_EMBER_EXTERIOR",
+      "start_xy": [
+        14,
+        26
+      ],
+      "destination": "MAP_LEGENDS_KANTO_MT_EMBER_SUMMIT_PATH_1F",
+      "arrival": [
+        75,
+        90,
+        2,
+        15
+      ],
+      "warp": 2,
+      "entrance_xy": [
+        14,
+        24
+      ],
+      "metatile": "0x346",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "volcanic",
+      "gallery_frame_sha256": "03a377598038ed083ac43f422b8a8d4a19c69cc51effa007063c2df6a4f987fe"
+    },
+    {
+      "site": "Mt. Ember · Summit Path · 3F",
+      "exterior": "MAP_LEGENDS_KANTO_MT_EMBER_EXTERIOR",
+      "start_xy": [
+        39,
+        21
+      ],
+      "destination": "MAP_LEGENDS_KANTO_MT_EMBER_SUMMIT_PATH_3F",
+      "arrival": [
+        75,
+        92,
+        11,
+        8
+      ],
+      "warp": 3,
+      "entrance_xy": [
+        39,
+        19
+      ],
+      "metatile": "0x346",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "volcanic",
+      "gallery_frame_sha256": "0b7f39e81245dfbec775a375a4f9b4b58e83f0a5a3594f8182c7070c39de3eb8"
+    },
+    {
+      "site": "Mt. Ember · Summit passage",
+      "exterior": "MAP_LEGENDS_KANTO_MT_EMBER_EXTERIOR",
+      "start_xy": [
+        29,
+        9
+      ],
+      "destination": "MAP_LEGENDS_KANTO_MT_EMBER_SUMMIT",
+      "arrival": [
+        75,
+        93,
+        9,
+        15
+      ],
+      "warp": 4,
+      "entrance_xy": [
+        29,
+        7
+      ],
+      "metatile": "0x1f7",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "summit stairs",
+      "gallery_frame_sha256": "ee38bf819ded53b827fb6c5895d8f454c0299543eeb3f8af8415ee47c7dfefd3"
+    },
+    {
+      "site": "Victory Road · Route 26",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE26",
+      "start_xy": [
+        7,
+        13
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_VICTORY_ROAD",
+      "arrival": [
+        77,
+        101,
+        23,
+        33
+      ],
+      "warp": 1,
+      "entrance_xy": [
+        7,
+        11
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 13,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "19a30e89dd737d2f5dc03f82e90a27c739bc42a8837f67f76ae53154285f6e4f"
+    },
+    {
+      "site": "Tohjo Falls · Route 27 · East",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE27_EAST",
+      "start_xy": [
+        8,
+        12
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_TOHJO_FALLS",
+      "arrival": [
+        77,
+        4,
+        29,
+        19
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        8,
+        10
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 17,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "819de81cab35e9334df703740f3a9d01b606017c61edaa7e5017d5cbb153d9bc"
+    },
+    {
+      "site": "Tohjo Falls · Route 27 · West",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE27_WEST",
+      "start_xy": [
+        23,
+        12
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_TOHJO_FALLS",
+      "arrival": [
+        77,
+        4,
+        5,
+        19
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        23,
+        10
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 9,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "b78d08b6f05cfd7964cf62c9ddb2d99c7c834e55cf5193998e0c5161ceab0dd2"
+    },
+    {
+      "site": "Dark Cave · Route 31",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE31",
+      "start_xy": [
+        8,
+        9
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_DARK_CAVE",
+      "arrival": [
+        77,
+        97,
+        23,
+        33
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        8,
+        7
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "714cf2290d5d797fb0738e87f7d18bc550aecaf35144d237b11c4a307693a471"
+    },
+    {
+      "site": "Union Cave · Route 32",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE32",
+      "start_xy": [
+        14,
+        51
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_UNION_CAVE",
+      "arrival": [
+        77,
+        26,
+        24,
+        4
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        14,
+        49
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 9,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "4ec384ef6c5017a963649ff5a18919d08405eec67fdc72594655eac144ce4f1f"
+    },
+    {
+      "site": "Union Cave · Route 33",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE33",
+      "start_xy": [
+        19,
+        11
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_UNION_CAVE",
+      "arrival": [
+        77,
+        26,
+        23,
+        33
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        19,
+        9
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 13,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "b14802847b07de046560eacb319fa241fcc06a9fc40513ca5650e424a4e31c41"
+    },
+    {
+      "site": "Slowpoke Well · Azalea Town",
+      "exterior": "MAP_LEGENDS_JOHTO_AZALEA_TOWN",
+      "start_xy": [
+        34,
+        10
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_SLOWPOKE_WELL",
+      "arrival": [
+        77,
+        29,
+        6,
+        5
+      ],
+      "warp": 4,
+      "entrance_xy": [
+        34,
+        8
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 25,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "5f0c135bcf44bd2ed2d62225d64f6b7fe3dc096bb154eae2a3ba78dc8e70cfd2"
+    },
+    {
+      "site": "Ruins of Alph · Chamber",
+      "exterior": "MAP_LEGENDS_JOHTO_RUINS_OF_ALPH",
+      "start_xy": [
+        17,
+        12
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_RUINS_OF_ALPH_CHAMBER",
+      "arrival": [
+        77,
+        112,
+        6,
+        6
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        17,
+        10
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 18,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "a08d81dfb42006008e4e2ef4643f0b8d899e58dd989508675087de5b1e4856dd"
+    },
+    {
+      "site": "Whirl Islands · Route 41",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE41",
+      "start_xy": [
+        7,
+        9
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_WHIRL_ISLANDS",
+      "arrival": [
+        77,
+        95,
+        6,
+        5
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        7,
+        7
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 9,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "12887bad6dbb913baaedbf10623fe06e799f6c1b1842c7e5f69592566b6e2ca4"
+    },
+    {
+      "site": "Mt. Mortar · Route 42",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE42",
+      "start_xy": [
+        7,
+        9
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_MT_MORTAR",
+      "arrival": [
+        77,
+        96,
+        24,
+        4
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        7,
+        7
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 11,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "d3daf7759e6b56794f6ba6a2898e867404e3b549c566abe83a963c27f537e334"
+    },
+    {
+      "site": "Dark Cave · Route 45",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE45",
+      "start_xy": [
+        8,
+        10
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_DARK_CAVE",
+      "arrival": [
+        77,
+        97,
+        24,
+        4
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        8,
+        8
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 5,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "3a05457ff352e0171d43eaa525baa3d89cef990878263e38a28af2f3ff0459cc"
+    },
+    {
+      "site": "Cliff Cave · Route 47",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE47",
+      "start_xy": [
+        8,
+        10
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_CLIFF_CAVE",
+      "arrival": [
+        77,
+        98,
+        24,
+        4
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        8,
+        8
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 11,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "337818856931b78b67f617ef92d84d52f9b12ef7a89951db6b3f290edbe4f1e6"
+    },
+    {
+      "site": "Silver Cave · Mt. Silver",
+      "exterior": "MAP_LEGENDS_JOHTO_MT_SILVER",
+      "start_xy": [
+        10,
+        11
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_SILVER_CAVE",
+      "arrival": [
+        77,
+        100,
+        24,
+        4
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        10,
+        9
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 21,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "17b3c7ce62cd6b74143a7002a31ceaa8c39e330239ec1a3ec99a403705d05b4d"
+    },
+    {
+      "site": "Burned Tower · Ecruteak City",
+      "exterior": "MAP_LEGENDS_JOHTO_ECRUTEAK_CITY",
+      "start_xy": [
+        9,
+        26
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_BURNED_TOWER",
+      "arrival": [
+        77,
+        91,
+        6,
+        5
+      ],
+      "warp": 4,
+      "entrance_xy": [
+        9,
+        25
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 19,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "0091854e816cbf3e7c009ea43d263bf4df204ecc3640489fa92bf7911a42c6dd"
+    },
+    {
+      "site": "Dragon’s Den · Blackthorn City",
+      "exterior": "MAP_LEGENDS_JOHTO_BLACKTHORN_CITY",
+      "start_xy": [
+        11,
+        25
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_DRAGONS_DEN",
+      "arrival": [
+        77,
+        94,
+        6,
+        5
+      ],
+      "warp": 3,
+      "entrance_xy": [
+        11,
+        23
+      ],
+      "metatile": "0x221",
+      "reciprocal": true,
+      "blocks_changed": 0,
+      "art": "pale stone frame",
+      "gallery_frame_sha256": "fa21ce298de22c7115f5330fdb3e0052deef95d0d9659bb76a573100da228201"
+    },
+    {
+      "site": "Victory Road · Route 23",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE23",
+      "start_xy": [
+        7,
+        23
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_VICTORY_ROAD",
+      "arrival": [
+        77,
+        101,
+        24,
+        4
+      ],
+      "warp": 0,
+      "entrance_xy": [
+        7,
+        21
+      ],
+      "metatile": "0xa9",
+      "reciprocal": true,
+      "blocks_changed": 10,
+      "art": "Mt. Moon",
+      "gallery_frame_sha256": "00b01b31b64dcfa1525474d745500ddf2667439cbab03cacd00255b00d2c29ef"
+    },
+    {
+      "site": "Ice Path · Route 44",
+      "exterior": "MAP_LEGENDS_JOHTO_ROUTE44",
+      "start_xy": [
+        38,
+        15
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_ICE_PATH",
+      "arrival": [
+        77,
+        60,
+        2,
+        16
+      ],
+      "art": "open connection",
+      "gallery_frame_sha256": "5b627c2826ecb98625f5fe6b5ef34a187ae9389c2c6a143b0b424b39e01b151e"
+    },
+    {
+      "site": "Ice Path · Blackthorn City",
+      "exterior": "MAP_LEGENDS_JOHTO_BLACKTHORN_CITY",
+      "start_xy": [
+        1,
+        17
+      ],
+      "destination": "MAP_LEGENDS_JOHTO_ICE_PATH",
+      "arrival": [
+        77,
+        60,
+        39,
+        16
+      ],
+      "art": "open connection",
+      "gallery_frame_sha256": "fdda9007ee328051eb64d6d0d1505bd7670e62cc49d12bc147b1d02c409ee46c"
+    }
+  ]
+}
