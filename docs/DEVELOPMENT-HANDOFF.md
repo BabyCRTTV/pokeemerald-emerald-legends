@@ -2,7 +2,7 @@
 
 ## Message in a Bottle, recipe shopping and DexNav · December 17, 2026
 
-Model GPT-6 · Owner requested completion and publication of drafts #111, #112 and #121. Integrated against dbec6815. Preserved Johto’s Faye and Oren flags and Elm graphics by moving the bottle to 0x4CC/0x4CD and 0xE07. Appended map objects and specials after existing entries. The tagged recipe pin starts at SaveBlock3 offset 1384. Updated the current guide without changing encounter distributions. Host checks passed for recipe and save sectors, Bag migration, flag and graphics ownership, 304 seasonal tables and the wiki reader. Leak detection was unavailable under ptrace. Next verify the combined native builds, gameplay, patches and live promotion before confirming release.
+Model GPT-6 · Owner requested completion and publication of drafts #111, #112 and #121. Integrated against dbec6815. Preserved Johto’s Faye and Oren flags and Elm graphics by moving the bottle to 0x4CC/0x4CD and 0xE07. Appended map objects and specials after existing entries. The tagged recipe pin starts at SaveBlock3 offset 1384. Updated the current guide without changing encounter distributions. Host checks passed for recipe and save sectors, Bag migration, flag and graphics ownership, 304 seasonal tables and the wiki reader. Leak detection was unavailable under ptrace. The historical layout regression requires the exact four-byte tail. Published v0.0.101 via #134. Both builds passed shared mGBA checks and both decoders. Candidate and production patches matched, and Pages verified 21 files including both patch CRCs. Feature-specific playthroughs were on the original drafts. [Release evidence](qa/dewford-shopping-dexnav-v0.0.101.json).
 
 ## Goldenrod roof trim and camera crossing · December 3, 2026
 

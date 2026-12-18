@@ -1,0 +1,74 @@
+{
+  "version": "0.0.101",
+  "pull_request": 134,
+  "drafts": [
+    111,
+    112,
+    121
+  ],
+  "candidate": {
+    "artifact_id": 17192046200,
+    "archive_digest": "sha256:183d6c50e5d4cba3a4a18ee1cb590f4383c55fed18ef999c7f04ab27cb2ce8bb",
+    "manifest_sha256": "10982c90b8c259ad0798830fd8523f75e705a4d1138886b5dc77414c4812421e",
+    "source_commit": "702af6c5e65f2eff5c775664dcfdb48112eca391",
+    "source_tree": "a823978edad4407766868997d6c0a2c6f41e2872",
+    "native_receipts": 16,
+    "verified_patches": {
+      "Pokemon-Emerald-Legends-v0.0.101.bps": {
+        "patch_sha256": "72759494e6ae352b06a758b82eb0eb224f6364668a909f792b3f7a15dd1a2cf4",
+        "target_sha256": "63295317d4b8cfcc06285fcce22ad8fbc8e15ef9ba260385a66bf5bf3313ee5c",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      },
+      "Pokemon-Emerald-Legends-v0.0.101-debug.bps": {
+        "patch_sha256": "f499296fa8d3f0a177c67a8ff96f878463473372c47d7e813f07aa6f4d346781",
+        "target_sha256": "a584ff90d4a7451af29a680a1c82854423271d5737d3c2ade64adfb398127d7b",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      }
+    },
+    "run_id": 50216262647
+  },
+  "production": {
+    "artifact_id": 17192343780,
+    "archive_digest": "sha256:4a37eb5894551adc7d764f7872e4be680b6dde460659ce69680033d360087740",
+    "manifest_sha256": "47e5c7a639f0b34229f49f6e8dc8ec0ee4625b05293b7d1326ba4be2b30e3455",
+    "source_commit": "c632609604b050f01033459d5ab8ea4a7b6b52a4",
+    "source_tree": "a823978edad4407766868997d6c0a2c6f41e2872",
+    "native_receipts": 16,
+    "verified_patches": {
+      "Pokemon-Emerald-Legends-v0.0.101.bps": {
+        "patch_sha256": "72759494e6ae352b06a758b82eb0eb224f6364668a909f792b3f7a15dd1a2cf4",
+        "target_sha256": "63295317d4b8cfcc06285fcce22ad8fbc8e15ef9ba260385a66bf5bf3313ee5c",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      },
+      "Pokemon-Emerald-Legends-v0.0.101-debug.bps": {
+        "patch_sha256": "f499296fa8d3f0a177c67a8ff96f878463473372c47d7e813f07aa6f4d346781",
+        "target_sha256": "a584ff90d4a7451af29a680a1c82854423271d5737d3c2ade64adfb398127d7b",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      }
+    },
+    "run_id": 50218059223
+  },
+  "pages": {
+    "run_id": 50220531588,
+    "source_commit": "9bbbcad13bf2380b7e210c918ad2370f5059f48e",
+    "gates": {
+      "build-release-patch.yml": 50218059223,
+      "legends-checks.yml": 50218059266,
+      "wiki-apk.yml": 50218059454,
+      "wiki-checks.yml": 50218059211,
+      "wiki-windows.yml": 50218059567
+    },
+    "live_files_verified": 21,
+    "verified_at_UTC": "2026-12-18T03:54:46.633445+00:00",
+    "expected_sha256": "7714d777ef9be524a42dec4dcb1a6dedb8324e545fe62488a088c9497095638c",
+    "evidence_artifact_id": 17193440472,
+    "live_artifact_id": 17192323460,
+    "evidence_digest": "c9df2e2b911f03e6e29548aab3934e1a1a9f4108a65398e5438c90c36bff9619",
+    "live_digest": "279728b621af5dab36e40d1bc50accb1f4a8a37d9c9e39f01f4b37f619facb25"
+  },
+  "limits": "The combined builds passed the shared mGBA suite. Focused playthroughs of the three additions were on their original drafts. The combined save check used sector fixtures and the historical layout baseline. No personal battery was used."
+}
