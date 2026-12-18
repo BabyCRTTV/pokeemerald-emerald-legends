@@ -1,8 +1,8 @@
 # Development handoff
 
-## Johto Routes 29–31 · December 17, 2026 · Preview only
+## Johto Routes 29–31 · December 17, 2026 · Second preview only
 
-Model GPT-6 · Adjusted the sign fork on Route 29, switched Route 30 to native warm dirt, joined Route 31’s split path and added meadow flowers. Updated six incoming camera projections. Preserved collision, elevation, encounter grass and all 2,649 resume destinations. The Johto regression and 24 mGBA walks passed in two lighting conditions. [Preview record](qa/johto-routes-29-31-preview.json). Awaiting owner review. On approval, carry only the three layouts and six projections forward from the preview branch, rechecking current source and versioning the release. Keep the capture workflow and fixtures off master.
+Model GPT-6 · Rebuilt Dark Cave’s exterior with fitted grass edges. Review of the first preview exposed a one-frame tileset swap at the 30–31 crossing despite correct movement. A transfer delay still flashed and was reverted. Route 30 now uses the neighboring FRLG terrain, preserving its paths and encounter footprints. A route-specific marker drops obsolete cached scenery without relocating the player. Johto checks and 20 Debug mGBA walks passed. [Preview evidence](qa/johto-routes-29-31-preview.json). Pending owner approval. For release, carry the route maps, Route 30 border and layout entry, seven projections and src/legends_johto.c to current master. Exclude the preview workflow and fixtures. Verify native old battery Continue and resave on Route 30 and perform release checks before shipping.
 
 ## Message in a Bottle, recipe shopping and DexNav · December 17, 2026
 
