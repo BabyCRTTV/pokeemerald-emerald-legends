@@ -1,0 +1,46 @@
+name: Johto battery upgrade checks
+on:
+  push:
+    branches: [qa/johto-continue-v0.0.102]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - name: Install compiler and native mGBA emulator
+        run: |
+          # Azure mirror stalled the audited prior compiler download; retain the
+          # same standard packages via Ubuntu's official HTTPS archive.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            printf '%s\n' 'https://archive.ubuntu.com/ubuntu' | sudo tee /etc/apt/apt-mirrors.txt
+          fi
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends \
+            build-essential gcc-arm-none-eabi binutils-arm-none-eabi \
+            libnewlib-arm-none-eabi libpng-dev libmgba-dev python3-pil g++ git
+      - name: Create private batteries using the published v0.0.101 sources
+        run: |
+          git restore --source=5fa658ca399914c756f9b807c2379079a679fd54 -- VERSION src/legends_johto.c src/option_menu.c src/main_menu.c data/layouts
+          make -j"$(nproc)" release > "$RUNNER_TEMP/old-build.log" || { tail -40 "$RUNNER_TEMP/old-build.log"; exit 1; }
+          python3 tools/legends/johto_continue/run.py old
+      - name: Replay normal Release Continue and route crossings before and after resaving
+        run: |
+          git restore --source=1383aeff0c85069989795b3eae74733ea34f3a46 -- VERSION src/legends_johto.c src/option_menu.c src/main_menu.c data/layouts
+          git diff --exit-code 1383aeff0c85069989795b3eae74733ea34f3a46 -- VERSION src/legends_johto.c src/option_menu.c src/main_menu.c data/layouts
+          make -j"$(nproc)" release > "$RUNNER_TEMP/current-build.log" || { tail -40 "$RUNNER_TEMP/current-build.log"; exit 1; }
+          python3 tools/legends/johto_continue/run.py current
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: johto-battery-evidence
+          retention-days: 7
+          path: |
+            build/johto-save-replay/*.log
+            build/johto-save-replay/*.png
+            build/johto-save-replay/*.json
