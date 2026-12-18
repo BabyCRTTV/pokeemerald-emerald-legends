@@ -27,7 +27,7 @@ int main(int argc,char **argv){
   c->setKeys(c,0);c->reset(c);frames(500);
   c->busWrite32(c,mainAddr,0);c->busWrite32(c,0x0203ffc4,i);
   command(0);frames(480);snapshot();
-  printf("%02d start %d.%d (%d,%d) collision %d script %d season %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(9),box(12),box(14),box(15));
+  printf("%02d start %d.%d (%d,%d) collision %d script %d season %d hour %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(9),box(12),box(14),box(13),box(15));
   unsigned startX=box(10),startY=box(11);
   for(int frame=0;frame<222;frame++){
    c->setKeys(c,frame>=24&&frame<180?keys[i%6]:0);frames(1);
@@ -36,7 +36,7 @@ int main(int argc,char **argv){
    }
   }
   snapshot();
-  printf("%02d end %d.%d (%d,%d) collision %d script %d season %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(9),box(12),box(14),box(15));
+  printf("%02d end %d.%d (%d,%d) collision %d script %d season %d hour %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(9),box(12),box(14),box(13),box(15));
   if(box(5)!=77||box(15)||(box(10)==startX&&box(11)==startY))puts("CHECK MOVEMENT");
  }
  c->deinit(c);free(video);return 0;

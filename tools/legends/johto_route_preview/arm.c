@@ -18,6 +18,7 @@
 #include "legends_seasons.h"
 #include "legends_journal.h"
 #include "rtc.h"
+#include "legends_clock.h"
 void qa(void)
 {
     volatile u32 *b = (u32 *)0x0203ffc0;
@@ -41,7 +42,7 @@ void qa(void)
                 scene==1||scene==4?MAP_LEGENDS_JOHTO_ROUTE30:MAP_LEGENDS_JOHTO_ROUTE31;
         const u8 x[]={27,10,13,35,17,17};
         const u8 y[]={13,21,12,14,4,20};
-        RtcInitLocalTimeOffset(12,0);
+        LegendsClockSetManual(12,0); RtcCalcLocalTime();
         LegendsSetSeasonMode(LEGENDS_SEASONS_PLAYTIME);
         LegendsSetPlaytimeSeason(b[1]<6?LEGENDS_SUMMER:LEGENDS_SPRING);
         LegendsJournalInit(FALSE);
@@ -53,7 +54,7 @@ void qa(void)
     b[6]=gSaveBlock1Ptr->location.mapNum;
     b[9]=MapGridGetCollisionAt(x,y); b[10]=x-7; b[11]=y-7;
     b[12]=ScriptContext_IsEnabled();
-    b[14]=LegendsGetActiveSeason();
+    b[14]=LegendsGetActiveSeason(); b[13]=gLocalTime.hours;
     b[15]=OW_FLAG_NO_COLLISION && FlagGet(OW_FLAG_NO_COLLISION);
     b[4]=1; gMain.callback2=(MainCallback)b[3];
 }
