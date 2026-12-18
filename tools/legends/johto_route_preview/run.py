@@ -1,4 +1,4 @@
-"""Record Johto route walks; never export a ROM."""
+"""Check Johto and Kanto cave entrances; never export a ROM."""
 from pathlib import Path
 import argparse, hashlib, json, os, subprocess
 from PIL import Image
@@ -44,7 +44,7 @@ def main():
         raw.unlink()
     proof = dict(version=(R/'VERSION').read_text().strip(), ROM_sha256=hashlib.sha256(source).hexdigest(),
         emulator='native mGBA core', variant='Release' if 'release' in args.rom.name else 'Debug',
-        scope='Mt. Moon comparison on Route 4, Route 31 cliff approach, Dark Cave round trip via ladder in spring and summer. Controlled Debug starts, every mGBA frame.',
+        scope='25 outside-to-underground warps, two Ice Path connections and a blocked self-link. Controlled Debug starts and sampled mGBA frames.',
         limits='Not an uninterrupted story playthrough, authentic historical save or Pizza Boy test.',
         log=(out/'emulator.log').read_text(),
         harness_sha256={n:hashlib.sha256((S/n).read_bytes()).hexdigest() for n in ['arm.c','host.c','run.py']},

@@ -32,22 +32,48 @@ void qa(void)
         FlagSet(FLAG_HIDE_MAP_NAME_POPUP); FlagSet(FLAG_RESCUED_BIRCH);
         FlagSet(FLAG_SET_WALL_CLOCK); FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
         FlagSet(FLAG_SYS_GAME_CLEAR);
-        if (b[1]) { FlagSet(FLAG_LEGENDS_STORY_NORTH_REPORT); FlagSet(FLAG_LEGENDS_KANTO_BLAINE_WON); }
+        { FlagSet(FLAG_LEGENDS_STORY_NORTH_REPORT); FlagSet(FLAG_LEGENDS_KANTO_BLAINE_WON); }
         VarSet(VAR_LITTLEROOT_INTRO_STATE, 9); VarSet(VAR_LITTLEROOT_RIVAL_STATE, 4);
         VarSet(VAR_BIRCH_LAB_STATE, 5);
         CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_TREECKO, 25, 32, OTID_STRUCT_PLAYER_ID);
         gPartiesCount[B_TRAINER_PLAYER] = 1;
         u32 scene=b[1];
-        u16 map=scene==1?MAP_ROUTE106:
-                scene==2?MAP_LEGENDS_KANTO_ROUTE10:
-                scene==3?MAP_LEGENDS_KANTO_ROUTE4:
-                scene==4?MAP_ROUTE116:
-                scene==7?MAP_LEGENDS_JOHTO_ROUTE30:MAP_LEGENDS_JOHTO_ROUTE31;
-        const u8 x[]={8,48,8,19,47,13,8,17,17};
-        const u8 y[]={9,18,21,7,10,9,9,4,20};
+        static const u16 maps[]={
+            MAP_LEGENDS_KANTO_ROUTE10,
+            MAP_LEGENDS_KANTO_ROUTE10,
+            MAP_LEGENDS_KANTO_ROUTE20,
+            MAP_LEGENDS_KANTO_ROUTE20,
+            MAP_LEGENDS_KANTO_ROUTE4,
+            MAP_LEGENDS_KANTO_ROUTE4,
+            MAP_LEGENDS_KANTO_MT_EMBER_EXTERIOR,
+            MAP_LEGENDS_KANTO_MT_EMBER_EXTERIOR,
+            MAP_LEGENDS_KANTO_MT_EMBER_EXTERIOR,
+            MAP_LEGENDS_JOHTO_ROUTE26,
+            MAP_LEGENDS_JOHTO_ROUTE27_EAST,
+            MAP_LEGENDS_JOHTO_ROUTE27_WEST,
+            MAP_LEGENDS_JOHTO_ROUTE31,
+            MAP_LEGENDS_JOHTO_ROUTE32,
+            MAP_LEGENDS_JOHTO_ROUTE33,
+            MAP_LEGENDS_JOHTO_AZALEA_TOWN,
+            MAP_LEGENDS_JOHTO_RUINS_OF_ALPH,
+            MAP_LEGENDS_JOHTO_ROUTE41,
+            MAP_LEGENDS_JOHTO_ROUTE42,
+            MAP_LEGENDS_JOHTO_ROUTE45,
+            MAP_LEGENDS_JOHTO_ROUTE47,
+            MAP_LEGENDS_JOHTO_MT_SILVER,
+            MAP_LEGENDS_JOHTO_ECRUTEAK_CITY,
+            MAP_LEGENDS_JOHTO_BLACKTHORN_CITY,
+            MAP_LEGENDS_JOHTO_ROUTE23,
+            MAP_LEGENDS_JOHTO_ROUTE44,
+            MAP_LEGENDS_JOHTO_BLACKTHORN_CITY,
+            MAP_LEGENDS_KANTO_MT_EMBER_EXTERIOR
+        };
+        static const u8 x[]={8,8,60,72,19,32,14,39,29,7,8,23,8,14,19,34,17,7,7,8,8,10,9,11,7,38,1,42};
+        static const u8 y[]={20,59,10,16,7,7,26,21,9,13,12,12,9,51,11,10,12,9,9,10,10,11,26,25,23,15,17,41};
+        u16 map=maps[scene];
         LegendsClockSetManual(12,0); RtcCalcLocalTime();
         LegendsSetSeasonMode(LEGENDS_SEASONS_PLAYTIME);
-        LegendsSetPlaytimeSeason(scene==6?LEGENDS_SPRING:LEGENDS_SUMMER);
+        LegendsSetPlaytimeSeason(LEGENDS_SUMMER);
         LegendsJournalInit(FALSE);
         SetWarpDestination(MAP_GROUP(map),MAP_NUM(map),-1,x[scene],y[scene]);
         WarpIntoMap(); b[4]=1; SetMainCallback2(CB2_LoadMap); return;
@@ -55,8 +81,9 @@ void qa(void)
     s16 x,y; PlayerGetDestCoords(&x,&y);
     b[5]=gSaveBlock1Ptr->location.mapGroup;
     b[6]=gSaveBlock1Ptr->location.mapNum;
-    b[7]=MapGridGetMetatileIdAt(x,y-2);
-    b[8]=MapGridGetMetatileIdAt(x,y-3);
+    int dy = (b[1]==0 || b[1]==22) ? 1 : 2;
+    b[7]=MapGridGetMetatileIdAt(x,y-dy);
+    b[8]=MapGridGetMetatileIdAt(x,y-dy-1);
     b[9]=MapGridGetCollisionAt(x,y); b[10]=x-7; b[11]=y-7;
     b[12]=ScriptContext_IsEnabled();
     b[14]=LegendsGetActiveSeason(); b[13]=gLocalTime.hours;

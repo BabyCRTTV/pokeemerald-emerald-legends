@@ -5,39 +5,34 @@ on:
 permissions:
   contents: read
 jobs:
-  survey:
+  walk:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check entrance layouts, warps and incoming projections
+      - name: Check Johto layouts
+        run: python3 test/legends-johto.test.py
+      - name: Install native tools
         run: |
-          python3 - <<'PY'
-          from pathlib import Path as P
-          import json,subprocess
-          layouts={x['id']:x for x in json.loads(P('data/layouts/layouts.json').read_text())['layouts']}
-          groups=json.loads(P('data/maps/map_groups.json').read_text())
-          files=set(['data/layouts/layouts.json','data/maps/map_groups.json','src/data/legends_johto_seams.h','data/legends_johto_seams.s','data/tilesets/legends_lights/general_frlg_tiles.png','data/tilesets/legends_lights/general_frlg_metatiles.bin','data/tilesets/legends_lights/general_metatiles.bin'])
-          for g in ['gMapGroup_LegendsKanto','gMapGroup_LegendsJohto']:
-              for n in groups[g]:
-                  p=P('data/maps')/n
-                  files.add(str(p/'map.json'))
-                  if (p/'scripts.inc').exists():files.add(str(p/'scripts.inc'))
-                  l=layouts[json.loads((p/'map.json').read_text())['layout']]
-                  files.add(l['blockdata_filepath'])
-          for pattern in ['data/layouts/legends_johto_seams/*.bin','data/tilesets/primary/general*/metatile_attributes.bin','data/tilesets/primary/general*/palettes/*.pal','src/data/tilesets/legends*.h','data/scripts/legends_johto*.inc','data/scripts/legends_kanto*.inc','data/tilesets/secondary/legends_johto_edge*/metatile_attributes.bin']:
-              files.update(str(p) for p in P('.').glob(pattern))
-          d=P('build/entrances')
-          hashes={line.split('\t')[1]:line.split()[2] for line in subprocess.check_output(['git','ls-tree','-r','HEAD','--','data','src'],text=True).splitlines()}
-          for f in sorted(files):
-              if f not in hashes: continue
-              (d/f).parent.mkdir(parents=True,exist_ok=True)
-              (d/f).write_bytes(P(f).read_bytes())
-          (d/'hashes.json').write_text(json.dumps({f:hashes[f] for f in files if f in hashes}))
-          PY
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            printf '%s\n' 'https://archive.ubuntu.com/ubuntu' | sudo tee /etc/apt/apt-mirrors.txt
+          fi
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends \
+            build-essential gcc-arm-none-eabi binutils-arm-none-eabi \
+            libnewlib-arm-none-eabi libpng-dev libmgba-dev python3-pil g++ git
+      - name: Build unmodified Legends Debug ROM and ELF
+        run: make -j"$(nproc)"
+      - name: Record mGBA walks
+        run: python3 tools/legends/johto_route_preview/run.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: regional-entrance-check
-          path: build/entrances
-          retention-days: 1
+          name: johto-route-walks
+          path: |
+            build/johto-walks/*.png
+            build/johto-walks/*.json
+            build/johto-walks/*.log
+          retention-days: 7

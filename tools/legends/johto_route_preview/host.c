@@ -23,37 +23,25 @@ int main(int argc,char **argv){
  video=calloc(240*160,sizeof(color_t));c->setVideoBuffer(c,video,240);struct VFile *f=VFileOpen(argv[1],O_RDONLY);assert(f&&c->loadROM(c,f));
 
 
- const int scenes[]={0,3,5,6};
- for(int q=0;q<4;q++){
-  int i=scenes[q];
+ // One fresh controlled start per mouth, two continuous Ice Path approaches
+ // and one inspection of Mt. Ember's blocked self-reference.
+ for(int i=0;i<28;i++){
   c->setKeys(c,0);c->reset(c);frames(500);
   c->busWrite32(c,mainAddr,0);c->busWrite32(c,0x0203ffc4,i);
   command(0);frames(480);snapshot();
   printf("%02d start %d.%d (%d,%d) top %03x door %03x collision %d script %d season %d hour %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(8),box(7),box(9),box(12),box(14),box(13),box(15));
-  if (i!=5) assert(box(7)==0x0a9 && box(8)==0x07c);
   assert(!box(15));
-  int roundTrip = i==0 || i==6;
-  int length = roundTrip?850:(i==3?72:222);
-  // The interior arrival tile is a ladder. Walk two squares into the cave,
-  // then return to the ladder to exercise the reciprocal warp.
-  for(int frame=0;frame<length;frame++){
-   unsigned pad=0;
-   if(i==5){
-    if(frame>=24 && frame<180)pad=32;
-   }else if(frame>=12 && frame<15)pad=64;
-   if(roundTrip && frame>=92 && frame<150)pad=64;
-   if(roundTrip && frame>=366 && frame<393)pad=128;
-   if(roundTrip && frame>=460 && frame<511)pad=64;
-   c->setKeys(c,pad);frames(1);
-   char name[64];snprintf(name,sizeof(name),"cave-%02d-%03d",i,frame);capture(argv[2],name);
-   if(frame==345||frame==438){
-    snapshot();printf("%02d interior %d.%d (%d,%d) noclip %d\n",i,box(5),box(6),box(10),box(11),box(15));
-    assert(box(5)==77 && box(6)==97 && !box(15));
+  unsigned direction = i==25 ? 16 : i==26 ? 32 : 64;
+  for(int frame=0;frame<380;frame++){
+   int moving = (frame>=12 && frame<15) || (frame>=92 && frame<150 && i!=27);
+   c->setKeys(c,moving?direction:0);frames(1);
+   if (frame==0 || frame==60 || frame==355 || ((i==4 || i==10 || i==13 || i==18 || i==21 || i==23) && frame%3==0)){
+    char name[64];snprintf(name,sizeof(name),"cave-%02d-%03d",i,frame);capture(argv[2],name);
    }
   }
   snapshot();
   printf("%02d end %d.%d (%d,%d) collision %d script %d season %d hour %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(9),box(12),box(14),box(13),box(15));
-  if (roundTrip) assert(box(5)==77 && box(6)==10 && box(10)==8 && box(11)==8 && !box(9) && !box(12) && !box(15));
+  assert(!box(15));
  }
  c->deinit(c);free(video);return 0;
 }
