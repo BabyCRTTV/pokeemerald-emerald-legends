@@ -5,21 +5,34 @@ on:
 permissions:
   contents: read
 jobs:
-  entrance:
+  walk:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Read the Route 4 entrance and the matching Route 31 seam views
+      - name: Check Johto layouts
+        run: python3 test/legends-johto.test.py
+      - name: Install native tools
         run: |
-          mkdir -p build/reference
-          for f in data/layouts/Route4_Frlg/map.bin data/layouts/LegendsJohto_Route31/map.bin data/layouts/legends_johto_seams/*_to_LegendsJohto_Route31.bin data/tilesets/legends_lights/general_frlg_{metatiles.bin,tiles.png} data/tilesets/primary/general_frlg/metatile_attributes.bin; do
-            git show "HEAD:$f" > "build/reference/$(basename "$(dirname "$f")")-$(basename "$f")"
-            echo "$(git rev-parse "HEAD:$f") $f" >> build/reference/hashes
-          done
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            printf '%s\n' 'https://archive.ubuntu.com/ubuntu' | sudo tee /etc/apt/apt-mirrors.txt
+          fi
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends \
+            build-essential gcc-arm-none-eabi binutils-arm-none-eabi \
+            libnewlib-arm-none-eabi libpng-dev libmgba-dev python3-pil g++ git
+      - name: Build unmodified Legends Debug ROM and ELF
+        run: make -j"$(nproc)"
+      - name: Record mGBA walks
+        run: python3 tools/legends/johto_route_preview/run.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: moon-reference
-          path: build/reference
-          retention-days: 1
+          name: johto-route-walks
+          path: |
+            build/johto-walks/*.png
+            build/johto-walks/*.json
+            build/johto-walks/*.log
+          retention-days: 7
