@@ -22,16 +22,16 @@ int main(int argc,char **argv){
  c=mCoreFind(argv[1]);assert(c&&c->init(c));mCoreInitConfig(c,NULL);mCoreConfigSetDefaultIntValue(&c->config,"skipBios",1);c->loadConfig(c,&c->config);
  video=calloc(240*160,sizeof(color_t));c->setVideoBuffer(c,video,240);struct VFile *f=VFileOpen(argv[1],O_RDONLY);assert(f&&c->loadROM(c,f));
 
- const int keys[]={32,64,32,16,64,128};
- for(int i=0;i<12;i++){
+ const int keys[]={32,64,32,64,64,128,32,16};
+ for(int i=0;i<16;i++){
   c->setKeys(c,0);c->reset(c);frames(500);
   c->busWrite32(c,mainAddr,0);c->busWrite32(c,0x0203ffc4,i);
   command(0);frames(480);snapshot();
   printf("%02d start %d.%d (%d,%d) collision %d script %d season %d hour %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(9),box(12),box(14),box(13),box(15));
   unsigned startX=box(10),startY=box(11);
-  for(int frame=0;frame<222;frame++){
-   c->setKeys(c,frame>=24&&frame<180?keys[i%6]:0);frames(1);
-   if(!(frame%3)){
+  for(int frame=0;frame<(i%8==3 ? 380 : 222);frame++){
+   c->setKeys(c,frame>=24&&frame<180?keys[i%8]:0);frames(1);
+   {
     char name[64];snprintf(name,sizeof(name),"walk-%02d-%03d",i,frame);capture(argv[2],name);
    }
   }

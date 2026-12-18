@@ -44,7 +44,7 @@ def main():
         raw.unlink()
     proof = dict(version=(R/'VERSION').read_text().strip(), ROM_sha256=hashlib.sha256(source).hexdigest(),
         emulator='native mGBA core', variant='Release' if 'release' in args.rom.name else 'Debug',
-        scope='Controlled daytime starts on Routes 29, 30 and 31, mGBA directional input, 1 frame per 3 VBlanks. Unmodified field renderer, maps, collision and movement.',
+        scope='Controlled daytime starts on Routes 29, 30 and 31, mGBA directional input, every mGBA frame. Preview cliff and field transfer changes, normal collision and movement.',
         limits='Not an uninterrupted story playthrough, authentic historical save or Pizza Boy test.',
         log=(out/'emulator.log').read_text(),
         harness_sha256={n:hashlib.sha256((S/n).read_bytes()).hexdigest() for n in ['arm.c','host.c','run.py']},
