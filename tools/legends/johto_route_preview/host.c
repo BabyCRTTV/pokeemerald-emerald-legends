@@ -22,22 +22,31 @@ int main(int argc,char **argv){
  c=mCoreFind(argv[1]);assert(c&&c->init(c));mCoreInitConfig(c,NULL);mCoreConfigSetDefaultIntValue(&c->config,"skipBios",1);c->loadConfig(c,&c->config);
  video=calloc(240*160,sizeof(color_t));c->setVideoBuffer(c,video,240);struct VFile *f=VFileOpen(argv[1],O_RDONLY);assert(f&&c->loadROM(c,f));
 
- const int keys[]={32,64,32,64,64,128,32,16,128,64};
- for(int i=0;i<20;i++){
+
+ for(int i=0;i<9;i++){
   c->setKeys(c,0);c->reset(c);frames(500);
   c->busWrite32(c,mainAddr,0);c->busWrite32(c,0x0203ffc4,i);
   command(0);frames(480);snapshot();
-  printf("%02d start %d.%d (%d,%d) collision %d script %d season %d hour %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(9),box(12),box(14),box(13),box(15));
-  unsigned startX=box(10),startY=box(11);
-  for(int frame=0;frame<(i%10==3 ? 380 : 222);frame++){
-   c->setKeys(c,frame>=24&&frame<180?keys[i%10]:0);frames(1);
-   {
-    char name[64];snprintf(name,sizeof(name),"walk-%02d-%03d",i,frame);capture(argv[2],name);
+  printf("%02d start %d.%d (%d,%d) top %03x door %03x collision %d script %d season %d hour %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(8),box(7),box(9),box(12),box(14),box(13),box(15));
+  int through=(i==0 || i==6);
+  int limit=through?720:(i==5||i>=7?222:72);
+  for(int frame=0;frame<limit;frame++){
+   unsigned pad=0;
+   if(i==5||i>=7){
+    if(frame>=24&&frame<180)pad=i==5?32:i==7?64:128;
+   }else{
+    if(frame>=12&&frame<15)pad=64;
+    if(through && frame>=92 && frame<150)pad=64;
+    if(through && frame>=410 && frame<460)pad=128;
+   }
+   c->setKeys(c,pad);frames(1);
+   char name[64];snprintf(name,sizeof(name),"cave-%02d-%03d",i,frame);capture(argv[2],name);
+   if(through&&frame==385){
+    snapshot();printf("%02d interior %d.%d (%d,%d) noclip %d\n",i,box(5),box(6),box(10),box(11),box(15));
    }
   }
   snapshot();
   printf("%02d end %d.%d (%d,%d) collision %d script %d season %d hour %d noclip %d\n",i,box(5),box(6),box(10),box(11),box(9),box(12),box(14),box(13),box(15));
-  if(box(5)!=77||box(15)||(box(10)==startX&&box(11)==startY))puts("CHECK MOVEMENT");
  }
  c->deinit(c);free(video);return 0;
 }

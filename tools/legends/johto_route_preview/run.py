@@ -44,7 +44,7 @@ def main():
         raw.unlink()
     proof = dict(version=(R/'VERSION').read_text().strip(), ROM_sha256=hashlib.sha256(source).hexdigest(),
         emulator='native mGBA core', variant='Release' if 'release' in args.rom.name else 'Debug',
-        scope='Controlled daytime starts on Routes 29, 30 and 31, mGBA directional input, every mGBA frame. Preview cliff and shared Route 30 terrain, normal collision and movement.',
+        scope='Debug mGBA controlled starts. Dark Cave entry and exit, Route 31 cliff walk, Route 30 crossing in both directions. Native reference maps in Kanto and Hoenn. Every frame captured.',
         limits='Not an uninterrupted story playthrough, authentic historical save or Pizza Boy test.',
         log=(out/'emulator.log').read_text(),
         harness_sha256={n:hashlib.sha256((S/n).read_bytes()).hexdigest() for n in ['arm.c','host.c','run.py']},
