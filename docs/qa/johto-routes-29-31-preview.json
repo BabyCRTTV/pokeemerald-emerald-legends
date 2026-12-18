@@ -366,5 +366,35 @@
       }
     ],
     "limits": "Unpublished mGBA Debug preview, controlled starts, no change to the interior, no Release build."
+  },
+  "mt_moon_preview": {
+    "source": "4cdc20eb58702197d30bab085e1dd0d5597b4e20",
+    "run": 50330543827,
+    "artifact": 17241987343,
+    "digest": "sha256:cc3fe22a24c40eb287e504a967c6b9e122d19374d21a1b9e6132feb181d2db9c",
+    "ROM_sha256": "840e88136df02a3f31fddebffc4c2d4d8bfcf9fe5a7e3ae1bf63248533fe2782",
+    "reference": "Kanto Route 4 at (19,5), 0x7C above 0xA9. Same 3 by 3 entrance tiles at Route 31 (8,7).",
+    "result": "0 different pixels in matching 48 by 48 crops (96,8) in scenes 03 and 00 at frame 60. Native input through the interior ladder in spring and summer. Both exit positions (8,8).",
+    "harness_sha256": {
+      "arm.c": "8c9adb2c79674c0ec5aaf33a2da1294a2e69db07fd643faf33a2b0c0db949bea",
+      "host.c": "0cace4e32918c8a03f95d2e240f3869babc56fa5db99ed4366b354aae57e6a0b",
+      "run.py": "4286c416118c129c4a77268d6dbcb40a7dfaa9b312754fd95f3f1ee14f73199d"
+    },
+    "log": [
+      "00 start 77.10 (8,9) top 07c door 0a9 collision 0 script 0 season 1 hour 12 noclip 0",
+      "00 interior 77.97 (23,33) noclip 0",
+      "00 interior 77.97 (23,35) noclip 0",
+      "00 end 77.10 (8,8) collision 0 script 0 season 1 hour 12 noclip 0",
+      "03 start 75.75 (19,7) top 07c door 0a9 collision 0 script 0 season 1 hour 12 noclip 0",
+      "03 end 75.75 (19,7) collision 0 script 0 season 1 hour 12 noclip 0",
+      "05 start 77.10 (13,9) top 009 door 011 collision 0 script 0 season 1 hour 12 noclip 0",
+      "05 end 77.10 (3,9) collision 0 script 0 season 1 hour 12 noclip 0",
+      "06 start 77.10 (8,9) top 07c door 0a9 collision 0 script 0 season 0 hour 12 noclip 0",
+      "06 interior 77.97 (23,33) noclip 0",
+      "06 interior 77.97 (23,35) noclip 0",
+      "06 end 77.10 (8,8) collision 0 script 0 season 0 hour 12 noclip 0"
+    ],
+    "frames": 1994,
+    "scope": "Supersedes entrance_preview. Debug mGBA with controlled starts. No change to master or release version."
   }
 }

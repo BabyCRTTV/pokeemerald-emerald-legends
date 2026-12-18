@@ -1,5 +1,10 @@
 # Development handoff
 
+## Mt. Moon entrance on Route 31 · December 18, 2026 · Fourth preview only
+
+Model GPT-6 · The owner requested Mt. Moon after declining the Granite Cave entrance. This supersedes the third preview. Restored all three Viridian edge assets to master and matched the Route 4 doorway and ledge using the common Kanto terrain. The 48×48 center matched all 2,304 pixels in Debug mGBA. Both spring and summer ladder round trips returned to Route 31 (8,8). [Evidence](qa/johto-routes-29-31-preview.json). Pending owner review. If approved, use the fourth preview's Route 31 layout and both incoming projections with the remaining route and scenery changes from preview two. Exclude the Granite Cave assets and all preview tooling. Release and older battery checks remain open.
+
+
 ## Dark Cave exterior · December 18, 2026 · Third preview only
 
 Model GPT-6 · The prior Route 31 doorway used the normal Kanto 0xA9 under plain rock. Mt. Moon and Rock Tunnel use 0x7C above it. The owner requested a standard entrance, so the preview uses Route 106 Granite Cave’s two blocks in the existing Johto cliff palette. Both spring and summer mGBA round trips returned to (8,8) from the interior ladder. [Evidence](qa/johto-routes-29-31-preview.json). Await owner review. If approved, include all three Viridian edge tileset files listed in the entrance record alongside the prior route changes below. No preview tooling goes to master.
