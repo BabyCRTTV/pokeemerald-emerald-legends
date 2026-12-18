@@ -1,5 +1,9 @@
 # Development handoff
 
+## Johto trails and cave entrances · December 18, 2026
+
+Model GPT-6 · Owner approved publication after the [route and Dark Cave walks](qa/johto-routes-29-31-preview.json) and the [27 regional approaches](qa/johto-kanto-cave-entrances.json). Staged v0.0.102 from reviewed c514c61b on 5fa658ca, excluding the preview tools and superseded artwork. Route 30 now shares the neighboring terrain. Routes 29–31 discard obsolete cached scenery on Continue while retaining coordinates. No changes to serialized layouts, warp IDs, quest state or encounters. Check the candidate, then verify production patches, companions and live Pages.
+
 ## Message in a Bottle, recipe shopping and DexNav · December 17, 2026
 
 Model GPT-6 · Owner requested completion and publication of drafts #111, #112 and #121. Integrated against dbec6815. Preserved Johto’s Faye and Oren flags and Elm graphics by moving the bottle to 0x4CC/0x4CD and 0xE07. Appended map objects and specials after existing entries. The tagged recipe pin starts at SaveBlock3 offset 1384. Updated the current guide without changing encounter distributions. Host checks passed for recipe and save sectors, Bag migration, flag and graphics ownership, 304 seasonal tables and the wiki reader. Leak detection was unavailable under ptrace. The historical layout regression requires the exact four-byte tail. Published v0.0.101 via #134. Both builds passed shared mGBA checks and both decoders. Candidate and production patches matched, and Pages verified 21 files including both patch CRCs. Feature-specific playthroughs were on the original drafts. [Release evidence](qa/dewford-shopping-dexnav-v0.0.101.json).

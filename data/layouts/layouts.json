@@ -10790,13 +10790,14 @@
       "name": "LegendsJohto_Route30_Layout",
       "width": 32,
       "height": 32,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_JohtoEdgeRustboro",
+      "primary_tileset": "gTileset_LegendsKantoGeneral_Frlg",
+      "secondary_tileset": "gTileset_JohtoEdgeLegendsKantoVermilionCity",
       "border_filepath": "data/layouts/LegendsJohto_Route30/border.bin",
       "border_width": 2,
       "border_height": 2,
       "blockdata_filepath": "data/layouts/LegendsJohto_Route30/map.bin",
-      "layout_version": "emerald"
+      "layout_version": "emerald",
+      "tileset_format": "frlg"
     },
     {
       "id": "LAYOUT_LEGENDS_JOHTO_ROUTE31",
