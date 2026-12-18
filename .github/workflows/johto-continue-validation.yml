@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 5
+          fetch-depth: 10
           persist-credentials: false
       - name: Install compiler and native mGBA emulator
         run: |
@@ -28,6 +28,7 @@ jobs:
         run: |
           git restore --source=5fa658ca399914c756f9b807c2379079a679fd54 -- VERSION src/legends_johto.c src/option_menu.c src/main_menu.c data/layouts
           make -j"$(nproc)" release > "$RUNNER_TEMP/old-build.log" || { tail -40 "$RUNNER_TEMP/old-build.log"; exit 1; }
+          sha256sum pokeemerald-release.gba
           python3 tools/legends/johto_continue/run.py old
       - name: Replay normal Release Continue and route crossings before and after resaving
         run: |
