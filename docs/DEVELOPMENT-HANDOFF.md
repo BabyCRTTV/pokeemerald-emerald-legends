@@ -2,7 +2,7 @@
 
 ## Johto trails and cave entrances · December 18, 2026
 
-Model GPT-6 · Owner approved publication after the [route and Dark Cave walks](qa/johto-routes-29-31-preview.json) and the [27 regional approaches](qa/johto-kanto-cave-entrances.json). Staged v0.0.102 from reviewed c514c61b on 5fa658ca, excluding the preview tools and superseded artwork. Route 30 now shares the neighboring terrain. Routes 29–31 discard obsolete cached scenery on Continue while retaining coordinates. No changes to serialized layouts, warp IDs, quest state or encounters. Check the candidate, then verify production patches, companions and live Pages.
+Model GPT-6 · Owner approved publication after the [route and Dark Cave walks](qa/johto-routes-29-31-preview.json) and the [27 regional approaches](qa/johto-kanto-cave-entrances.json). Published v0.0.102 through [#135](https://github.com/BabyCRTTV/pokeemerald-emerald-legends/pull/135) from reviewed c514c61b on 5fa658ca, excluding preview tools and superseded artwork. Route 30 now shares the neighboring terrain. Routes 29–31 discard obsolete cached scenery on Continue while retaining coordinates. No changes to serialized layouts, warp IDs, quest state or encounters. Five controlled v0.0.101 batteries passed normal Release Continue and walking both before and after resaving. Both builds passed native checks and both decoders. Candidate and production patches matched exactly. Verified 21 live files including both downloads. Windows wiki 1.0.74 shipped. Android retained signed 1.0.9 pending private signing. [Release evidence](qa/johto-trails-v0.0.102.json).
 
 ## Message in a Bottle, recipe shopping and DexNav · December 17, 2026
 

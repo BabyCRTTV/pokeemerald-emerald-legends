@@ -1,0 +1,154 @@
+{
+  "version": "0.0.102",
+  "pull_request": 135,
+  "source_base": "5fa658ca399914c756f9b807c2379079a679fd54",
+  "preview": "c514c61bf5aa7a8128d2d5ccdadaef4245957eb7",
+  "reviewed_head": "1383aeff0c85069989795b3eae74733ea34f3a46",
+  "approval": "Owner approved publication after the regional entrance gallery and gameplay walkthrough.",
+  "change_scope": "Routes 29–31, 14 more Johto cliff surrounds, their adjacent map views and the scenery revision marker. Existing Kanto maps, events, IDs, collision at cave mouths, encounter tables, wardrobe and serialized layouts were retained.",
+  "preview_receipts": [
+    "johto-routes-29-31-preview.json",
+    "johto-kanto-cave-entrances.json"
+  ],
+  "candidate": {
+    "source_commit": "3c89bee49b3ccd1ee29a526293d491d47df0bab5",
+    "source_tree": "f606dfdd5e6c083aa029b0318fd6bd94e0bc3640",
+    "run_id": 50412497146,
+    "artifact_id": 17277703832,
+    "archive_digest": "sha256:014bb42c35685b3cd380308dc1165df9acf3da73a59c30b0d5ebfb09548e549b",
+    "manifest_sha256": "aef8481b08ab32128f2ec8a2963ea2402d7a1347efe08ea3cf15e17b4d535bbb",
+    "native_receipts": 16,
+    "verified_patches": {
+      "Pokemon-Emerald-Legends-v0.0.102.bps": {
+        "patch_sha256": "4975180b1e9e91f504827919144f0e42482994d18dd96963d9a664bd9f099504",
+        "target_sha256": "2636015e3ec969c3d3dbf2627a3bdf2922acb9b8daee28966df21a900fdca889",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      },
+      "Pokemon-Emerald-Legends-v0.0.102-debug.bps": {
+        "patch_sha256": "b143696829462e2446311843d7b8213c54331a32e88b764c68b5445b74d0101f",
+        "target_sha256": "8b5ddfa4b920d8fa323726a3a569334b73faa7382d505065277c46d3fff04ac6",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      }
+    }
+  },
+  "save_upgrade": {
+    "commit": "08132dc61aff75c9aa24c0cf535f65476a0c995c",
+    "run_id": 50413275574,
+    "artifact": 17278805927,
+    "archive_digest": "sha256:1b52c727e10ede88ec977b205bf0dcf134f0aa53562af54025135f0c4d68c3d1",
+    "historical_debug_sha256": "a584ff90d4a7451af29a680a1c82854423271d5737d3c2ade64adfb398127d7b",
+    "release_sha256": "2636015e3ec969c3d3dbf2627a3bdf2922acb9b8daee28966df21a900fdca889",
+    "method": "Controlled 0.0.101 Debug fixtures, native flash saves. Unmodified 0.0.102 Release Continue, walking and Start menu save, then another Continue and walk.",
+    "controlled_saves": 5,
+    "old_marker": "0x4A06",
+    "new_marker": "0x4A07",
+    "normal_continue_checks": 10,
+    "result": "Retained the party count and exact map and position on normal Continue before and after saving through the Release menu. Walking checks reached the same destinations on both passes.",
+    "cases": [
+      {
+        "name": "Route 29",
+        "old_battery_sha256": "f1143dadd4f3ad50cbec1fa1314b554f4f9a72a66578d4c93b55b3ced8fdd3d3",
+        "new_battery_sha256": "18040631d6f78a1987bf8d1b72fe0e87e3f1160ae7d228ed093250510fac505a",
+        "walk": [
+          "continue map 77.7 pos (35,14) party 1",
+          "after map 77.7 pos (25,14) party 1"
+        ]
+      },
+      {
+        "name": "Route 30 north",
+        "old_battery_sha256": "ee9f0794c5a652425054d120aae2f841b68af3c3fc0849054bf98108cebd602f",
+        "new_battery_sha256": "10d8576503382a0b96bae4b4acad1e78aaac06296d0abe7711b5e14e2fcc3e9d",
+        "walk": [
+          "continue map 77.9 pos (17,4) party 1",
+          "after map 77.10 pos (17,17) party 1"
+        ]
+      },
+      {
+        "name": "Route 31 south",
+        "old_battery_sha256": "acae81f194298dd1d39696b76207a6a9c9ac82a261925d5887da119bb377b54f",
+        "new_battery_sha256": "78bc4b5ed8dbd1d45e4b70d49f1d3f9361e369d4dc0e4b1153b55099dfc99c62",
+        "walk": [
+          "continue map 77.10 pos (17,20) party 1",
+          "after map 77.9 pos (17,7) party 1"
+        ]
+      },
+      {
+        "name": "Dark Cave",
+        "old_battery_sha256": "f1ea2ac30c3c38b0ca09823a2126fc89e2aecb9e5159eb890dd4dc6b97800205",
+        "new_battery_sha256": "f7dc12e8a0c4cfb84f0c98ccc198ba48db68740b6ccbec6713373fef8f754bb0",
+        "walk": [
+          "continue map 77.10 pos (8,9) party 1",
+          "after map 77.97 pos (23,33) party 1"
+        ]
+      },
+      {
+        "name": "Route 30 south",
+        "old_battery_sha256": "b449cb8db0074f7957c634af044fbc5e9448de65058d432307d98b67fb68c5e9",
+        "new_battery_sha256": "8efdafa37c3e88386e72c6b80cf4ae999a20e4771376e716b2162519744040be",
+        "walk": [
+          "continue map 77.9 pos (16,27) party 1",
+          "after map 77.8 pos (18,5) party 1"
+        ]
+      }
+    ]
+  },
+  "limits": "The saves came from instrumented copies of the v0.0.101 Debug build. No personal save or physical handheld was used. The 27 exterior approaches were checked in the Debug preview. The focused Release replay covered Routes 29–31, Dark Cave and Cherrygrove.",
+  "production": {
+    "source_commit": "04c614f70cfe4902c3ca1d749349fb9f25615522",
+    "source_tree": "f606dfdd5e6c083aa029b0318fd6bd94e0bc3640",
+    "run_id": 50414366820,
+    "artifact_id": 17278189507,
+    "archive_digest": "sha256:2658dcc3625ec22af0f6b375c2b5607d768a11cbdfcd90bd5f52d643629e613f",
+    "manifest_sha256": "86aa84fe3f0862121833bfb772a0b4f45efb81450282c27566a79bfb87376927",
+    "native_receipts": 16,
+    "verified_patches": {
+      "Pokemon-Emerald-Legends-v0.0.102.bps": {
+        "patch_sha256": "4975180b1e9e91f504827919144f0e42482994d18dd96963d9a664bd9f099504",
+        "target_sha256": "2636015e3ec969c3d3dbf2627a3bdf2922acb9b8daee28966df21a900fdca889",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      },
+      "Pokemon-Emerald-Legends-v0.0.102-debug.bps": {
+        "patch_sha256": "b143696829462e2446311843d7b8213c54331a32e88b764c68b5445b74d0101f",
+        "target_sha256": "8b5ddfa4b920d8fa323726a3a569334b73faa7382d505065277c46d3fff04ac6",
+        "target_bytes": 33554432,
+        "exact_native_ROM_match": true
+      }
+    },
+    "matches_candidate_byte_for_byte": true
+  },
+  "pages": {
+    "source_commit": "03fe661325402a608ccd18ab942e59a5f695f9dc",
+    "gates": {
+      "build-release-patch.yml": 50414366820,
+      "legends-checks.yml": 50414366776,
+      "wiki-apk.yml": 50414366741,
+      "wiki-checks.yml": 50414366768,
+      "wiki-windows.yml": 50414366738
+    },
+    "live_files_verified": 21,
+    "verified_at_UTC": "2026-12-19T00:12:01.475518+00:00",
+    "expected_sha256": "c6caa954f24ca2e366f39dce56a12c24af63041347f57797b87749d1cd50f93d",
+    "site_digest": "sha256:0175f8e9efab0c4f6a01e1a8d32e00d9ec849ca7edbd560138f7037277919bef",
+    "site_artifact_id": 17279508150,
+    "run_id": 50416071722,
+    "live_digest": "sha256:68bbecafb23c8551e869158681612a25d84aa57ca5cecd666bd7468c0f6e85f4",
+    "live_artifact_id": 17279572909
+  },
+  "companions": {
+    "windows": {
+      "run_id": 50414366738,
+      "manifest_commit": "3d5a8e6def0ae8ed55f01b09b3993e40ca7f8d85",
+      "version": "1.0.74",
+      "published": true
+    },
+    "android": {
+      "run_id": 50414366741,
+      "existing_signed_version": "1.0.9",
+      "manifest_unchanged": true,
+      "status": "Unsigned build retained for the private signer. The signed APK was unchanged."
+    }
+  }
+}
